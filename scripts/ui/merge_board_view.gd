@@ -1,0 +1,402 @@
+class_name MergeBoardView
+extends Control
+## Визуальное представление merge-поля 6x8.
+## Модель не мутируется напрямую: нажатия идут в DragController /
+## GameState, изменения приходят назад сигналами BoardModel.
+## Во время перетаскивания «летающий» предмет — только визуал,
+## модель остаётся нетронутой до отпускания.
+##
+## Этап 2: генераторы обрабатываются по их id (клетка знает generator_id),
+## состояние и заряды каждого генератора независимы.
+
+const BOARD_W: float = BoardModel.COLS * BoardModel.CELL_SIZE + float(BoardModel.COLS - 1) * BoardModel.CELL_GAP
+const BOARD_H: float = BoardModel.ROWS * BoardModel.CELL_SIZE + float(BoardModel.ROWS - 1) * BoardModel.CELL_GAP
+## Насколько предмет поднимается выше точки касания (палец не закрывает).
+const DRAG_LIFT_OFFSET: float = 64.0
+const DRAG_SCALE: float = 1.15
+## Защита от «залипшего» перетаскивания, мс.
+const DRAG_GRACE_MSEC := 120
+
+var drag: DragController
+var cell_views: Array[MergeCellView] = []
+## instance_id -> ItemView
+var item_views: Dictionary = {}
+var floating: ItemView = null
+
+var _drag_origin_id := ""
+var _return_tween: Tween
+var _returning_view: ItemView = null
+## generator_id -> {textures: Dictionary, label: String, index: int, color: Color}
+var _gen_views: Dictionary = {}
+var _status_accum := 0.0
+var _drag_start_msec := 0
+
+
+func _ready() -> void:
+        custom_minimum_size = Vector2(BOARD_W, BOARD_H)
+        mouse_filter = MOUSE_FILTER_STOP
+        drag = DragController.new(GameState.board, GameState.registry)
+        _build_cells()
+        _load_generator_textures()
+        _connect_signals()
+        _sync_from_model()
+        _update_generator_visuals()
+
+
+func _notification(what: int) -> void:
+        if what == NOTIFICATION_EXIT_TREE:
+                # страховка: уходим из дерева — гасим перетаскивание
+                if drag != null and drag.is_active():
+                        drag.cancel()
+
+
+func _draw() -> void:
+        # фон поля
+        draw_style_box(
+                AppTheme.flat_box(Color("#E9DCC7"), Color("#D8C6A9"), 2, 18),
+                Rect2(Vector2.ZERO, Vector2(BOARD_W, BOARD_H))
+        )
+
+
+# ---------------------------------------------------------------- построение
+
+func _build_cells() -> void:
+        for i in range(BoardModel.CELL_COUNT):
+                var cv := MergeCellView.new()
+                cv.cell_index = i
+                cv.name = "Cell%02d" % i
+                cv.size = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE)
+                cv.position = cell_position(i)
+                cv.set_kind(GameState.board.get_cell(i).kind)
+                add_child(cv)
+                cell_views.append(cv)
+
+
+## Текстуры и метки всех генераторов (по id из GameState.generators).
+func _load_generator_textures() -> void:
+        _gen_views.clear()
+        for gid_key in GameState.generators:
+                var gid := String(gid_key)
+                var svc: GeneratorService = GameState.generators[gid_key]
+                var d := svc.definition
+                var words: PackedStringArray = d.display_name.split(" ", false)
+                var label := words[0].to_upper() if not words.is_empty() else "GEN"
+                _gen_views[gid] = {
+                        "textures": {
+                                "normal": SpriteLoader.load_sprite(d.sprite_path),
+                                "ready": SpriteLoader.load_sprite(d.sprite_ready_path),
+                                "empty": SpriteLoader.load_sprite(d.sprite_empty_path),
+                        },
+                        "label": label,
+                        "index": GameState.board.find_generator_index(gid),
+                        "color": d.placeholder_color,
+                }
+
+
+func cell_position(index: int) -> Vector2:
+        var col: int = index % BoardModel.COLS
+        var row: int = int(index / BoardModel.COLS)
+        var pitch: float = BoardModel.CELL_SIZE + BoardModel.CELL_GAP
+        return Vector2(float(col) * pitch, float(row) * pitch)
+
+
+@warning_ignore("integer_division")
+func cell_index_at(local: Vector2) -> int:
+        if local.x < 0.0 or local.y < 0.0 or local.x > BOARD_W or local.y > BOARD_H:
+                return -1
+        var pitch: float = BoardModel.CELL_SIZE + BoardModel.CELL_GAP
+        var col := clampi(int(local.x / pitch), 0, BoardModel.COLS - 1)
+        var row := clampi(int(local.y / pitch), 0, BoardModel.ROWS - 1)
+        return row * BoardModel.COLS + col
+
+
+# ---------------------------------------------------------------- сигналы модели
+
+func _connect_signals() -> void:
+        GameState.board.item_added.connect(_on_item_added)
+        GameState.board.item_removed.connect(_on_item_removed)
+        GameState.board.item_moved.connect(_on_item_moved)
+        GameState.board.items_merged.connect(_on_items_merged)
+        GameState.board.cell_changed.connect(_on_cell_changed)
+        GameState.board.board_reset.connect(_on_board_reset)
+        GameState.game_reset.connect(_on_game_reset)
+        GameState.game_loaded.connect(func(_n: bool) -> void: _on_game_reset())
+        drag.drag_started.connect(_on_drag_started)
+        drag.drag_hover_changed.connect(_on_drag_hover_changed)
+        drag.drag_ended.connect(_on_drag_ended)
+
+
+func _on_item_added(index: int, item: ItemInstance) -> void:
+        if item_views.has(item.instance_id):
+                return
+        var v := _create_item_view(index, item)
+        v.pop_in()
+
+
+func _on_item_removed(_index: int, item: ItemInstance) -> void:
+        var v: ItemView = item_views.get(item.instance_id)
+        if v == null:
+                return
+        item_views.erase(item.instance_id)
+        var tw := v.create_tween()
+        tw.tween_property(v, "scale", Vector2(0.4, 0.4), 0.12) \
+                .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+        tw.parallel().tween_property(v, "modulate:a", 0.0, 0.12)
+        tw.tween_callback(v.queue_free)
+
+
+func _on_item_moved(_from: int, to: int, item: ItemInstance) -> void:
+        var v: ItemView = item_views.get(item.instance_id)
+        if v == null:
+                _create_item_view(to, item)
+                return
+        v.visible = true
+        var tw := v.create_tween()
+        tw.tween_property(v, "position", cell_position(to), 0.12) \
+                .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+
+func _on_items_merged(source: int, target: int, new_item: ItemInstance) -> void:
+        _flash_cell(source)
+        _flash_cell(target)
+        var v: ItemView = item_views.get(new_item.instance_id)
+        if v != null:
+                v.pop_merge()
+
+
+func _on_cell_changed(index: int) -> void:
+        if index < 0 or index >= cell_views.size():
+                return
+        var cell := GameState.board.get_cell(index)
+        if cell != null:
+                cell_views[index].set_kind(cell.kind)
+
+
+func _on_board_reset() -> void:
+        _sync_from_model()
+
+
+func _on_game_reset() -> void:
+        _load_generator_textures()
+        _sync_from_model()
+        _update_generator_visuals()
+
+
+func _create_item_view(index: int, item: ItemInstance) -> ItemView:
+        var v := ItemView.new()
+        v.setup(item, GameState.registry.get_item(item.item_id))
+        v.size = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE)
+        v.position = cell_position(index)
+        v.pivot_offset = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE) * 0.5
+        v.mouse_filter = MOUSE_FILTER_IGNORE
+        add_child(v)
+        item_views[item.instance_id] = v
+        return v
+
+
+func _sync_from_model() -> void:
+        for key in item_views:
+                var old: ItemView = item_views[key]
+                old.queue_free()
+        item_views.clear()
+        for i in range(BoardModel.CELL_COUNT):
+                var cell := GameState.board.get_cell(i)
+                cell_views[i].set_kind(cell.kind)
+                if cell.kind == BoardCell.Kind.ITEM and cell.item != null:
+                        _create_item_view(i, cell.item)
+        _update_generator_visuals()
+
+
+func _flash_cell(index: int) -> void:
+        if index >= 0 and index < cell_views.size():
+                cell_views[index].flash()
+
+
+# ---------------------------------------------------------------- ввод
+
+func _gui_input(event: InputEvent) -> void:
+        # начало жеста — только внутри поля; touch приходит эмуляцией мыши
+        if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+                if event.pressed:
+                        var idx := cell_index_at(event.position)
+                        if idx != -1:
+                                _handle_press(idx)
+                                accept_event()
+        elif event is InputEventMouseMotion and drag.is_active():
+                _update_drag_position(event.position)
+                accept_event()
+
+
+func _input(event: InputEvent) -> void:
+        # во время активного перетаскивания следим за мышью глобально,
+        # чтобы отпускание вне поля корректно завершало жест
+        if not drag.is_active():
+                return
+        if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+                if not event.pressed:
+                        var local := _to_local(event)
+                        drag.update_hover(cell_index_at(local))
+                        drag.end()
+                        get_viewport().set_input_as_handled()
+        elif event is InputEventMouseMotion:
+                _update_drag_position(_to_local(event))
+                get_viewport().set_input_as_handled()
+
+
+func _to_local(event: InputEvent) -> Vector2:
+        var ev = make_input_local(event)
+        if ev != null:
+                return ev.position
+        return Vector2(-10000.0, -10000.0)
+
+
+func _handle_press(idx: int) -> void:
+        var cell := GameState.board.get_cell(idx)
+        if cell == null:
+                return
+        if cell.kind == BoardCell.Kind.GENERATOR:
+                # генератор вызывается по id клетки, а не по константе
+                GameState.try_use_generator(cell.generator_id)
+                _flash_cell(idx)
+                return
+        # предмет: пробуем начать перетаскивание
+        drag.begin(idx)
+
+
+func _update_drag_position(local: Vector2) -> void:
+        if floating == null:
+                return
+        floating.position = local - Vector2(
+                BoardModel.CELL_SIZE * 0.5,
+                BoardModel.CELL_SIZE * 0.5 + DRAG_LIFT_OFFSET
+        )
+        drag.update_hover(cell_index_at(local))
+
+
+func _process(delta: float) -> void:
+        if drag.is_active():
+                # защита от «залипшего» жеста (окно потеряло событие отпускания)
+                if Time.get_ticks_msec() - _drag_start_msec > DRAG_GRACE_MSEC \
+                                and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+                        cancel_drag()
+        # периодическое обновление визуала генераторов
+        _status_accum += delta
+        if _status_accum >= 0.3:
+                _status_accum = 0.0
+                _update_generator_visuals()
+
+
+func cancel_drag() -> void:
+        if drag != null and drag.is_active():
+                drag.cancel()
+
+
+## Обновление визуала ВСЕХ генераторов: текстура по состоянию, заряды,
+## индивидуальный цвет заглушки.
+func _update_generator_visuals() -> void:
+        for gid_key in _gen_views:
+                var gid := String(gid_key)
+                var rec: Dictionary = _gen_views[gid_key]
+                var idx: int = int(rec.get("index", -1))
+                if idx == -1 or idx >= cell_views.size() \
+                                or GameState.board.get_cell(idx) == null \
+                                or GameState.board.get_cell(idx).generator_id != gid:
+                        idx = GameState.board.find_generator_index(gid)
+                        rec["index"] = idx
+                if idx == -1 or idx >= cell_views.size():
+                        continue
+                var state: int = GameState.generator_state(gid)
+                var textures: Dictionary = rec.get("textures", {})
+                var tex: Texture2D = textures.get("normal")
+                match state:
+                        0:
+                                var ready: Texture2D = textures.get("ready")
+                                if ready != null:
+                                        tex = ready
+                        1:
+                                var empty: Texture2D = textures.get("empty")
+                                if empty != null:
+                                        tex = empty
+                var charges: int = GameState.generator_display_charges(gid)
+                var svc := GameState.get_generator_service(gid)
+                var max_charges: int = svc.definition.max_charges if svc != null else 30
+                var text := "%d/%d" % [charges, max_charges]
+                cell_views[idx].set_generator_visual(tex, String(rec.get("label", "")), text, state, rec.get("color", Color("#7B5E4B")))
+
+
+# ---------------------------------------------------------------- визуал перетаскивания
+
+func _on_drag_started(cell_index: int, item: ItemInstance) -> void:
+        _drag_start_msec = Time.get_ticks_msec()
+        _drag_origin_id = item.instance_id
+        # гасим возможную анимацию возврата
+        if _return_tween != null and _return_tween.is_valid():
+                _return_tween.kill()
+        if _returning_view != null:
+                _returning_view.queue_free()
+                _returning_view = null
+        # оригинал прячем (модель не меняется!)
+        var origin: ItemView = item_views.get(item.instance_id)
+        if origin != null:
+                origin.visible = false
+        # летающая копия
+        floating = ItemView.new()
+        floating.setup(item, GameState.registry.get_item(item.item_id))
+        floating.size = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE)
+        floating.pivot_offset = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE) * 0.5
+        floating.scale = Vector2(DRAG_SCALE, DRAG_SCALE)
+        floating.z_index = 10
+        floating.mouse_filter = MOUSE_FILTER_IGNORE
+        floating.position = cell_position(cell_index) - Vector2(0.0, DRAG_LIFT_OFFSET * 0.5)
+        add_child(floating)
+        _update_highlights()
+
+
+func _on_drag_hover_changed(_cell_index: int, _mode: int) -> void:
+        _update_highlights()
+
+
+func _update_highlights() -> void:
+        var active := drag.is_active()
+        for i in range(cell_views.size()):
+                if active:
+                        cell_views[i].set_highlight(drag.cell_mode(i))
+                else:
+                        cell_views[i].set_highlight(MergeCellView.Highlight.NONE)
+
+
+func _on_drag_ended(result: Dictionary) -> void:
+        _update_highlights()
+        var action := String(result.get("action", "none"))
+        var fl := floating
+        floating = null
+        var origin: ItemView = item_views.get(_drag_origin_id)
+        _drag_origin_id = ""
+        if fl != null:
+                if action == "moved" or action == "merged":
+                        # представления обновятся сигналами item_moved / items_merged
+                        fl.queue_free()
+                else:
+                        # возврат в исходную клетку — анимируем полёт назад
+                        var from_index := int(result.get("from_index", -1))
+                        var target_pos := cell_position(from_index)
+                        _returning_view = fl
+                        var tw := fl.create_tween()
+                        _return_tween = tw
+                        tw.tween_property(fl, "position", target_pos, 0.15) \
+                                .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+                        tw.parallel().tween_property(fl, "scale", Vector2.ONE, 0.15)
+                        tw.tween_callback(_finish_return.bind(fl, from_index, origin))
+        if action == "moved" and origin != null and is_instance_valid(origin):
+                # item_moved уже передвинул вид в целевую клетку
+                origin.visible = true
+
+
+func _finish_return(fl: ItemView, from_index: int, origin: ItemView) -> void:
+        if _returning_view == fl:
+                _returning_view = null
+        fl.queue_free()
+        if from_index >= 0 and from_index < cell_views.size():
+                _flash_cell(from_index)
+        if origin != null and is_instance_valid(origin):
+                origin.visible = true

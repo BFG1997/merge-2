@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "sewing_02"
+display_name = "Набор лоскутов"
+chain = "sewing"
+level = 2
+next_item_id = "sewing_03"
+sprite_path = "res://assets/items/sewing/sewing_02.png"
+placeholder_hue = 0.02
+mergeable = true

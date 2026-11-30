@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_12"
+character_id = "marta"
+character_name = "Марта"
+quote = "Первый готовый зайчик! Он принесёт мастерской хорошую славу"
+required_items = Array[Dictionary]([{"item_id": "sewing_05", "count": 1}])
+reward_coins = 190
+reward_xp = 45
+reward_stars = 1
+is_story = true

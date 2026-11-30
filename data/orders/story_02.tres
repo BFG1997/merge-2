@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_02"
+character_id = "tihon"
+character_name = "Тихон"
+quote = "Нашёлся бы лист бумаги, я завернул один сюрприз"
+required_items = Array[Dictionary]([{"item_id": "packing_02", "count": 1}])
+reward_coins = 25
+reward_xp = 6
+reward_stars = 0
+is_story = true

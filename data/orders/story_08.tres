@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_08"
+character_id = "marta"
+character_name = "Марта"
+quote = "Хочу сделать небольшой рабочий уголок. Пригодятся ткань и дерево"
+required_items = Array[Dictionary]([{"item_id": "sewing_02", "count": 1}, {"item_id": "wood_02", "count": 1}])
+reward_coins = 85
+reward_xp = 20
+reward_stars = 0
+is_story = true

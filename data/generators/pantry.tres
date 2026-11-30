@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="GeneratorDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/generator_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "pantry"
+display_name = "Кладовая мастерской"
+sprite_path = "res://assets/generators/pantry.png"
+sprite_ready_path = "res://assets/generators/pantry_ready.png"
+sprite_empty_path = "res://assets/generators/pantry_empty.png"
+max_charges = 30
+initial_charges = 30
+recharge_seconds = 60.0
+board_index = 24
+placeholder_color = Color(0.361, 0.42, 0.329, 1)
+drop_table = Array[Dictionary]([{"item_id": "packing_01", "weight": 55.0}, {"item_id": "baking_01", "weight": 35.0}, {"item_id": "packing_02", "weight": 7.0}, {"item_id": "baking_02", "weight": 3.0}])

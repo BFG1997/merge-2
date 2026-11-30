@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "packing_02"
+display_name = "Лист крафт-бумаги"
+chain = "packing"
+level = 2
+next_item_id = "packing_03"
+sprite_path = "res://assets/items/packing/packing_02.png"
+placeholder_hue = 0.16
+mergeable = true

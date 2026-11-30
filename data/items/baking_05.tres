@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "baking_05"
+display_name = "Коробка печенья"
+chain = "baking"
+level = 5
+next_item_id = "baking_06"
+sprite_path = "res://assets/items/baking/baking_05.png"
+placeholder_hue = 0.3
+mergeable = true
