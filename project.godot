@@ -14,9 +14,6 @@ config/name="Уютная мастерская"
 config/description="Казуальная merge-2 игра: восстанавливаем мастерскую, выполняем заказы."
 config/version="0.12.0"
 run/main_scene="res://scenes/main/main.tscn"
-; Android BACK (этап 12): системная кнопка «Назад» НЕ закрывает приложение
-; сразу — приходит NOTIFICATION_WM_GO_BACK_REQUEST, слои закрывает MainUI
-; (диалог -> панель -> инвентарь -> drag -> предсказуемый выход с сохранением).
 config/quit_on_go_back=false
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
