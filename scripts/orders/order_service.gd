@@ -14,8 +14,8 @@ extends RefCounted
 signal order_completed(order_id: String, reward: Dictionary)
 signal state_changed(order_id: String)
 
-## Сюжетных заказов в этом этапе: 12 (story_01..story_12).
-const STORY_MAX := 12
+## Сюжетных заказов в этом этапе: 30 (story_01..story_30).
+const STORY_MAX := 30
 ## Размер сюжетного окна (указатель + 2 следующих).
 const WINDOW_SIZE := 3
 

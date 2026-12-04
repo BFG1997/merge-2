@@ -6,14 +6,18 @@ extends RefCounted
 ## чтобы окно заказов показывало несколько сюжетных линий), wood и baking
 ## закрыты.
 ##
-## Правила открытия:
-##   wood    — после выполнения story_06;
-##   baking  — после выполнения story_12.
+## Правила открытия (этап 3, комбинированные условия «заказ + ремонт»):
+##   wood    — выполнен story_06 И завершены ремонты remove_boxes + clean_floor;
+##   baking  — выполнен story_12 И завершены remove_boxes + clean_floor +
+##             repair_walls + repair_window.
+## Поскольку ремонт последовательный, фактически достаточно последнего
+## ремонта из списка, но проверяются все перечисленные.
 ##
-## FUTURE(комната/ремонт, следующий этап): условие открытия станет
-## комбинированным «заказ + ремонт». Точка расширения — метод
-## _unlock_condition_met(): добавить в правило ключ "repair" и проверять
-## оба условия; остальной код менять не придётся.
+## Пересчёт (on_orders_changed) идемпотентен: вызывается после заказа,
+## после ремонта и после загрузки заказов и комнаты; открывает цепочки,
+## но НИКОГДА не закрывает уже открытую, не выдаёт повторных наград и
+## не дублирует уведомления (сигнал chain_unlocked — только при переходе
+## закрыто -> открыто).
 
 signal chain_unlocked(chain: String)
 
@@ -24,13 +28,24 @@ const DEFAULT_CHAINS := {
         "baking": false,
 }
 
-## Цепочка -> условие открытия. Сейчас только заказы.
+## Цепочка -> комбинированное условие открытия: сюжетный заказ + ремонты.
 const UNLOCK_RULES := {
-        "wood": {"order": "story_06"},
-        "baking": {"order": "story_12"},
+        "wood": {
+                "order": "story_06",
+                "repairs": ["remove_boxes", "clean_floor"],
+        },
+        "baking": {
+                "order": "story_12",
+                "repairs": ["remove_boxes", "clean_floor", "repair_walls", "repair_window"],
+        },
 }
 
 var unlocked_chains: Dictionary = DEFAULT_CHAINS.duplicate()
+
+## Состояние комнаты для ремонтных условий. Устанавливается GameState
+## (прогрессия и комната загружаются до финального пересчёта).
+## null — комната недоступна: условия с ремонтами не выполнены.
+var room: RoomService = null
 
 
 func reset() -> void:
@@ -41,10 +56,10 @@ func is_chain_unlocked(chain: String) -> bool:
         return bool(unlocked_chains.get(chain, false))
 
 
-## Учесть изменения в завершённых заказах: открывает цепочки,
-## условия которых выполнены. Возвращает массив НОВО открытых цепочек.
-## Вызывается после выполнения заказа и при загрузке (повторное открытие
-## защищает от частично повреждённых данных сохранения).
+## Пересчёт открытий: открывает цепочки, условия которых выполнены
+## (заказ + ремонты). Возвращает массив НОВО открытых цепочек.
+## Вызывается после выполнения заказа, после ремонта и при загрузке
+## (повторное открытие защищает от частично повреждённых данных).
 func on_orders_changed(completed_orders: Dictionary) -> Array:
         var newly_unlocked: Array = []
         for chain: String in UNLOCK_RULES:
@@ -58,8 +73,8 @@ func on_orders_changed(completed_orders: Dictionary) -> Array:
 
 
 ## Восстановление из блока сохранения "progression" + повторная
-## проверка по завершённым заказам (earned progress не закрывается
-## даже при повреждённом блоке).
+## проверка по завершённым заказам и состоянию комнаты (earned progress
+## не закрывается даже при повреждённом блоке).
 func apply_dict(d: Variant, completed_orders: Dictionary) -> void:
         reset()
         if d is Dictionary and (d as Dictionary).get("unlocked_chains") is Dictionary:
@@ -76,9 +91,15 @@ func to_dict() -> Dictionary:
 
 # ---------------------------------------------------------------- внутреннее
 
+## Комбинированное условие открытия: завершённые заказы И состояние
+## RoomService (выполненные ремонты).
 func _unlock_condition_met(chain: String, completed_orders: Dictionary) -> bool:
         var rule: Dictionary = UNLOCK_RULES[chain]
         var order_ok: bool = completed_orders.has(String(rule.get("order", "")))
-        # FUTURE(ремонт): var repair_ok: bool = room.is_repair_done(rule.get("repair", 0))
-        # return order_ok and repair_ok
-        return order_ok
+        var repairs: Array = rule.get("repairs", [])
+        var repairs_ok := true
+        for rid in repairs:
+                if room == null or not room.is_repair_completed(String(rid)):
+                        repairs_ok = false
+                        break
+        return order_ok and repairs_ok

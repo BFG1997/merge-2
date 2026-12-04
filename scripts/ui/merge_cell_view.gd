@@ -9,6 +9,12 @@ enum Highlight { NONE, FREE_SOFT, FREE_STRONG, MERGE_SOFT, MERGE_STRONG, BLOCK, 
 var cell_index := -1
 var kind: int = BoardCell.Kind.EMPTY
 var highlight: Highlight = Highlight.NONE
+## Предмет в этой клетке выбран для переноса в инвентарь (этап 6):
+## рисуется заметная золотая рамка поверх обычного состояния клетки.
+var selected := false
+## Цель обучения (этап 7): зелёная рамка-указатель. Отдельный стиль,
+## НЕ смешивается с золотой рамкой выбора предмета инвентаря.
+var tutorial_marked := false
 var gen_texture: Texture2D = null
 var gen_label := ""
 var gen_charges_text := ""
@@ -32,6 +38,21 @@ func set_highlight(h: Highlight) -> void:
 func set_kind(k: int) -> void:
         if kind != k:
                 kind = k
+                queue_redraw()
+
+
+## Рамка выбора предмета (перенос в инвентарь/возврат на поле).
+func set_selected(v: bool) -> void:
+        if selected != v:
+                selected = v
+                queue_redraw()
+
+
+## Указатель цели обучения (этап 7): зелёная рамка. Не влияет на
+## highlight/selected и не меняет геометрию клетки (только перерисовка).
+func set_tutorial_mark(v: bool) -> void:
+        if tutorial_marked != v:
+                tutorial_marked = v
                 queue_redraw()
 
 
@@ -62,6 +83,18 @@ func _draw() -> void:
                 draw_style_box(_cell_style(), r)
         if _flash > 0.004:
                 draw_rect(Rect2(r.position + Vector2(2.0, 2.0), r.size - Vector2(4.0, 4.0)), Color(1.0, 0.98, 0.9, _flash * 0.65))
+        # рамка выбора предмета — поверх всего остального
+        if selected:
+                draw_rect(Rect2(Vector2(2.0, 2.0), r.size - Vector2(4.0, 4.0)), AppTheme.COLOR_GOLD, false, 4.0)
+                draw_rect(Rect2(Vector2(5.0, 5.0), r.size - Vector2(10.0, 10.0)), Color(1.0, 0.83, 0.35, 0.35), false, 2.0)
+        # указатель цели обучения — самый верхний слой, свой стиль (зелёный)
+        if tutorial_marked:
+                draw_style_box(
+                                AppTheme.flat_box(Color(0, 0, 0, 0), AppTheme.COLOR_GREEN, 4, 12),
+                                Rect2(Vector2(1.0, 1.0), r.size - Vector2(2.0, 2.0)))
+                draw_style_box(
+                                AppTheme.flat_box(Color(0, 0, 0, 0), Color(0.5, 0.65, 0.33, 0.4), 2, 8),
+                                Rect2(Vector2(6.0, 6.0), r.size - Vector2(12.0, 12.0)))
 
 
 func _cell_style() -> StyleBoxFlat:

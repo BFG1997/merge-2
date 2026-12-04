@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RepairDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "install_chair"
+order_number = 7
+title = "Поставить стул"
+description = "Поставить удобный стул к столу"
+required_order_id = "story_21"
+star_cost = 1
+show_layers = Array[String](["chair"])
+hide_layers = Array[String]([])

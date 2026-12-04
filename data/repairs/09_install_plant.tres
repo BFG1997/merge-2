@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RepairDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "install_plant"
+order_number = 9
+title = "Добавить растение"
+description = "Добавить растение для уюта"
+required_order_id = "story_27"
+star_cost = 1
+show_layers = Array[String](["plant"])
+hide_layers = Array[String]([])

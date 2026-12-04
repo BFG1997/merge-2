@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_28"
+character_id = "tikhon"
+character_name = "Тихон"
+quote = "Для последней выставки нужны резной домик и печенье"
+required_items = Array[Dictionary]([{"item_id": "wood_05", "count": 1}, {"item_id": "baking_03", "count": 1}])
+reward_coins = 400
+reward_xp = 92
+reward_stars = 0
+is_story = true

@@ -6,15 +6,25 @@ extends RefCounted
 var items: Dictionary = {}
 var generators: Dictionary = {}
 var orders: Dictionary = {}
+var repairs: Dictionary = {}
+## Каталог декора (этап 5): decor_id -> DecorDefinition.
+var decors: Dictionary = {}
+
+var _repairs_in_order_cache: Array = []
 
 
 func load_all() -> void:
         items.clear()
         generators.clear()
         orders.clear()
+        repairs.clear()
+        decors.clear()
+        _repairs_in_order_cache = []
         _load_items()
         _load_generators()
         _load_orders()
+        _load_repairs()
+        _load_decors()
         _validate()
 
 
@@ -28,6 +38,37 @@ func get_generator(generator_id: String) -> GeneratorDefinition:
 
 func get_order(order_id: String) -> OrderDefinition:
         return orders.get(order_id) as OrderDefinition
+
+
+func get_repair(repair_id: String) -> RepairDefinition:
+        return repairs.get(repair_id) as RepairDefinition
+
+
+func get_decor(decor_id: String) -> DecorDefinition:
+        return decors.get(decor_id) as DecorDefinition
+
+
+## Варианты конкретного слота декора в каноническом порядке
+## craft, sage, terracotta.
+func decors_for_slot(slot_id: String) -> Array:
+        var out: Array = []
+        for variant in DecorDefinition.VARIANTS:
+                var def: DecorDefinition = get_decor(DecorDefinition.make_id(slot_id, variant))
+                if def != null and def.slot_id == slot_id:
+                        out.append(def)
+        return out
+
+
+## Определения ремонтов в порядке выполнения (по order_number).
+func repairs_in_order() -> Array:
+        if _repairs_in_order_cache.is_empty() and not repairs.is_empty():
+                var arr: Array = []
+                for rid in repairs:
+                        arr.append(repairs[rid])
+                arr.sort_custom(func(a: RepairDefinition, b: RepairDefinition) -> bool:
+                        return a.order_number < b.order_number)
+                _repairs_in_order_cache = arr
+        return _repairs_in_order_cache
 
 
 func _load_items() -> void:
@@ -64,6 +105,30 @@ func _load_orders() -> void:
                                 orders[res.id] = res
                 else:
                         push_warning("DataRegistry: некорректный ресурс заказа: " + path)
+
+
+func _load_repairs() -> void:
+        for path in _list_tres("res://data/repairs"):
+                var res: Resource = load(path)
+                if res is RepairDefinition and res.id != "":
+                        if repairs.has(res.id):
+                                push_warning("DataRegistry: дубликат ремонта '%s' (%s)" % [res.id, path])
+                        else:
+                                repairs[res.id] = res
+                else:
+                        push_warning("DataRegistry: некорректный ресурс ремонта: " + path)
+
+
+func _load_decors() -> void:
+        for path in _list_tres("res://data/decor"):
+                var res: Resource = load(path)
+                if res is DecorDefinition and res.decor_id != "":
+                        if decors.has(res.decor_id):
+                                push_warning("DataRegistry: дубликат декора '%s' (%s)" % [res.decor_id, path])
+                        else:
+                                decors[res.decor_id] = res
+                else:
+                        push_warning("DataRegistry: некорректный ресурс декора: " + path)
 
 
 ## Список .tres-ресурсов каталога.
@@ -109,9 +174,45 @@ func _validate() -> void:
                                 var iid := String((entry as Dictionary).get("item_id", ""))
                                 if iid == "" or not items.has(iid):
                                         push_warning("DataRegistry: у генератора '%s' неизвестный предмет таблицы выпадения '%s'" % [gid, iid])
+        # Ремонты комнаты: порядок уникален, стоимость и слои корректны.
+        # required_order_id всех десяти ремонтов ссылается на существующие
+        # сюжетные заказы story_01..story_30 (этап 4). На существование
+        # требуемый заказ здесь не проверяется — это делает автотест данных,
+        # чтобы реестр оставался загружаемым даже при частично повреждённых
+        # ресурсах контента.
+        var repair_order_owners := {}
+        for rid in repairs:
+                var rdef: RepairDefinition = repairs[rid]
+                if rdef.order_number < 1:
+                        push_warning("DataRegistry: у ремонта '%s' некорректный порядковый номер %d" % [rid, rdef.order_number])
+                if repair_order_owners.has(rdef.order_number):
+                        push_warning("DataRegistry: ремонтам '%s' и '%s' назначен одинаковый номер %d" % [repair_order_owners[rdef.order_number], rid, rdef.order_number])
+                else:
+                        repair_order_owners[rdef.order_number] = rid
+                if rdef.star_cost < 1:
+                        push_warning("DataRegistry: у ремонта '%s' стоимость меньше одной звезды" % rid)
+                if rdef.required_order_id == "":
+                        push_warning("DataRegistry: у ремонта '%s' не указан требуемый заказ" % rid)
+                for layer in rdef.show_layers:
+                        if not RoomLayers.is_known_layer(layer):
+                                push_warning("DataRegistry: ремонт '%s' показывает неизвестный слой '%s'" % [rid, layer])
+                for layer in rdef.hide_layers:
+                        if not RoomLayers.is_known_layer(layer):
+                                push_warning("DataRegistry: ремонт '%s' скрывает неизвестный слой '%s'" % [rid, layer])
         if items.is_empty():
                 push_warning("DataRegistry: не загружен ни один предмет")
         if generators.is_empty():
                 push_warning("DataRegistry: не загружен ни один генератор")
         if orders.is_empty():
                 push_warning("DataRegistry: не загружен ни один заказ")
+        if repairs.is_empty():
+                push_warning("DataRegistry: не загружен ни один ремонт")
+        # Каталог декора (этап 5): структура decor_id/слот/вариант согласована.
+        # Реестр остаётся загружаемым даже при частично повреждённых ресурсах —
+        # полноту каталога (5 слотов × 3 варианта) проверяет автотест данных.
+        for did in decors:
+                var ddef: DecorDefinition = decors[did]
+                if not ddef.is_valid():
+                        push_warning("DataRegistry: декор '%s' некорректен (slot='%s', variant='%s')" % [did, ddef.slot_id, ddef.variant_id])
+                if ddef.texture_path != "res://assets/room/decor/%s.png" % did:
+                        push_warning("DataRegistry: у декора '%s' нестандартный путь текстуры '%s'" % [did, ddef.texture_path])

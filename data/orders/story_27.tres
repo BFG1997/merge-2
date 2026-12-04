@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_27"
+character_id = "marta"
+character_name = "Марта"
+quote = "Дизайнерский зайчик станет украшением обновлённой комнаты"
+required_items = Array[Dictionary]([{"item_id": "sewing_06", "count": 1}])
+reward_coins = 540
+reward_xp = 125
+reward_stars = 1
+is_story = true

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecorDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+decor_id = "lamp_terracotta"
+slot_id = "lamp"
+variant_id = "terracotta"
+display_name = "Терракота"
+texture_path = "res://assets/room/decor/lamp_terracotta.png"

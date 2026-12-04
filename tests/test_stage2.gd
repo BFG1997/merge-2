@@ -48,6 +48,12 @@ func _run_stage2() -> void:
         _test_save_restore_progression_orders()
         _test_migration_v1()
         _test_migration_idempotent()
+        _test_migration_displaced_item()
+        _test_migration_full_field()
+        _test_migration_full_field_canonical_cell()
+        _test_migration_full_field_idempotent()
+        _test_migration_flag_reset()
+        _test_save_preserves_blocks()
         _test_unknown_item_falls_to_backup()
         _test_temp_restore()
         _test_temp_not_used_when_main_valid()
@@ -65,11 +71,31 @@ func _make_progression() -> ProgressionService:
 
 
 ## Полная цепочка предметов на поле + выполнение заказа story_N.
+## Этап 3: заказы на wood (story_07+) требуют открытой цепочки —
+## перед ними помощник выполняет remove_boxes + clean_floor (звёзды дают
+## story_03 и story_06, так что дополнительные звёзды не нужны).
+## Этап 4: заказы на выпечку (story_14+) требуют baking — перед ними
+## помощник выполняет repair_walls + repair_window (звёзды дают
+## story_09 и story_12). Звёзд натурального пути хватает на оба открытия.
 func _complete_story(gs: Node, n: int) -> bool:
         var oid := "story_%02d" % n
         var order: OrderDefinition = gs.registry.get_order(oid)
         if order == null:
                 return false
+        if n >= 7 and not gs.progression.is_chain_unlocked("wood"):
+                for rid in ["remove_boxes", "clean_floor"]:
+                        if not gs.room.is_repair_completed(rid):
+                                var rr: Dictionary = gs.try_repair(rid)
+                                if not bool(rr.ok):
+                                        push_error("test: ремонт %s не выполнен: %s" % [rid, String(rr.get("reason", ""))])
+                                        return false
+        if n >= 14 and not gs.progression.is_chain_unlocked("baking"):
+                for rid in ["repair_walls", "repair_window"]:
+                        if not gs.room.is_repair_completed(rid):
+                                var rr2: Dictionary = gs.try_repair(rid)
+                                if not bool(rr2.ok):
+                                        push_error("test: ремонт %s не выполнен: %s" % [rid, String(rr2.get("reason", ""))])
+                                        return false
         var cell := 0
         for r in order.get_requirements():
                 var need := int(r.get("count", 0))
@@ -369,7 +395,7 @@ func _test_both_generators_not_draggable() -> void:
 func _test_all_orders_loaded() -> void:
         _current = "all_orders_loaded"
         var reg := _registry()
-        check(reg.orders.size() == 12, "загружены все 12 заказов (сейчас %d)" % reg.orders.size())
+        check(reg.orders.size() == 30, "загружены все 30 заказов (сейчас %d)" % reg.orders.size())
         var expected := {
                 "story_01": ["Марта", 20, 5, 0],
                 "story_02": ["Тихон", 25, 6, 0],
@@ -383,6 +409,24 @@ func _test_all_orders_loaded() -> void:
                 "story_10": ["Марта", 95, 24, 0],
                 "story_11": ["Тихон", 150, 36, 0],
                 "story_12": ["Марта", 190, 45, 1],
+                "story_13": ["Марта", 140, 32, 0],
+                "story_14": ["Марта", 90, 22, 0],
+                "story_15": ["Марта", 180, 42, 1],
+                "story_16": ["Тихон", 150, 35, 0],
+                "story_17": ["Марта", 170, 40, 0],
+                "story_18": ["Марта", 250, 58, 1],
+                "story_19": ["Тихон", 230, 52, 0],
+                "story_20": ["Тихон", 220, 50, 0],
+                "story_21": ["Тихон", 330, 75, 1],
+                "story_22": ["Марта", 210, 48, 0],
+                "story_23": ["Марта", 280, 64, 0],
+                "story_24": ["Марта", 420, 95, 1],
+                "story_25": ["Тихон", 300, 68, 0],
+                "story_26": ["Марта", 340, 78, 0],
+                "story_27": ["Марта", 540, 125, 1],
+                "story_28": ["Тихон", 400, 92, 0],
+                "story_29": ["Тихон", 480, 110, 0],
+                "story_30": ["Марта", 800, 200, 1],
         }
         for oid in expected:
                 var def: OrderDefinition = reg.get_order(oid)
@@ -546,8 +590,18 @@ func _test_wood_orders_locked_before_06() -> void:
 func _test_wood_unlock_after_06() -> void:
         _current = "wood_unlock_after_06"
         var gs: Node = _make_state_completed(6)
-        check(gs.progression.is_chain_unlocked("wood"), "wood открыт после story_06")
+        check(gs.progression.is_chain_unlocked("wood") == false, "wood закрыт: story_06 есть, ремонтов нет")
         check(gs.progression.is_chain_unlocked("baking") == false, "baking всё ещё закрыт")
+        var window0: Array = gs.orders.active_window()
+        check(window0.is_empty(), "окно заказов пустое: story_07 требует wood (ждёт ремонта)")
+        # этап 3: wood открывается ремонтом (story_06 + remove_boxes + clean_floor)
+        var r1: Dictionary = gs.try_repair("remove_boxes")
+        check(bool(r1.ok), "remove_boxes выполнен (звезда от story_03)")
+        check(gs.progression.is_chain_unlocked("wood") == false, "wood ещё закрыт: нужен clean_floor")
+        var r2: Dictionary = gs.try_repair("clean_floor")
+        check(bool(r2.ok), "clean_floor выполнен (звезда от story_06)")
+        check(gs.progression.is_chain_unlocked("wood"), "wood открыт: story_06 + оба ремонта")
+        check(int(gs.player.stars) == 0, "звёзды потрачены на ремонты (2-2=0)")
         var window: Array = gs.orders.active_window()
         check(window.size() == 3, "окно: story_07, story_08, story_09")
         check(window.has("story_07") and window.has("story_08") and window.has("story_09"), "деревянные заказы доступны")
@@ -565,13 +619,28 @@ func _test_wood_unlock_after_06() -> void:
 func _test_baking_unlock_and_finish_after_12() -> void:
         _current = "baking_unlock_after_12"
         var gs: Node = _make_state_completed(12)
-        check(gs.progression.is_chain_unlocked("baking"), "baking открыт после story_12")
-        check(gs.orders.story_finished(), "сюжетные заказы завершены")
-        check(gs.orders.active_window().is_empty(), "новых сюжетных заказов нет")
-        check(gs.orders.is_available("story_12") == false, "story_12 больше не доступен")
-        check(int(gs.player.stars) == 4, "звёзды: 1+1+1+1 = 4")
+        check(gs.progression.is_chain_unlocked("baking") == false, "baking закрыт: не хватает ремонтов стен и окна")
+        # этап 4: после story_12 история продолжается (story_13..story_30)
+        check(gs.orders.story_finished() == false, "после story_12 история НЕ завершена")
+        check(int(gs.orders.next_story_number()) == 13, "указатель после story_12: story_13")
+        var window0: Array = gs.orders.active_window()
+        check(window0.has("story_13"), "story_13 (шитьё+упаковка) виден сразу после story_12")
+        check(window0.has("story_14") == false, "заказ на выпечку story_14 скрыт (baking закрыт)")
+        check(gs.orders.is_available("story_14") == false, "story_14 недоступен до открытия baking")
+        check(gs.orders.is_available("story_12") == false, "story_12 больше не доступен (выполнен)")
+        # этап 3: добираем оставшиеся ремонты для baking
+        var r3: Dictionary = gs.try_repair("repair_walls")
+        check(bool(r3.ok), "repair_walls выполнен (звезда от story_09)")
+        check(gs.progression.is_chain_unlocked("baking") == false, "baking ещё закрыт: нужен repair_window")
+        var r4: Dictionary = gs.try_repair("repair_window")
+        check(bool(r4.ok), "repair_window выполнен (звезда от story_12)")
+        check(gs.progression.is_chain_unlocked("baking"), "baking открыт: story_12 + 4 ремонта")
+        check(int(gs.player.stars) == 0, "звёзды: 4 заработано, 4 потрачено на ремонты")
+        var window1: Array = gs.orders.active_window()
+        check(window1.has("story_13") and window1.has("story_14") and window1.has("story_15"),
+                        "после открытия baking в окне story_13..story_15")
         var pt: GeneratorService = gs.get_generator_service("pantry")
-        check(pt.available_drop_entries().size() == 4, "после story_12 кладовая даёт все 4 записи")
+        check(pt.available_drop_entries().size() == 4, "после открытия baking кладовая даёт все 4 записи")
         _drop_state(gs)
 
 
@@ -579,7 +648,9 @@ func _test_window_invariants() -> void:
         _current = "window_invariants"
         var gs: Node = _make_state()
         var reg: DataRegistry = gs.registry
-        for step in range(1, 12):
+        # полный прогон окна на всех 30 заказах: на каждом шаге окно
+        # не шире трёх, не требует закрытых цепочек и не содержит выполненных
+        for step in range(1, 31):
                 # до выполнения очередного заказа
                 var window: Array = gs.orders.active_window()
                 check(window.size() <= 3, "шаг %d: в окне не более трёх заказов (%d)" % [step, window.size()])
@@ -595,6 +666,7 @@ func _test_window_invariants() -> void:
                 if not _complete_story(gs, step):
                         check(false, "шаг %d: заказ не выполнен" % step)
                         break
+        check(gs.orders.completed_count() == 30, "полный прогон окна: все 30 заказов выполнены")
         _drop_state(gs)
 
 
@@ -615,19 +687,39 @@ func _test_save_restore_generators() -> void:
         _dir_counter += 1
         var dir := "user://stage2_gens_%d" % (_dir_counter + 5000)
         var gs: Node = _make_state(dir, true)
-        var now := Time.get_unix_time_from_system()
-        gs.get_generator_service("workshop_box").apply_dict({"charges": 5, "last_recharge_unix": now})
-        gs.get_generator_service("pantry").apply_dict({"charges": 12, "last_recharge_unix": now})
+        # Разные исходные last_recharge_unix. Моменты выбраны в будущем
+        # относительно всего прогона: recompute при now < last_recharge_unix
+        # ничего не начисляет (защита «часов назад»), поэтому случайная
+        # оффлайн-подзарядка гарантированно не искажает проверку.
+        var base := Time.get_unix_time_from_system()
+        var wb_stamp := base + 3600.0
+        var pt_stamp := base + 7200.0
+        gs.get_generator_service("workshop_box").apply_dict({"charges": 5, "last_recharge_unix": wb_stamp})
+        gs.get_generator_service("pantry").apply_dict({"charges": 12, "last_recharge_unix": pt_stamp})
         gs.board.place_item(ItemInstance.new("sewing_02"), 3)
         gs.save_now()
         _drop_state(gs)
 
         var gs2: Node = _make_state(dir)
-        check(int(gs2.get_generator_service("workshop_box").charges) == 5, "заряды workshop_box восстановлены (5)")
-        check(int(gs2.get_generator_service("pantry").charges) == 12, "заряды pantry восстановлены (12)")
-        check(gs2.get_generator_service("workshop_box").last_recharge_unix != gs2.get_generator_service("pantry").last_recharge_unix or true, "таймеры восстановлены")
+        var wb2: GeneratorService = gs2.get_generator_service("workshop_box")
+        var pt2: GeneratorService = gs2.get_generator_service("pantry")
+        check(int(wb2.charges) == 5, "заряды workshop_box восстановлены (5)")
+        check(int(pt2.charges) == 12, "заряды pantry восстановлены (12)")
+        check(absf(wb2.last_recharge_unix - wb_stamp) < 0.01, "таймер workshop_box восстановлен точно")
+        check(absf(pt2.last_recharge_unix - pt_stamp) < 0.01, "таймер pantry восстановлен точно")
+        check(wb2.last_recharge_unix != pt2.last_recharge_unix, "таймеры генераторов независимы (различаются)")
         check(gs2.board.get_item(3) != null and gs2.board.get_item(3).item_id == "sewing_02", "предметы поля восстановлены")
         _drop_state(gs2)
+
+        # round-trip через файл: разные timestamps действительно сохранены
+        var p := _platform_for(dir)
+        var saved: Dictionary = _read_json(p, SaveService.FILE_MAIN)
+        var gens: Dictionary = saved.get("generators", {})
+        var wb_save := float((gens.get("workshop_box", {}) as Dictionary).get("last_recharge_unix", -1.0))
+        var pt_save := float((gens.get("pantry", {}) as Dictionary).get("last_recharge_unix", -2.0))
+        check(absf(wb_save - wb_stamp) < 0.01, "в файле таймер workshop_box равен исходному")
+        check(absf(pt_save - pt_stamp) < 0.01, "в файле таймер pantry равен исходному")
+        check(wb_save != pt_save, "в файле независимые таймеры различаются")
 
 
 func _test_save_restore_progression_orders() -> void:
@@ -637,6 +729,9 @@ func _test_save_restore_progression_orders() -> void:
         var gs: Node = _make_state(dir, true)
         for i in range(1, 7):
                 check(_complete_story(gs, i), "story_%02d выполнен" % i)
+        # этап 3: wood открывается ремонтом (story_06 + remove_boxes + clean_floor)
+        check(bool(gs.try_repair("remove_boxes").ok), "remove_boxes выполнен")
+        check(bool(gs.try_repair("clean_floor").ok), "clean_floor выполнен")
         check(gs.progression.is_chain_unlocked("wood"), "wood открыт в сессии")
         gs.save_now()
         var coins_saved: int = gs.player.coins
@@ -657,19 +752,25 @@ func _test_save_restore_progression_orders() -> void:
         check(window.has("story_07") and window.has("story_08") and window.has("story_09"), "окно заказов восстановлено")
         _drop_state(gs2)
 
-        # полная прогрессия 12 заказов
+        # полная прогрессия всех 30 заказов (штатный путь через fulfill);
+        # перед story_14 помощник сам выполняет repair_walls + repair_window
         _dir_counter += 1
         var dir2 := "user://stage2_full_%d" % (_dir_counter + 6500)
         var gs3: Node = _make_state(dir2, true)
-        for i in range(1, 13):
+        for i in range(1, 31):
                 check(_complete_story(gs3, i), "story_%02d выполнен (полный прогон)" % i)
+        check(gs3.progression.is_chain_unlocked("baking"), "baking открыт (полный прогон)")
+        check(gs3.progression.is_chain_unlocked("wood"), "wood открыт (полный прогон)")
         gs3.save_now()
         _drop_state(gs3)
         var gs4: Node = _make_state(dir2)
-        check(gs4.orders.completed_count() == 12, "прогресс всех 12 заказов восстановлен")
+        check(gs4.orders.completed_count() == 30, "прогресс всех 30 заказов восстановлен")
         check(gs4.progression.is_chain_unlocked("baking"), "baking восстановлен")
-        check(gs4.orders.active_window().is_empty(), "новых заказов нет")
-        check(int(gs4.player.stars) == 4, "звёзды восстановлены (4)")
+        check(gs4.progression.is_chain_unlocked("wood"), "wood восстановлен")
+        check(int(gs4.orders.next_story_number()) == 31, "указатель после истории: 31")
+        check(gs4.orders.story_finished(), "история завершена (все 30 выполнены)")
+        check(int(gs4.player.stars) == 6, "звёзды восстановлены (10 заработано - 4 открытия цепочек)")
+        check(gs4.room.completed_count() == 4, "выполненные ремонты восстановлены (4)")
         _drop_state(gs4)
 
 
@@ -741,8 +842,12 @@ func _test_migration_v1() -> void:
         # новая версия схемы записана, старая ушла в backup, неизвестный блок сохранён
         var main_data := _read_json(p, SaveService.FILE_MAIN)
         check(not main_data.is_empty(), "новый main записан")
-        check(int(main_data.get("meta", {}).get("schema_version", 0)) == 2, "main: схема 2")
+        check(int(main_data.get("meta", {}).get("schema_version", 0)) == 8, "main: схема 8 (v1 -> v2 -> v3 -> v4 -> v6 -> v7 -> v8)")
         check(main_data.has("custom_future_block"), "неизвестный блок v1 сохранён")
+        var room_main: Dictionary = main_data.get("room", {})
+        check(room_main.get("completed_repairs", {}) is Dictionary, "main: room.completed_repairs присутствует")
+        check((room_main.get("completed_repairs", {}) as Dictionary).is_empty(), "миграция не выполняет ремонты автоматически")
+        check(int((room_main.get("legacy", {}) as Dictionary).get("level", -1)) == 0, "main: room.level сохранён в legacy")
         var backup_text := p.read_save_file(SaveService.FILE_BACKUP)
         check(backup_text != "" and backup_text.find("\"schema_version\": 1") != -1, "backup старой версии остался")
 
@@ -762,7 +867,7 @@ func _test_migration_idempotent() -> void:
         check(bool(gs.migrated_from_v1), "первая миграция выполнена")
         _drop_state(gs)
         var gs2: Node = _make_state(dir)
-        check(bool(gs2.migrated_from_v1) == false, "повторная загрузка — уже схема 2, без миграции")
+        check(bool(gs2.migrated_from_v1) == false, "повторная загрузка — уже текущая схема, без миграции")
         # pantry не задублирован
         var pantry_cells := 0
         for i in range(BOARD_SIZE):
@@ -788,6 +893,344 @@ func _test_migration_idempotent() -> void:
         var gens2: Dictionary = migrated2.get("generators", {})
         check(gens2.size() == 2, "двойная миграция не дублирует блок generators")
         _drop_state(gs3)
+
+
+## v1-сохранение с ПОЛНОСТЬЮ заполненным полем: workshop_box в клетке 10,
+## остальные 47 клеток заняты предметами (в клетке 24 — предмет 6 уровня),
+## свободных клеток нет.
+func _make_v1_save_full() -> Dictionary:
+        var v1 := _make_v1_save()
+        var board := []
+        var ids := ["sewing_01", "wood_02", "packing_03", "baking_04", "sewing_05", "wood_06"]
+        for i in range(BOARD_SIZE):
+                if i == 10:
+                        board.append({"kind": "generator", "generator_id": "workshop_box"})
+                else:
+                        var iid := "sewing_06" if i == 24 else String(ids[i % ids.size()])
+                        board.append({"kind": "item", "item": {"instance_id": "v1-full-%02d" % i, "item_id": iid, "created_at": 1.0}})
+        v1["board"] = board
+        return v1
+
+
+## Клетка 24 занята предметом, но свободные клетки есть: предмет переезжает
+## на первую свободную, pantry закрепляется в клетке 24.
+func _test_migration_displaced_item() -> void:
+        _current = "migration_displaced_item"
+        _dir_counter += 1
+        var dir := "user://stage2_displace_%d" % (_dir_counter + 12000)
+        var p := _platform_for(dir)
+        p.delete_save_file(SaveService.FILE_MAIN)
+        p.delete_save_file(SaveService.FILE_BACKUP)
+        p.delete_save_file(SaveService.FILE_TEMP)
+        var v1 := _make_v1_save()
+        var board: Array = v1["board"]
+        board[24] = {"kind": "item", "item": {"instance_id": "v1-item-24", "item_id": "packing_06", "created_at": 2.0}}
+        v1["board"] = board
+        check(_write_json(p, SaveService.FILE_MAIN, v1), "v1 с предметом 6 уровня в клетке 24 записан (есть свободные клетки)")
+
+        var gs: Node = _make_state(dir)
+        check(bool(gs.is_new_game) == false, "сохранение загрузилось")
+        check(bool(gs.migrated_from_v1), "миграция выполнена")
+        check(gs.board.find_generator_index("pantry") == 24, "pantry закреплён в клетке 24")
+        check(gs.board.get_item(0) != null and gs.board.get_item(0).instance_id == "v1-item-24", "вытесненный предмет переехал в клетку 0 (первая свободная)")
+        check(gs.board.get_item(0).item_id == "packing_06", "переехал именно предмет 6 уровня")
+        check(gs.board.get_item(5) != null and gs.board.get_item(5).instance_id == "v1-item-5", "прочие предметы на месте")
+        check(gs.board.count_items() == 2, "на поле 2 предмета: без потерь и дубликатов")
+        check(bool(gs.get_generator_service("pantry").pending_placement) == false, "размещение не отложено (свободные клетки были)")
+        _drop_state(gs)
+
+
+## Полностью заполненное поле: миграция не теряет предмет из клетки 24 —
+## размещение pantry откладывается, предмет остаётся; генератор размещается
+## автоматически при первом освобождении клетки.
+func _test_migration_full_field() -> void:
+        _current = "migration_full_field"
+        _dir_counter += 1
+        var dir := "user://stage2_fullfield_%d" % (_dir_counter + 12500)
+        var p := _platform_for(dir)
+        p.delete_save_file(SaveService.FILE_MAIN)
+        p.delete_save_file(SaveService.FILE_BACKUP)
+        p.delete_save_file(SaveService.FILE_TEMP)
+        var v1 := _make_v1_save_full()
+        check(_write_json(p, SaveService.FILE_MAIN, v1), "v1 с полностью заполненным полем записан (47 предметов)")
+
+        var gs: Node = _make_state(dir)
+        check(bool(gs.is_new_game) == false, "полное поле: сохранение загрузилось")
+        check(bool(gs.migrated_from_v1), "полное поле: профиль мигрирован")
+        check(gs.board.count_items() == 47, "все 47 предметов на поле (потери нет)")
+        check(gs.board.get_item(24) != null and gs.board.get_item(24).item_id == "sewing_06", "предмет 6 уровня в клетке 24 сохранён")
+        check(gs.board.get_item(24).instance_id == "v1-full-24", "instance_id предмета в клетке 24 неизменен")
+        check(gs.board.find_generator_index("workshop_box") == 10, "workshop_box в клетке 10")
+        check(gs.board.find_generator_index("pantry") == -1, "pantry отложен (свободных клеток нет)")
+        check(bool(gs.get_generator_service("pantry").pending_placement), "признак отложенного размещения установлен")
+        check(int(gs.get_generator_service("pantry").charges) == 30, "заряды отложенного pantry не потеряны")
+        var ids_seen := {}
+        var dup := 0
+        for i in range(BOARD_SIZE):
+                var it = gs.board.get_item(i)
+                if it != null:
+                        if ids_seen.has(it.instance_id):
+                                dup += 1
+                        ids_seen[it.instance_id] = true
+        check(ids_seen.size() == 47 and dup == 0, "47 уникальных instance_id, дубликатов нет")
+        _drop_state(gs)
+
+        # миграционное сохранение: pantry отложен, все предметы в файле
+        var main_data: Dictionary = _read_json(p, SaveService.FILE_MAIN)
+        check(int(main_data.get("meta", {}).get("schema_version", 0)) == 8, "main: схема 8 после миграции полного поля (v1 -> v2 -> v3 -> v4 -> v6 -> v7 -> v8)")
+        var items_in_file := 0
+        var ids_file := {}
+        for e in main_data.get("board", []):
+                if e is Dictionary and String((e as Dictionary).get("kind", "")) == "item":
+                        items_in_file += 1
+                        ids_file[String(((e as Dictionary).get("item", {}) as Dictionary).get("instance_id", ""))] = true
+        check(items_in_file == 47, "в файле все 47 предметов")
+        check(ids_file.size() == 47, "в файле 47 уникальных instance_id (дубликатов нет)")
+        check(bool((main_data.get("generators", {}).get("pantry", {}) as Dictionary).get("pending_placement", false)), "в файле pantry помечен как отложенный")
+
+        # повторная загрузка отложенного состояния
+        var gs2: Node = _make_state(dir)
+        check(bool(gs2.is_new_game) == false, "повторная загрузка: сохранение найдено")
+        check(gs2.board.count_items() == 47, "повторная загрузка: 47 предметов на месте")
+        check(gs2.board.get_item(24) != null and gs2.board.get_item(24).instance_id == "v1-full-24", "повторная загрузка: предмет клетки 24 цел")
+        check(gs2.board.find_generator_index("pantry") == -1, "повторная загрузка: pantry всё ещё отложен")
+        check(bool(gs2.get_generator_service("pantry").pending_placement), "повторная загрузка: признак отложенного размещения сохранён")
+        check(bool(gs2.migrated_from_v1) == false, "повторная загрузка: уже схема 2, повторной миграции нет")
+        check(int(gs2.get_generator_service("pantry").charges) == 30, "повторная загрузка: заряды pantry не потеряны")
+        _drop_state(gs2)
+
+        # освобождение клетки: генератор размещается автоматически
+        var gs3: Node = _make_state(dir)
+        check(gs3.board.remove_item(5) != null, "предмет из клетки 5 изъят (симуляция заказа)")
+        check(gs3.board.find_generator_index("pantry") != -1, "pantry автоматически размещён после освобождения клетки")
+        check(bool(gs3.get_generator_service("pantry").pending_placement) == false, "признак отложенного размещения снят")
+        check(gs3.board.count_items() == 46, "после изъятия на поле 46 предметов")
+        var ids3 := {}
+        for i in range(BOARD_SIZE):
+                var it = gs3.board.get_item(i)
+                if it != null:
+                        ids3[it.instance_id] = true
+        check(ids3.size() == 46 and not ids3.has("v1-full-05"), "остальные предметы не пострадали")
+        gs3.save_now()
+        _drop_state(gs3)
+
+        # финальная загрузка: pantry на поле ровно один раз, ничего не задвоено
+        var gs4: Node = _make_state(dir)
+        var pantry_count := 0
+        for i in range(BOARD_SIZE):
+                var c = gs4.board.get_cell(i)
+                if c.kind == BoardCell.Kind.GENERATOR and c.generator_id == "pantry":
+                        pantry_count += 1
+        check(pantry_count == 1, "после размещения pantry на поле ровно один раз")
+        check(gs4.board.count_items() == 46, "46 предметов и после сохранения/загрузки")
+        check(bool(gs4.get_generator_service("pantry").pending_placement) == false, "после размещения признак снят и в сохранении")
+        _drop_state(gs4)
+
+
+## Частный случай отложенного размещения: освобождается именно клетка 24 —
+## pantry закрепляется в своей штатной клетке, а не в первой свободной.
+func _test_migration_full_field_canonical_cell() -> void:
+        _current = "migration_full_field_canonical_cell"
+        _dir_counter += 1
+        var dir := "user://stage2_canon_%d" % (_dir_counter + 12750)
+        var p := _platform_for(dir)
+        p.delete_save_file(SaveService.FILE_MAIN)
+        p.delete_save_file(SaveService.FILE_BACKUP)
+        p.delete_save_file(SaveService.FILE_TEMP)
+        check(_write_json(p, SaveService.FILE_MAIN, _make_v1_save_full()), "v1 с полным полем записан (каноническая клетка)")
+
+        var gs: Node = _make_state(dir)
+        check(bool(gs.get_generator_service("pantry").pending_placement), "pantry отложен")
+        # освобождаем именно клетку 24 — предмет 6 уровня изымается (симуляция заказа)
+        check(gs.board.remove_item(24) != null, "предмет 6 уровня из клетки 24 изъят")
+        check(gs.board.find_generator_index("pantry") == 24, "pantry автоматически занял штатную клетку 24")
+        check(bool(gs.get_generator_service("pantry").pending_placement) == false, "признак отложенного размещения снят")
+        check(gs.board.count_items() == 46, "остальные 46 предметов целы")
+        _drop_state(gs)
+
+
+## Прямая идемпотентность мигратора на полностью заполненном поле:
+## тройной вызов не двигает предмет клетки 24 и не дублирует ничего.
+func _test_migration_full_field_idempotent() -> void:
+        _current = "migration_full_field_idempotent"
+        var gs: Node = _make_state()
+        var v1 := _make_v1_save_full()
+        var m1: Dictionary = gs.call("_migrate_v1_to_v2", v1)
+        var m2: Dictionary = gs.call("_migrate_v1_to_v2", m1)
+        var m3: Dictionary = gs.call("_migrate_v1_to_v2", m2)
+        var e24: Dictionary = (m3.get("board", []) as Array)[24]
+        check(String(e24.get("kind", "")) == "item", "тройная миграция: клетка 24 — предмет")
+        var item24: Dictionary = e24.get("item", {})
+        check(String(item24.get("instance_id", "")) == "v1-full-24", "instance_id предмета клетки 24 неизменен")
+        check(String(item24.get("item_id", "")) == "sewing_06", "предмет 6 уровня в клетке 24 не тронут")
+        var pantry_cells := 0
+        var items_count := 0
+        var ids := {}
+        var dup := 0
+        for e in (m3.get("board", []) as Array):
+                if e is Dictionary:
+                        if String((e as Dictionary).get("generator_id", "")) == "pantry":
+                                pantry_cells += 1
+                        if String((e as Dictionary).get("kind", "")) == "item":
+                                items_count += 1
+                                var iid := String(((e as Dictionary).get("item", {}) as Dictionary).get("instance_id", ""))
+                                if ids.has(iid):
+                                        dup += 1
+                                ids[iid] = true
+        check(pantry_cells == 0, "тройная миграция: pantry не добавлен на поле (остаётся отложенным)")
+        check(items_count == 47, "тройная миграция: 47 предметов, ничего не потеряно")
+        check(ids.size() == 47 and dup == 0, "тройная миграция: дубликатов instance_id нет")
+        var gens: Dictionary = m3.get("generators", {})
+        check(gens.size() == 2, "тройная миграция: в блоке generators ровно два генератора")
+        check(bool((gens.get("pantry", {}) as Dictionary).get("pending_placement", false)), "признак отложенного размещения сохранён")
+        var orig24: Dictionary = (v1.get("board", []) as Array)[24]
+        check(String((orig24.get("item", {}) as Dictionary).get("instance_id", "")) == "v1-full-24", "исходные v1-данные не мутированы")
+        _drop_state(gs)
+
+
+## main — невалидная v1 (после миграции apply_save отказывает),
+## backup — валидная схема 2: профиль не должен считаться мигрированным из v1.
+func _test_migration_flag_reset() -> void:
+        _current = "migration_flag_reset"
+        _dir_counter += 1
+        var dir := "user://stage2_flagreset_%d" % (_dir_counter + 13000)
+        var gs: Node = _make_state(dir, true)
+        gs.board.place_item(ItemInstance.new("sewing_01"), 3)
+        gs.player.add_coins(42)
+        gs.save_now()
+        gs.player.add_coins(1)
+        gs.save_now()
+        _drop_state(gs)
+
+        var p := _platform_for(dir)
+        check(p.save_file_exists(SaveService.FILE_BACKUP), "backup с валидной схемой 2 существует")
+        var v1 := _make_v1_save()
+        var board: Array = v1["board"]
+        board[5] = {"kind": "item", "item": {"instance_id": "v1-bad-5", "item_id": "hacker_unknown_item", "created_at": 1.0}}
+        v1["board"] = board
+        check(_write_json(p, SaveService.FILE_MAIN, v1), "main заменён на невалидную v1 (неизвестный предмет)")
+
+        var gs2: Node = _make_state(dir)
+        check(bool(gs2.is_new_game) == false, "загрузка не свалилась в новую игру (применился backup)")
+        check(int(gs2.player.coins) == 42, "загружен backup (42 монеты)")
+        check(gs2.board.get_item(3) != null, "предмет backup на месте")
+        check(bool(gs2.migrated_from_v1) == false, "профиль НЕ считается мигрированным из v1 (v1-main не применился)")
+        var main_text := p.read_save_file(SaveService.FILE_MAIN)
+        check(main_text.find("hacker_unknown_item") == -1, "main не содержит следов отклонённой v1")
+        var main_data: Dictionary = _read_json(p, SaveService.FILE_MAIN)
+        check(int(main_data.get("meta", {}).get("schema_version", 0)) == 8, "main: схема 8 (backup v2 мигрирован в v8)")
+        _drop_state(gs2)
+
+        # контроль: валидная v1 в main действительно помечает профиль мигрированным
+        _dir_counter += 1
+        var dir2 := "user://stage2_flagok_%d" % (_dir_counter + 13500)
+        var p2 := _platform_for(dir2)
+        p2.delete_save_file(SaveService.FILE_MAIN)
+        p2.delete_save_file(SaveService.FILE_BACKUP)
+        p2.delete_save_file(SaveService.FILE_TEMP)
+        _write_json(p2, SaveService.FILE_MAIN, _make_v1_save())
+        var gs3: Node = _make_state(dir2)
+        check(bool(gs3.migrated_from_v1), "валидная v1 в main: профиль мигрирован")
+        _drop_state(gs3)
+
+
+## Блоки под управлением сервисов (tutorial, inventory, room,
+## daily_rewards с этапа 8, decor_collection, seasonal) переживают
+## загрузку и
+## повторное сохранение без изменений; новый профиль получает начальные
+## значения; неизвестные блоки по-прежнему переносятся.
+func _test_save_preserves_blocks() -> void:
+        _current = "save_preserves_blocks"
+        _dir_counter += 1
+        var dir := "user://stage2_blocks_%d" % (_dir_counter + 14000)
+        var p := _platform_for(dir)
+        p.delete_save_file(SaveService.FILE_MAIN)
+        p.delete_save_file(SaveService.FILE_BACKUP)
+        p.delete_save_file(SaveService.FILE_TEMP)
+        var v1 := _make_v1_save()
+        v1["tutorial"] = {"finished": true, "step": 7}
+        v1["inventory"] = {"items": [{"instance_id": "inv-1", "item_id": "wood_03", "count": 2}]}
+        v1["room"] = {"level": 3, "style": "provence"}
+        v1["daily_rewards"] = {"last_claim_unix": 1700000000.0, "streak": 4}
+        v1["decor_collection"] = {"owned": ["decor_lamp_01", "decor_rug_02"]}
+        v1["seasonal"] = {"active": "winter", "ends_at": 1700000123.0}
+        check(_write_json(p, SaveService.FILE_MAIN, v1), "v1 с заполненными блоками записан")
+
+        var gs: Node = _make_state(dir)
+        check(bool(gs.migrated_from_v1), "загрузка с миграцией")
+        _drop_state(gs)
+        # миграционное сохранение уже записано автоматически — проверяем файл
+        var saved: Dictionary = _read_json(p, SaveService.FILE_MAIN)
+        var t: Dictionary = saved.get("tutorial", {})
+        check(bool(t.get("finished", false)) == true, "tutorial.finished=true пережил загрузку и сохранение")
+        check(int((t.get("legacy", {}) as Dictionary).get("step", -1)) == 7, "дополнительные поля tutorial сохранены в legacy")
+        # этап 6: inventory под управлением InventoryService — старый профиль
+        # получает три пустые ячейки, прежнее содержимое уходит в legacy
+        var inv: Dictionary = saved.get("inventory", {})
+        var inv_items: Array = inv.get("items", [])
+        check(inv_items.size() == 3, "inventory: ровно три ячейки после миграции (%d)" % inv_items.size())
+        check(inv_items[0] == null and inv_items[1] == null and inv_items[2] == null,
+                "inventory: все три ячейки пусты (миграция не переносит старые предметы)")
+        var inv_legacy: Dictionary = inv.get("legacy", {})
+        var legacy_items: Array = inv_legacy.get("items", [])
+        check(legacy_items.size() == 1, "старое содержимое inventory сохранено в legacy (%d)" % legacy_items.size())
+        if legacy_items.size() == 1:
+                check(String((legacy_items[0] as Dictionary).get("item_id", "")) == "wood_03", "legacy inventory: item_id wood_03")
+        var room: Dictionary = saved.get("room", {})
+        check((room.get("completed_repairs", {}) as Dictionary).is_empty(), "room.completed_repairs пуст (миграция не выполняет ремонты)")
+        var room_legacy: Dictionary = room.get("legacy", {})
+        check(int(room_legacy.get("level", -1)) == 3, "room.level=3 сохранён в legacy")
+        check(String(room_legacy.get("style", "")) == "provence", "дополнительные поля room сохранены в legacy")
+        # этап 8: daily_rewards под управлением DailyRewardService — старый
+        # блок нормализуется безопасно: timestamp сохранён, день вычислен,
+        # серия и счётчик минимум 1, прежнее streak уходит в legacy
+        var dr: Dictionary = saved.get("daily_rewards", {})
+        check(absf(float(dr.get("last_claim_unix", 0.0)) - 1700000000.0) < 0.01, "daily_rewards.last_claim_unix сохранён")
+        check(int(dr.get("last_claim_day", 0)) == int(floor(1700000000.0 / 86400.0)), "daily_rewards.last_claim_day вычислен из timestamp")
+        check(int(dr.get("streak", 0)) == 1, "daily_rewards: безопасная серия streak=1 (этап 8)")
+        check(int(dr.get("total_claims", 0)) == 1, "daily_rewards: total_claims=1 (этап 8)")
+        check(int((dr.get("legacy", {}) as Dictionary).get("streak", -1)) == 4, "daily_rewards: прежнее streak сохранено в legacy")
+        var owned: Array = saved.get("decor_collection", {}).get("owned", [])
+        check(owned.size() == 2, "decor_collection.owned сохранён (2 записи)")
+        if owned.size() == 2:
+                check(String(owned[0]) == "decor_lamp_01" and String(owned[1]) == "decor_rug_02", "содержимое decor_collection не изменено")
+        var se: Dictionary = saved.get("seasonal", {})
+        check(String(se.get("active", "")) == "winter", "seasonal.active сохранён")
+        check(absf(float(se.get("ends_at", 0.0)) - 1700000123.0) < 0.01, "seasonal.ends_at сохранён")
+        check(saved.has("custom_future_block"), "неизвестный блок будущих версий по-прежнему переносится")
+
+        # вторая итерация: загрузка схемы 2 и новая запись не портят блоки
+        var gs2: Node = _make_state(dir)
+        gs2.player.add_coins(1)
+        gs2.save_now()
+        _drop_state(gs2)
+        var saved2: Dictionary = _read_json(p, SaveService.FILE_MAIN)
+        check(bool((saved2.get("tutorial", {}) as Dictionary).get("finished", false)) == true, "tutorial.finished=true после второй записи")
+        check(int(((saved2.get("tutorial", {}) as Dictionary).get("legacy", {}) as Dictionary).get("step", -1)) == 7, "tutorial.step в legacy после второй записи")
+        check(int((((saved2.get("room", {}) as Dictionary).get("legacy", {}) as Dictionary).get("level", -1))) == 3, "room.level=3 в legacy после второй записи")
+        var inv2: Dictionary = saved2.get("inventory", {})
+        check((inv2.get("items", []) as Array).size() == 3, "inventory после второй записи: три ячейки")
+        check((inv2.get("legacy", {}) as Dictionary).get("items", []).size() == 1, "legacy inventory после второй записи не потерян")
+        check(absf(float((saved2.get("daily_rewards", {}) as Dictionary).get("last_claim_unix", 0.0)) - 1700000000.0) < 0.01, "daily_rewards после второй записи")
+        check((saved2.get("decor_collection", {}) as Dictionary).get("owned", []).size() == 2, "decor_collection после второй записи")
+        check(String((saved2.get("seasonal", {}) as Dictionary).get("active", "")) == "winter", "seasonal после второй записи")
+        check(saved2.has("custom_future_block"), "неизвестный блок после второй записи")
+
+        # действительно новый профиль — начальные значения
+        _dir_counter += 1
+        var dir2 := "user://stage2_blocks_new_%d" % (_dir_counter + 14500)
+        var gs3: Node = _make_state(dir2, true)
+        gs3.save_now()
+        _drop_state(gs3)
+        var fresh: Dictionary = _read_json(_platform_for(dir2), SaveService.FILE_MAIN)
+        check(bool((fresh.get("tutorial", {}) as Dictionary).get("finished", true)) == false, "новый профиль: tutorial.finished=false")
+        check((fresh.get("inventory", {}) as Dictionary).get("items", []).size() == 3, "новый профиль: inventory — три пустые ячейки")
+        check(fresh.get("inventory", {}).get("items", [1, 2])[0] == null, "новый профиль: первый слот null")
+        var fresh_room: Dictionary = fresh.get("room", {})
+        check(fresh_room.has("completed_repairs") and (fresh_room["completed_repairs"] as Dictionary).is_empty(), "новый профиль: room.completed_repairs пуст")
+        check(absf(float((fresh.get("daily_rewards", {}) as Dictionary).get("last_claim_unix", -1.0))) < 0.01, "новый профиль: daily_rewards.last_claim_unix=0")
+        check((fresh.get("decor_collection", {}) as Dictionary).get("owned", []).size() == 0, "новый профиль: decor_collection пуст")
+        check(String((fresh.get("seasonal", {}) as Dictionary).get("active", "")) == "none", "новый профиль: seasonal.active=none")
 
 
 func _test_unknown_item_falls_to_backup() -> void:

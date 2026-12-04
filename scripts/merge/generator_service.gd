@@ -19,6 +19,10 @@ var registry: DataRegistry
 var progression: ProgressionService
 var charges: int = 0
 var last_recharge_unix: float = 0.0
+## Генератор отложен: его нужно разместить на поле, но свободных клеток
+## нет (миграция полностью заполненного поля). Как только клетка
+## освобождается, GameState размещает генератор автоматически.
+var pending_placement := false
 
 var _rng := RandomNumberGenerator.new()
 
@@ -35,6 +39,7 @@ func _init(p_definition: GeneratorDefinition, p_board: BoardModel, p_registry: D
 func reset() -> void:
         charges = definition.initial_charges
         last_recharge_unix = Time.get_unix_time_from_system()
+        pending_placement = false
         charges_changed.emit(charges, definition.max_charges)
 
 
@@ -169,6 +174,7 @@ func to_dict() -> Dictionary:
                 "id": definition.id,
                 "charges": charges,
                 "last_recharge_unix": last_recharge_unix,
+                "pending_placement": pending_placement,
         }
 
 
@@ -177,4 +183,5 @@ func apply_dict(d: Dictionary) -> void:
                 return
         charges = clampi(int(d.get("charges", definition.initial_charges)), 0, definition.max_charges)
         last_recharge_unix = float(d.get("last_recharge_unix", Time.get_unix_time_from_system()))
+        pending_placement = bool(d.get("pending_placement", false))
         charges_changed.emit(charges, definition.max_charges)

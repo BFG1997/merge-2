@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_22"
+character_id = "marta"
+character_name = "Марта"
+quote = "Гости просят немного домашнего печенья к чаю"
+required_items = Array[Dictionary]([{"item_id": "baking_03", "count": 2}])
+reward_coins = 210
+reward_xp = 48
+reward_stars = 0
+is_story = true

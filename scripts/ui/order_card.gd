@@ -14,6 +14,9 @@ const REQ_ICON_SIZE := Vector2(44.0, 44.0)
 
 var order_id := ""
 var expanded := false
+## Цель обучения (этап 7): зелёная рамка карточки (и кнопки «Выдать»,
+## когда заказ готов). Не меняет геометрию карточки — только стили.
+var tutorial_marked := false
 
 var avatar: PanelContainer
 var avatar_text: Label
@@ -174,6 +177,9 @@ func refresh() -> void:
                 else:
                         count_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
         give_button.disabled = not bool(st.get("ready", false))
+        # рамка обучения перерисовывается по актуальному состоянию кнопки
+        if tutorial_marked:
+                _apply_tutorial_styles()
 
 
 func _apply_quote_mode() -> void:
@@ -185,6 +191,41 @@ func _apply_quote_mode() -> void:
                 quote_label.autowrap_mode = TextServer.AUTOWRAP_OFF
                 quote_label.custom_minimum_size = Vector2(0.0, 20.0)
                 quote_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+
+
+## Указатель цели обучения (этап 7): зелёная рамка карточки; кнопка
+## «Выдать» подсвечивается, когда заказ уже можно выполнить. Повторные
+## вызовы с тем же значением ничего не меняют; геометрия не меняется.
+func set_tutorial_mark(marked: bool) -> void:
+        if tutorial_marked == marked:
+                return
+        tutorial_marked = marked
+        _apply_tutorial_styles()
+
+
+func _apply_tutorial_styles() -> void:
+        if tutorial_marked:
+                add_theme_stylebox_override("panel",
+                                AppTheme.flat_box(Color("#FFF7EA"), AppTheme.COLOR_GREEN, 4, 18))
+                _mark_button(give_button, not give_button.disabled)
+        else:
+                remove_theme_stylebox_override("panel")
+                _mark_button(give_button, false)
+
+
+## Зелёная рамка кнопки (on=false — вернуть тему).
+func _mark_button(btn: Button, on: bool) -> void:
+        if on:
+                btn.add_theme_stylebox_override("normal",
+                                AppTheme.flat_box(AppTheme.COLOR_ACCENT, AppTheme.COLOR_GREEN, 3, 14))
+                btn.add_theme_stylebox_override("hover",
+                                AppTheme.flat_box(Color("#D28A69"), AppTheme.COLOR_GREEN, 3, 14))
+                btn.add_theme_stylebox_override("pressed",
+                                AppTheme.flat_box(AppTheme.COLOR_ACCENT_DARK, AppTheme.COLOR_GREEN, 3, 14))
+        else:
+                btn.remove_theme_stylebox_override("normal")
+                btn.remove_theme_stylebox_override("hover")
+                btn.remove_theme_stylebox_override("pressed")
 
 
 func _rebuild_req_slots(count: int) -> void:

@@ -18,7 +18,7 @@ var _current := ""
 
 func run_all(tree: SceneTree) -> bool:
         _tree = tree
-        print("=== Уютная мастерская: автотесты (этапы 1+2) ===")
+        print("=== Уютная мастерская: автотесты (этапы 1-6) ===")
         _header("поле (модель)")
         _test_place_and_duplicate()
         _test_move_item()
@@ -51,7 +51,8 @@ func run_all(tree: SceneTree) -> bool:
         _test_save_meta_fields()
         _test_corrupt_main_fallback_to_backup()
         _test_both_corrupt_starts_new_game()
-        _run_stage2()
+        # await: тестовый сценарий этапа 3 может ждать кадры (отложенные _ready UI)
+        await _run_stage2()
         print("=== ИТОГО: проверок %d, ошибок %d ===" % [_checks, _failures])
         return _failures == 0
 
@@ -561,13 +562,14 @@ func _test_save_meta_fields() -> void:
                 check(meta is Dictionary, "блок meta присутствует")
                 if meta is Dictionary:
                         var m: Dictionary = meta
-                        check(int(m.get("schema_version", 0)) == 2, "schema_version = 2")
+                        check(int(m.get("schema_version", 0)) == 8, "schema_version = 8")
                         check(int(m.get("revision", 0)) >= 1, "revision >= 1")
                         check(String(m.get("profile_id", "")) != "", "profile_id заполнен")
                         check(String(m.get("last_write_id", "")) != "", "last_write_id заполнен")
-                        check(String(m.get("app_version", "")) == "0.2.0", "app_version = 0.2.0")
+                        check(String(m.get("app_version", "")) == GAME_STATE_SCRIPT.APP_VERSION,
+                                        "app_version = " + GAME_STATE_SCRIPT.APP_VERSION)
                         check(String(m.get("updated_at", "")) != "", "updated_at заполнен")
-                for block in ["player", "board", "generators", "orders", "progression", "settings", "statistics", "tutorial"]:
+                for block in ["player", "board", "generators", "orders", "progression", "settings", "statistics", "tutorial", "inventory"]:
                         check(d.has(block), "корневой блок " + block)
                 var gens: Variant = d.get("generators")
                 if gens is Dictionary:

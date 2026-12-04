@@ -17,7 +17,8 @@ signal save_failed(reason: String)
 const FILE_MAIN := "profile_main.json"
 const FILE_BACKUP := "profile_backup.json"
 const FILE_TEMP := "profile_temp.json"
-const SCHEMA_VERSION_MAX := 2
+## Максимальная поддерживаемая схема сохранения (этап 9: схема 8).
+const SCHEMA_VERSION_MAX := 8
 
 var platform: PlatformService
 

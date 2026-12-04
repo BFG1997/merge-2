@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RepairDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "install_lamp"
+order_number = 8
+title = "Повесить лампу"
+description = "Повесить лампу над рабочим местом"
+required_order_id = "story_24"
+star_cost = 1
+show_layers = Array[String](["lamp"])
+hide_layers = Array[String]([])

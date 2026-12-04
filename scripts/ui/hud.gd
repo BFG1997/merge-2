@@ -1,56 +1,138 @@
 class_name Hud
-extends Control
-## Верхняя панель: уровень, опыт, монеты, звёзды, кнопка «Меню».
+extends VBoxContainer
+## Верхняя панель: ДВЕ строки вместо одной.
+##   строка 1: [Ур.][Опыт] ... [★][Монеты] — показатели игрока
+##   строка 2: .............. [Мастерская][Меню] — навигация справа
+## При доступной ширине центральной колонки (660) одна строка не помещалась:
+## минимальная ширина HUD доходила до 738–836, и кнопка «Меню» выходила за
+## край экрана. Две строки гарантируют, что всё видно целиком при любом
+## уровне валют: счётчики при необходимости плавно уменьшают шрифт
+## (не ниже STATS_FONT_MIN — текст остаётся читаемым), кнопки навигации
+## всегда полностью видны и нажимаются.
+## «Мастерская» скрывается, когда комната уже открыта (set_room_mode):
+## повторная кнопка навигации не нужна и не тратит ширину.
+## Этап 6: кнопка «Инвентарь · N/3» — только на экране поля (в комнате и
+## на декоре скрывается, чтобы инвентарь не перекрывал управление этих
+## экранов).
+## Этап 8: компактный индикатор доступной ежедневной награды — золотая
+## точка в углу кнопки «Меню» (set_daily_reward_badge). Индикатор —
+## дочерний элемент кнопки и не меняет геометрию HUD и остального UI.
 
 signal settings_requested
+signal workshop_requested
+signal inventory_requested
+
+## Базовый размер шрифта счётчиков (совпадает с темой).
+const STATS_FONT_BASE := 26
+## Нижняя граница уменьшения: ниже — уже нечитаемо, лучше пусть переносится.
+const STATS_FONT_MIN := 16
 
 var level_label: Label
 var xp_label: Label
 var coins_label: Label
 var stars_label: Label
+var workshop_button: Button
 var settings_button: Button
+## Кнопка инвентаря с показателем заполнения «Инвентарь · N/3».
+var inventory_button: Button
+## Компактный индикатор доступной ежедневной награды (этап 8): золотая
+## точка в углу кнопки «Меню»; не меняет геометрию HUD.
+var daily_badge: Label
+## Строка показателей (для автотестов компоновки).
+var stats_row: HBoxContainer
+## Строка кнопок навигации.
+var buttons_row: HBoxContainer
 
 var _pulses: Dictionary = {}
+var _stats_font := STATS_FONT_BASE
+## Цель обучения (этап 7): зелёная рамка кнопки «Мастерская» на шаге repair.
+var tutorial_marked := false
 
 
 func _ready() -> void:
         mouse_filter = MOUSE_FILTER_IGNORE
-        custom_minimum_size = Vector2(0.0, 64.0)
+        add_theme_constant_override("separation", 6)
 
-        var row := HBoxContainer.new()
-        row.set_anchors_preset(Control.PRESET_FULL_RECT)
-        row.add_theme_constant_override("separation", 12)
-        row.mouse_filter = MOUSE_FILTER_IGNORE
-        add_child(row)
+        # строка 1: показатели игрока
+        stats_row = HBoxContainer.new()
+        stats_row.add_theme_constant_override("separation", 12)
+        stats_row.mouse_filter = MOUSE_FILTER_IGNORE
+        add_child(stats_row)
 
         level_label = _make_label()
         xp_label = _make_label()
-        coins_label = _make_label()
         stars_label = _make_label()
+        coins_label = _make_label()
         stars_label.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
-
         var spacer := Control.new()
         spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         spacer.mouse_filter = MOUSE_FILTER_IGNORE
+        stats_row.add_child(level_label)
+        stats_row.add_child(xp_label)
+        stats_row.add_child(spacer)
+        stats_row.add_child(stars_label)
+        stats_row.add_child(coins_label)
 
-        settings_button = Button.new()
-        settings_button.text = Loc.t("hud.settings")
-        settings_button.custom_minimum_size = Vector2(132.0, 56.0)
+        # строка 2: навигация (справа)
+        buttons_row = HBoxContainer.new()
+        buttons_row.add_theme_constant_override("separation", 12)
+        buttons_row.mouse_filter = MOUSE_FILTER_IGNORE
+        add_child(buttons_row)
+
+        var b_spacer := Control.new()
+        b_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        b_spacer.mouse_filter = MOUSE_FILTER_IGNORE
+        buttons_row.add_child(b_spacer)
+
+        settings_button = _make_button(Loc.t("hud.settings"), 132.0)
         settings_button.pressed.connect(_on_settings_pressed)
-
-        row.add_child(level_label)
-        row.add_child(xp_label)
-        row.add_child(spacer)
-        row.add_child(stars_label)
-        row.add_child(coins_label)
-        row.add_child(settings_button)
+        workshop_button = _make_button(Loc.t("hud.workshop"), 190.0)
+        workshop_button.pressed.connect(_on_workshop_pressed)
+        inventory_button = _make_button(Loc.t("hud.inventory") % [0, 3], 206.0)
+        inventory_button.pressed.connect(_on_inventory_pressed)
+        buttons_row.add_child(workshop_button)
+        buttons_row.add_child(inventory_button)
+        buttons_row.add_child(settings_button)
+        _build_daily_badge()
 
         GameState.player.changed.connect(_on_player_changed)
+        GameState.inventory_changed.connect(_on_inventory_changed)
+        _update_inventory_count()
+        resized.connect(_fit_stats)
         _on_player_changed()
 
 
 func get_coins_position() -> Vector2:
         return coins_label.global_position + coins_label.size * 0.5
+
+
+## Золотая точка в углу кнопки «Меню»: награда доступна. Дочерний элемент
+## кнопки: геометрия HUD не меняется, повторные вызовы идемпотентны.
+func _build_daily_badge() -> void:
+        if settings_button == null:
+                return
+        daily_badge = Label.new()
+        daily_badge.name = "DailyBadge"
+        daily_badge.text = "●"
+        daily_badge.add_theme_font_size_override("font_size", 18)
+        daily_badge.add_theme_color_override("font_color", Color("#FFE08A"))
+        daily_badge.mouse_filter = MOUSE_FILTER_IGNORE
+        daily_badge.anchor_left = 1.0
+        daily_badge.anchor_right = 1.0
+        daily_badge.anchor_top = 0.0
+        daily_badge.anchor_bottom = 0.0
+        daily_badge.offset_left = -20.0
+        daily_badge.offset_right = -4.0
+        daily_badge.offset_top = 2.0
+        daily_badge.offset_bottom = 22.0
+        daily_badge.visible = false
+        settings_button.add_child(daily_badge)
+
+
+## Показать/скрыть индикатор доступной ежедневной награды (этап 8).
+func set_daily_reward_badge(on: bool) -> void:
+        if daily_badge != null and daily_badge.visible != on:
+                daily_badge.visible = on
 
 
 func pulse_coins() -> void:
@@ -59,8 +141,61 @@ func pulse_coins() -> void:
         _pulse(stars_label)
 
 
+## Режим экрана: в комнате кнопка «Мастерская» не нужна (экран уже открыт),
+## на поле — видна и ведёт в мастерскую. Кнопка «Инвентарь» — только на
+## поле: в комнате и на декоре инвентарь не открывается и не перекрывает
+## управление этих экранов.
+func set_room_mode(in_room: bool) -> void:
+        if workshop_button != null:
+                workshop_button.visible = not in_room
+        if inventory_button != null:
+                inventory_button.visible = not in_room
+
+
+## Показатель заполнения инвентаря на кнопке («Инвентарь · N/3»).
+func set_inventory_count(used: int, capacity: int) -> void:
+        if inventory_button != null:
+                inventory_button.text = Loc.t("hud.inventory") % [used, capacity]
+
+
+func _on_inventory_changed() -> void:
+        _update_inventory_count()
+
+
+func _update_inventory_count() -> void:
+        set_inventory_count(GameState.get_inventory_used_count(), GameState.get_inventory_capacity())
+
+
+func _on_inventory_pressed() -> void:
+        inventory_requested.emit()
+
+
 func _on_settings_pressed() -> void:
         settings_requested.emit()
+
+
+func _on_workshop_pressed() -> void:
+        workshop_requested.emit()
+
+
+## Указатель цели обучения (этап 7): зелёная рамка кнопки «Мастерская».
+## Повторные вызовы с тем же значением ничего не меняют; геометрия HUD
+## не меняется (только стили кнопки).
+func set_tutorial_mark(marked: bool) -> void:
+        if workshop_button == null or tutorial_marked == marked:
+                return
+        tutorial_marked = marked
+        if marked:
+                workshop_button.add_theme_stylebox_override("normal",
+                                AppTheme.flat_box(AppTheme.COLOR_ACCENT, AppTheme.COLOR_GREEN, 3, 14))
+                workshop_button.add_theme_stylebox_override("hover",
+                                AppTheme.flat_box(Color("#D28A69"), AppTheme.COLOR_GREEN, 3, 14))
+                workshop_button.add_theme_stylebox_override("pressed",
+                                AppTheme.flat_box(AppTheme.COLOR_ACCENT_DARK, AppTheme.COLOR_GREEN, 3, 14))
+        else:
+                workshop_button.remove_theme_stylebox_override("normal")
+                workshop_button.remove_theme_stylebox_override("hover")
+                workshop_button.remove_theme_stylebox_override("pressed")
 
 
 func _on_player_changed() -> void:
@@ -68,6 +203,38 @@ func _on_player_changed() -> void:
         xp_label.text = Loc.t("hud.xp") % GameState.player.xp
         coins_label.text = Loc.t("hud.coins") % GameState.player.coins
         stars_label.text = Loc.t("hud.stars") % GameState.player.stars
+        _fit_stats()
+
+
+## Адаптивные счётчики: если сумма ширин текстов не помещается в текущую
+## ширину панели, размер шрифта ступенчато уменьшается до STATS_FONT_MIN.
+## Панель никогда не расширяется за пределы доступной ширины, а текст
+## остаётся читаемым.
+func _fit_stats() -> void:
+        if stats_row == null or size.x <= 1.0:
+                return
+        var labels := [level_label, xp_label, stars_label, coins_label]
+        var sep := float(stats_row.get_theme_constant("separation"))
+        var fs := STATS_FONT_BASE
+        while fs > STATS_FONT_MIN and _stats_width(labels, fs) + sep * 3.0 > size.x:
+                fs -= 2
+        if fs == _stats_font:
+                return
+        _stats_font = fs
+        for l in labels:
+                (l as Label).add_theme_font_size_override("font_size", fs)
+
+
+## Ширина всех счётчиков при заданном размере шрифта.
+func _stats_width(labels: Array, fs: int) -> float:
+        var total := 0.0
+        for l in labels:
+                var font: Font = (l as Label).get_theme_default_font()
+                if font == null:
+                        font = AppTheme.default_font()
+                total += font.get_string_size((l as Label).text,
+                                HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
+        return total
 
 
 func _make_label() -> Label:
@@ -75,6 +242,14 @@ func _make_label() -> Label:
         l.mouse_filter = MOUSE_FILTER_IGNORE
         l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         return l
+
+
+func _make_button(text: String, min_width: float) -> Button:
+        var b := Button.new()
+        b.text = text
+        # не ниже 48 логических пикселей — требование тач-доступности
+        b.custom_minimum_size = Vector2(min_width, 56.0)
+        return b
 
 
 func _pulse(l: Label) -> void:

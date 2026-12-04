@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="DecorDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/decor_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+decor_id = "tabletop_craft"
+slot_id = "tabletop"
+variant_id = "craft"
+display_name = "Крафт"
+texture_path = "res://assets/room/decor/tabletop_craft.png"

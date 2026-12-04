@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_29"
+character_id = "tikhon"
+character_name = "Тихон"
+quote = "Соберём большой подарочный набор для финального дня"
+required_items = Array[Dictionary]([{"item_id": "packing_06", "count": 1}])
+reward_coins = 480
+reward_xp = 110
+reward_stars = 0
+is_story = true

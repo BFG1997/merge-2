@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RepairDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "install_shelf"
+order_number = 6
+title = "Установить полку"
+description = "Закрепить полку для инструментов"
+required_order_id = "story_18"
+star_cost = 1
+show_layers = Array[String](["shelf"])
+hide_layers = Array[String]([])

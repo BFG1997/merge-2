@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RepairDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "repair_window"
+order_number = 4
+title = "Починить окно"
+description = "Вставить стекло и покрасить раму"
+required_order_id = "story_12"
+star_cost = 1
+show_layers = Array[String](["window_repaired"])
+hide_layers = Array[String](["window_damaged"])

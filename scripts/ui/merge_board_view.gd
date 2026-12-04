@@ -8,6 +8,13 @@ extends Control
 ##
 ## Этап 2: генераторы обрабатываются по их id (клетка знает generator_id),
 ## состояние и заряды каждого генератора независимы.
+## Этап 6: режим выбора (selection_mode, включается при открытой панели
+## инвентаря): нажатие на предмет поля отправляет cell_tapped вместо
+## начала перетаскивания — выбор не может случайно превратиться в
+## перетаскивание, а drag-and-drop-слияние продолжает работать после
+## закрытия панели.
+
+signal cell_tapped(cell_index: int)
 
 const BOARD_W: float = BoardModel.COLS * BoardModel.CELL_SIZE + float(BoardModel.COLS - 1) * BoardModel.CELL_GAP
 const BOARD_H: float = BoardModel.ROWS * BoardModel.CELL_SIZE + float(BoardModel.ROWS - 1) * BoardModel.CELL_GAP
@@ -22,6 +29,15 @@ var cell_views: Array[MergeCellView] = []
 ## instance_id -> ItemView
 var item_views: Dictionary = {}
 var floating: ItemView = null
+## Режим выбора для инвентаря (этап 6): нажатия выбирают предметы,
+## перетаскивание не начинается (включается/выключает MainUI).
+var selection_mode := false
+## Клетка с выбранным предметом (-1 — выбора нет).
+var selected_cell := -1
+## Клетка — текущая цель обучения (этап 7), зелёная рамка; -1 — нет.
+var tutorial_cell := -1
+## Подсказка свободных клеток при выбранном предмете инвентаря.
+var free_hint := false
 
 var _drag_origin_id := ""
 var _return_tween: Tween
@@ -170,6 +186,11 @@ func _on_cell_changed(index: int) -> void:
         var cell := GameState.board.get_cell(index)
         if cell != null:
                 cell_views[index].set_kind(cell.kind)
+        # выбранный предмет мог уйти с клетки (перенос/слияние/заказ) —
+        # снимаем выбор; при изменениях поля обновляем подсказку свободных клеток
+        if selected_cell == index and (cell == null or cell.kind != BoardCell.Kind.ITEM):
+                set_selected_cell(-1)
+        refresh_free_hint()
 
 
 func _on_board_reset() -> void:
@@ -255,9 +276,15 @@ func _handle_press(idx: int) -> void:
         if cell == null:
                 return
         if cell.kind == BoardCell.Kind.GENERATOR:
-                # генератор вызывается по id клетки, а не по константе
+                # генератор вызывается по id клетки, а не по константе;
+                # в режиме выбора генератор также не выбирается как предмет
                 GameState.try_use_generator(cell.generator_id)
                 _flash_cell(idx)
+                return
+        if selection_mode:
+                # панель инвентаря открыта: нажатие выбирает предмет,
+                # перетаскивание не начинается (защита от случайного жеста)
+                cell_tapped.emit(idx)
                 return
         # предмет: пробуем начать перетаскивание
         drag.begin(idx)
@@ -289,6 +316,57 @@ func _process(delta: float) -> void:
 func cancel_drag() -> void:
         if drag != null and drag.is_active():
                 drag.cancel()
+
+
+# ---------------------------------------------------------------- выбор (этап 6)
+
+## Включить/выключить режим выбора (панель инвентаря открыта/закрыта).
+## При выключении выбор и подсказки снимаются; активное перетаскивание
+## отменяется (безопасно: модель не менялась).
+func set_selection_mode(enabled: bool) -> void:
+        selection_mode = enabled
+        if drag.is_active():
+                drag.cancel()
+        if not enabled:
+                set_selected_cell(-1)
+                set_free_hint(false)
+
+
+## Выделить предмет в клетке золотой рамкой (-1 — снять выбор).
+func set_selected_cell(cell_index: int) -> void:
+        selected_cell = cell_index
+        for i in range(cell_views.size()):
+                cell_views[i].set_selected(i == cell_index)
+
+
+## Указатель цели обучения (этап 7): зелёная рамка на клетке генератора.
+## Отдельный tutorial-стиль, не смешивается с золотой рамкой выбора;
+## подсветка не меняет геометрию поля (только перерисовка клеток).
+func set_tutorial_cell(cell_index: int) -> void:
+        if tutorial_cell == cell_index:
+                return
+        tutorial_cell = cell_index
+        for i in range(cell_views.size()):
+                cell_views[i].set_tutorial_mark(i == cell_index)
+
+
+## Мягкая подсветка свободных клеток (подсказка «куда можно вернуть
+## предмет из инвентаря»). Не конфликтует с подсветкой перетаскивания:
+## в режиме выбора перетаскивание не начинается.
+func set_free_hint(enabled: bool) -> void:
+        free_hint = enabled
+        for i in range(cell_views.size()):
+                var want: MergeCellView.Highlight = MergeCellView.Highlight.NONE
+                if enabled and GameState.board.is_empty(i):
+                        want = MergeCellView.Highlight.FREE_SOFT
+                cell_views[i].set_highlight(want)
+
+
+## Подсветка свободных клеток изменилась (предмет вернули/убрали) —
+## обновить подсказку, не меняя режим.
+func refresh_free_hint() -> void:
+        if free_hint:
+                set_free_hint(true)
 
 
 ## Обновление визуала ВСЕХ генераторов: текстура по состоянию, заряды,

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="OrderDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/order_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "story_25"
+character_id = "tikhon"
+character_name = "Тихон"
+quote = "Собери домик и подготовь для него подарочную коробку"
+required_items = Array[Dictionary]([{"item_id": "wood_04", "count": 1}, {"item_id": "packing_04", "count": 1}])
+reward_coins = 300
+reward_xp = 68
+reward_stars = 0
+is_story = true

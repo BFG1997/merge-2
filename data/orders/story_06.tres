@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1")
 id = "story_06"
-character_id = "tihon"
+character_id = "tikhon"
 character_name = "Тихон"
 quote = "Коробка готова? Тогда и мастерской пора становиться просторнее"
 required_items = Array[Dictionary]([{"item_id": "packing_04", "count": 1}])

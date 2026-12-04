@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RepairDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "remove_boxes"
+order_number = 1
+title = "Убрать коробки"
+description = "Вынести старые коробки и освободить место"
+required_order_id = "story_03"
+star_cost = 1
+show_layers = Array[String]([])
+hide_layers = Array[String](["boxes"])

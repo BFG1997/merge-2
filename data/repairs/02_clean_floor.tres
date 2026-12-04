@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RepairDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "clean_floor"
+order_number = 2
+title = "Очистить пол"
+description = "Отмыть пол от пыли и въевшейся грязи"
+required_order_id = "story_06"
+star_cost = 1
+show_layers = Array[String](["floor_clean"])
+hide_layers = Array[String](["floor_damaged"])

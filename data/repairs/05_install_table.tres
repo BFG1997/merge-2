@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="RepairDefinition" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/repair_definition.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = "install_table"
+order_number = 5
+title = "Установить стол"
+description = "Поставить рабочий стол для мастерской"
+required_order_id = "story_15"
+star_cost = 1
+show_layers = Array[String](["table"])
+hide_layers = Array[String]([])
