@@ -1,0 +1,302 @@
+{
+  "items_generators": {
+    "packing_01": {
+      "source": "Gemini_Generated_Image_134wt2134wt2134w.png",
+      "output": "assets/items/packing/packing_01.png"
+    },
+    "packing_02": {
+      "source": "Gemini_Generated_Image_u94a4ku94a4ku94a.png",
+      "output": "assets/items/packing/packing_02.png"
+    },
+    "packing_03": {
+      "source": "Gemini_Generated_Image_u94a4ku94a4ku94a(1).png",
+      "output": "assets/items/packing/packing_03.png"
+    },
+    "packing_04": {
+      "source": "Gemini_Generated_Image_u94a4ku94a4ku94a(2).png",
+      "output": "assets/items/packing/packing_04.png"
+    },
+    "packing_05": {
+      "source": "Gemini_Generated_Image_u94a4ku94a4ku94a(4).png",
+      "output": "assets/items/packing/packing_05.png"
+    },
+    "packing_06": {
+      "source": "Gemini_Generated_Image_u94a4ku94a4ku94a(3).png",
+      "output": "assets/items/packing/packing_06.png"
+    },
+    "wood_01": {
+      "source": "Gemini_Generated_Image_wodrdpwodrdpwodr.png",
+      "output": "assets/items/wood/wood_01.png"
+    },
+    "wood_02": {
+      "source": "Gemini_Generated_Image_wodrdpwodrdpwodr(1).png",
+      "output": "assets/items/wood/wood_02.png"
+    },
+    "wood_03": {
+      "source": "Gemini_Generated_Image_wodrdpwodrdpwodr(2).png",
+      "output": "assets/items/wood/wood_03.png"
+    },
+    "wood_04": {
+      "source": "Gemini_Generated_Image_wodrdpwodrdpwodr(3).png",
+      "output": "assets/items/wood/wood_04.png"
+    },
+    "wood_05": {
+      "source": "Gemini_Generated_Image_wodrdpwodrdpwodr(4).png",
+      "output": "assets/items/wood/wood_05.png"
+    },
+    "wood_06": {
+      "source": "Gemini_Generated_Image_wodrdpwodrdpwodr(5).png",
+      "output": "assets/items/wood/wood_06.png"
+    },
+    "sewing_01": {
+      "source": "Gemini_Generated_Image_cm03m3cm03m3cm03(2).png",
+      "output": "assets/items/sewing/sewing_01.png"
+    },
+    "sewing_02": {
+      "source": "Gemini_Generated_Image_cm03m3cm03m3cm03(3).png",
+      "output": "assets/items/sewing/sewing_02.png"
+    },
+    "sewing_03": {
+      "source": "Gemini_Generated_Image_cm03m3cm03m3cm03(4).png",
+      "output": "assets/items/sewing/sewing_03.png"
+    },
+    "sewing_04": {
+      "source": "Gemini_Generated_Image_cm03m3cm03m3cm03(5).png",
+      "output": "assets/items/sewing/sewing_04.png"
+    },
+    "sewing_05": {
+      "source": "Gemini_Generated_Image_cm03m3cm03m3cm03(6).png",
+      "output": "assets/items/sewing/sewing_05.png"
+    },
+    "sewing_06": {
+      "source": "Gemini_Generated_Image_cm03m3cm03m3cm03(7).png",
+      "output": "assets/items/sewing/sewing_06.png"
+    },
+    "baking_01": {
+      "source": "Gemini_Generated_Image_olxw4uolxw4uolxw(1).png",
+      "output": "assets/items/baking/baking_01.png"
+    },
+    "baking_02": {
+      "source": "Gemini_Generated_Image_olxw4uolxw4uolxw.png",
+      "output": "assets/items/baking/baking_02.png"
+    },
+    "baking_03": {
+      "source": "Gemini_Generated_Image_ix7urix7urix7uri(6).png",
+      "output": "assets/items/baking/baking_03.png"
+    },
+    "baking_04": {
+      "source": "Gemini_Generated_Image_ix7urix7urix7uri(5).png",
+      "output": "assets/items/baking/baking_04.png"
+    },
+    "baking_05": {
+      "source": "Gemini_Generated_Image_ix7urix7urix7uri(4).png",
+      "output": "assets/items/baking/baking_05.png"
+    },
+    "baking_06": {
+      "source": "Gemini_Generated_Image_ix7urix7urix7uri(3).png",
+      "output": "assets/items/baking/baking_06.png"
+    },
+    "workshop_box": {
+      "source": "Gemini_Generated_Image_cm03m3cm03m3cm03(8).png",
+      "output": "assets/generators/workshop_box.png"
+    },
+    "pantry": {
+      "source": "pantry.png",
+      "output": "assets/generators/pantry.png"
+    },
+    "pantry_ready": {
+      "source": "pantry_ready.png",
+      "output": "assets/generators/pantry_ready.png"
+    },
+    "pantry_empty": {
+      "source": "pantry_empty.png",
+      "output": "assets/generators/pantry_empty.png"
+    }
+  },
+  "icons": {
+    "icon_board": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_board.png"
+    },
+    "icon_workshop": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_workshop.png"
+    },
+    "icon_inventory": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_inventory.png"
+    },
+    "icon_orders": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_orders.png"
+    },
+    "icon_daily": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_daily.png"
+    },
+    "icon_settings": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_settings.png"
+    },
+    "icon_coin": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_coin.png"
+    },
+    "icon_star": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_star.png"
+    },
+    "icon_experience": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_experience.png"
+    },
+    "icon_repair": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_repair.png"
+    },
+    "icon_decor": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_decor.png"
+    },
+    "icon_rewarded": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_rewarded.png"
+    },
+    "icon_cloud_save": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_cloud_save.png"
+    },
+    "icon_back": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_back.png"
+    },
+    "icon_close": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_close.png"
+    },
+    "icon_confirmed": {
+      "source": "Gemini_Generated_Image_2qd1mt2qd1mt2qd1.jpeg",
+      "output": "assets/ui/icons/icon_confirmed.png"
+    }
+  },
+  "room": {
+    "base": {
+      "source": "Gemini_Generated_Image_j1f13bj1f13bj1f1.jpeg",
+      "output": "assets/room/base.png"
+    },
+    "floor_damaged": {
+      "source": "Gemini_Generated_Image_fyrfd8fyrfd8fyrf.png",
+      "output": "assets/room/floor_damaged.png"
+    },
+    "floor_clean": {
+      "source": "Gemini_Generated_Image_fyrfd8fyrfd8fyrf(1).png",
+      "output": "assets/room/floor_clean.png"
+    },
+    "walls_damaged": {
+      "source": "Gemini_Generated_Image_fyrfd8fyrfd8fyrf(2).png",
+      "output": "assets/room/walls_damaged.png"
+    },
+    "walls_repaired": {
+      "source": "Gemini_Generated_Image_fyrfd8fyrfd8fyrf(3).png",
+      "output": "assets/room/walls_repaired.png"
+    },
+    "window_damaged": {
+      "source": "Gemini_Generated_Image_fyrfd8fyrfd8fyrf(4).png",
+      "output": "assets/room/window_damaged.png"
+    },
+    "window_repaired": {
+      "source": "Gemini_Generated_Image_fyrfd8fyrfd8fyrf(5).png",
+      "output": "assets/room/window_repaired.png"
+    },
+    "table": {
+      "source": "Gemini_Generated_Image_fyrfd8fyrfd8fyrf(6).png",
+      "output": "assets/room/table.png"
+    },
+    "shelf": {
+      "source": "Gemini_Generated_Image_prskpyprskpyprsk(2).png",
+      "output": "assets/room/shelf.png"
+    },
+    "chair": {
+      "source": "Gemini_Generated_Image_prskpyprskpyprsk(3).png",
+      "output": "assets/room/chair.png"
+    },
+    "boxes": {
+      "source": "Gemini_Generated_Image_x3ev54x3ev54x3ev.png",
+      "output": "assets/room/boxes.png"
+    },
+    "lamp": {
+      "source": "Gemini_Generated_Image_prskpyprskpyprsk(4).png",
+      "output": "assets/room/lamp.png"
+    },
+    "plant": {
+      "source": "Gemini_Generated_Image_prskpyprskpyprsk(1).png",
+      "output": "assets/room/plant.png"
+    },
+    "finishing": {
+      "source": "Gemini_Generated_Image_prskpyprskpyprsk(6).png",
+      "output": "assets/room/finishing.png"
+    }
+  },
+  "decor": {
+    "rug_sage": {
+      "source": "Gemini_Generated_Image_ffrcmoffrcmoffrc.jpeg",
+      "output": "assets/room/decor/rug_sage.png"
+    },
+    "rug_terracotta": {
+      "source": "Gemini_Generated_Image_ffrcmoffrcmoffrc(1).jpeg",
+      "output": "assets/room/decor/rug_terracotta.png"
+    },
+    "rug_craft": {
+      "source": "Gemini_Generated_Image_ffrcmoffrcmoffrc(2).jpeg",
+      "output": "assets/room/decor/rug_craft.png"
+    },
+    "wall_art_sage": {
+      "source": "Gemini_Generated_Image_g896agg896agg896.jpeg",
+      "output": "assets/room/decor/wall_art_sage.png"
+    },
+    "wall_art_terracotta": {
+      "source": "Gemini_Generated_Image_g896agg896agg896(1).jpeg",
+      "output": "assets/room/decor/wall_art_terracotta.png"
+    },
+    "wall_art_craft": {
+      "source": "Gemini_Generated_Image_g896agg896agg896(2).jpeg",
+      "output": "assets/room/decor/wall_art_craft.png"
+    },
+    "curtains_sage": {
+      "source": "Gemini_Generated_Image_xcl8w5xcl8w5xcl8.jpeg",
+      "output": "assets/room/decor/curtains_sage.png"
+    },
+    "curtains_terracotta": {
+      "source": "Gemini_Generated_Image_xcl8w5xcl8w5xcl8(1).jpeg",
+      "output": "assets/room/decor/curtains_terracotta.png"
+    },
+    "curtains_craft": {
+      "source": "Gemini_Generated_Image_xcl8w5xcl8w5xcl8(2).jpeg",
+      "output": "assets/room/decor/curtains_craft.png"
+    },
+    "tabletop_sage": {
+      "source": "Gemini_Generated_Image_t4sf30t4sf30t4sf.jpeg",
+      "output": "assets/room/decor/tabletop_sage.png"
+    },
+    "tabletop_terracotta": {
+      "source": "Gemini_Generated_Image_t4sf30t4sf30t4sf(1).jpeg",
+      "output": "assets/room/decor/tabletop_terracotta.png"
+    },
+    "tabletop_craft": {
+      "source": "Gemini_Generated_Image_t4sf30t4sf30t4sf(2).jpeg",
+      "output": "assets/room/decor/tabletop_craft.png"
+    },
+    "lamp_sage": {
+      "source": "Gemini_Generated_Image_19vqq119vqq119vq.jpeg",
+      "output": "assets/room/decor/lamp_sage.png"
+    },
+    "lamp_terracotta": {
+      "source": "Gemini_Generated_Image_19vqq119vqq119vq(1).jpeg",
+      "output": "assets/room/decor/lamp_terracotta.png"
+    },
+    "lamp_craft": {
+      "source": "Gemini_Generated_Image_19vqq119vqq119vq(2).jpeg",
+      "output": "assets/room/decor/lamp_craft.png"
+    }
+  }
+}

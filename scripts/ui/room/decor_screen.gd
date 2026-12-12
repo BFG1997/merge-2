@@ -69,7 +69,7 @@ func _build_ui() -> void:
         top.mouse_filter = MOUSE_FILTER_IGNORE
         col.add_child(top)
         back_button = Button.new()
-        back_button.text = Loc.t("decor.back_to_room")
+        AppTheme.configure_button(back_button, "icon_back", Loc.t("decor.back_to_room"))
         back_button.custom_minimum_size = Vector2(190.0, 56.0)
         back_button.pressed.connect(func() -> void: back_requested.emit())
         top.add_child(back_button)

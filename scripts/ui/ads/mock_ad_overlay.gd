@@ -150,7 +150,7 @@ func _build() -> void:
         # --- кнопка «Завершить и получить награду» (только rewarded)
         complete_button = Button.new()
         complete_button.name = "CompleteButton"
-        complete_button.text = Loc.t("ads.mock_complete")
+        AppTheme.configure_button(complete_button, "icon_rewarded", Loc.t("ads.mock_complete"))
         complete_button.add_theme_font_size_override("font_size", 24)
         complete_button.custom_minimum_size = Vector2(0.0, MIN_TOUCH_HEIGHT)
         complete_button.pressed.connect(
@@ -160,7 +160,7 @@ func _build() -> void:
         # --- кнопка закрытия (всегда)
         close_button = Button.new()
         close_button.name = "CloseButton"
-        close_button.text = Loc.t("ads.mock_close")
+        AppTheme.configure_button(close_button, "icon_close", Loc.t("ads.mock_close"))
         close_button.add_theme_font_size_override("font_size", 24)
         close_button.custom_minimum_size = Vector2(0.0, MIN_TOUCH_HEIGHT)
         close_button.pressed.connect(

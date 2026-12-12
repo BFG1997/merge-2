@@ -1,0 +1,159 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+GRAPHICS_QA_OK: item packing_01
+GRAPHICS_QA_OK: item packing_02
+GRAPHICS_QA_OK: item packing_03
+GRAPHICS_QA_OK: item packing_04
+GRAPHICS_QA_OK: item packing_05
+GRAPHICS_QA_OK: item packing_06
+GRAPHICS_QA_OK: item wood_01
+GRAPHICS_QA_OK: item wood_02
+GRAPHICS_QA_OK: item wood_03
+GRAPHICS_QA_OK: item wood_04
+GRAPHICS_QA_OK: item wood_05
+GRAPHICS_QA_OK: item wood_06
+GRAPHICS_QA_OK: item sewing_01
+GRAPHICS_QA_OK: item sewing_02
+GRAPHICS_QA_OK: item sewing_03
+GRAPHICS_QA_OK: item sewing_04
+GRAPHICS_QA_OK: item sewing_05
+GRAPHICS_QA_OK: item sewing_06
+GRAPHICS_QA_OK: item baking_01
+GRAPHICS_QA_OK: item baking_02
+GRAPHICS_QA_OK: item baking_03
+GRAPHICS_QA_OK: item baking_04
+GRAPHICS_QA_OK: item baking_05
+GRAPHICS_QA_OK: item baking_06
+GRAPHICS_QA_OK: all 24 item textures
+GRAPHICS_QA_OK: generator res://assets/generators/workshop_box.png
+GRAPHICS_QA_OK: generator res://assets/generators/workshop_box.png
+GRAPHICS_QA_OK: generator res://assets/generators/workshop_box.png
+GRAPHICS_QA_OK: generator res://assets/generators/pantry.png
+GRAPHICS_QA_OK: generator res://assets/generators/pantry_ready.png
+GRAPHICS_QA_OK: generator res://assets/generators/pantry_empty.png
+GRAPHICS_QA_OK: room base
+GRAPHICS_QA_OK: room floor_damaged
+GRAPHICS_QA_OK: room floor_clean
+GRAPHICS_QA_OK: room walls_damaged
+GRAPHICS_QA_OK: room walls_repaired
+GRAPHICS_QA_OK: room window_damaged
+GRAPHICS_QA_OK: room window_repaired
+GRAPHICS_QA_OK: room table
+GRAPHICS_QA_OK: room shelf
+GRAPHICS_QA_OK: room chair
+GRAPHICS_QA_OK: room boxes
+GRAPHICS_QA_OK: room lamp
+GRAPHICS_QA_OK: room plant
+GRAPHICS_QA_OK: room finishing
+GRAPHICS_QA_OK: decor curtains_craft
+GRAPHICS_QA_OK: decor curtains_sage
+GRAPHICS_QA_OK: decor curtains_terracotta
+GRAPHICS_QA_OK: decor rug_craft
+GRAPHICS_QA_OK: decor rug_sage
+GRAPHICS_QA_OK: decor rug_terracotta
+GRAPHICS_QA_OK: decor wall_art_craft
+GRAPHICS_QA_OK: decor wall_art_sage
+GRAPHICS_QA_OK: decor wall_art_terracotta
+GRAPHICS_QA_OK: decor tabletop_craft
+GRAPHICS_QA_OK: decor tabletop_sage
+GRAPHICS_QA_OK: decor tabletop_terracotta
+GRAPHICS_QA_OK: decor lamp_craft
+GRAPHICS_QA_OK: decor lamp_sage
+GRAPHICS_QA_OK: decor lamp_terracotta
+GRAPHICS_QA_OK: all 15 decor textures
+GRAPHICS_QA_OK: icon board
+GRAPHICS_QA_OK: icon workshop
+GRAPHICS_QA_OK: icon inventory
+GRAPHICS_QA_OK: icon orders
+GRAPHICS_QA_OK: icon daily
+GRAPHICS_QA_OK: icon settings
+GRAPHICS_QA_OK: icon coin
+GRAPHICS_QA_OK: icon star
+GRAPHICS_QA_OK: icon experience
+GRAPHICS_QA_OK: icon repair
+GRAPHICS_QA_OK: icon decor
+GRAPHICS_QA_OK: icon rewarded
+GRAPHICS_QA_OK: icon cloud_save
+GRAPHICS_QA_OK: icon back
+GRAPHICS_QA_OK: icon close
+GRAPHICS_QA_OK: icon confirmed
+GRAPHICS_QA_OK: all 16 UI icons
+GRAPHICS_QA_OK: board is 6x8
+GRAPHICS_QA_OK: schema version remains 8
+GRAPHICS_QA_OK: board width is 88-92 percent
+GRAPHICS_QA_OK: final app icon configured
+GRAPHICS_QA_OK: final app icon 1024x1024
+GRAPHICS_QA_OK: launcher res://assets/icons/launcher_main_192.png
+GRAPHICS_QA_OK: launcher res://assets/icons/launcher_fg_432.png
+GRAPHICS_QA_OK: launcher res://assets/icons/launcher_bg_432.png
+GRAPHICS_QA_OK: tutorial does not overlap board
+GRAPHICS_QA_OK: tutorial does not overlap bottom navigation
+GRAPHICS_QA_OK: bottom navigation fully visible
+GRAPHICS_QA_OK: screenshot 00_tutorial 720x1280
+GRAPHICS_QA_OK: screenshot 01_main 720x1280
+GRAPHICS_QA_OK: screenshot 02_orders 720x1280
+GRAPHICS_QA_OK: screenshot 03_four_chains 720x1280
+GRAPHICS_QA_OK: screenshot 04_all_24_items 720x1280
+GRAPHICS_QA_OK: screenshot 05_room_00_initial 720x1280
+GRAPHICS_QA_OK: repair remove_boxes
+GRAPHICS_QA_OK: screenshot 06_room_01_remove_boxes 720x1280
+GRAPHICS_QA_OK: repair clean_floor
+GRAPHICS_QA_OK: screenshot 06_room_02_clean_floor 720x1280
+GRAPHICS_QA_OK: repair repair_walls
+GRAPHICS_QA_OK: screenshot 06_room_03_repair_walls 720x1280
+GRAPHICS_QA_OK: repair repair_window
+GRAPHICS_QA_OK: screenshot 06_room_04_repair_window 720x1280
+GRAPHICS_QA_OK: repair install_table
+GRAPHICS_QA_OK: screenshot 06_room_05_install_table 720x1280
+GRAPHICS_QA_OK: repair install_shelf
+GRAPHICS_QA_OK: screenshot 06_room_06_install_shelf 720x1280
+GRAPHICS_QA_OK: repair install_chair
+GRAPHICS_QA_OK: screenshot 06_room_07_install_chair 720x1280
+GRAPHICS_QA_OK: repair install_lamp
+GRAPHICS_QA_OK: screenshot 06_room_08_install_lamp 720x1280
+GRAPHICS_QA_OK: repair install_plant
+GRAPHICS_QA_OK: screenshot 06_room_09_install_plant 720x1280
+GRAPHICS_QA_OK: repair finish_workshop
+GRAPHICS_QA_OK: screenshot 06_room_10_finish_workshop 720x1280
+GRAPHICS_QA_OK: all ten repairs finished
+GRAPHICS_QA_OK: select curtains sage
+GRAPHICS_QA_OK: select rug sage
+GRAPHICS_QA_OK: select wall_art sage
+GRAPHICS_QA_OK: select tabletop sage
+GRAPHICS_QA_OK: select lamp sage
+GRAPHICS_QA_OK: screenshot 07_room_sage 720x1280
+GRAPHICS_QA_OK: screenshot 08_decor_sage 720x1280
+GRAPHICS_QA_OK: select curtains terracotta
+GRAPHICS_QA_OK: select rug terracotta
+GRAPHICS_QA_OK: select wall_art terracotta
+GRAPHICS_QA_OK: select tabletop terracotta
+GRAPHICS_QA_OK: select lamp terracotta
+GRAPHICS_QA_OK: screenshot 07_room_terracotta 720x1280
+GRAPHICS_QA_OK: screenshot 08_decor_terracotta 720x1280
+GRAPHICS_QA_OK: select curtains craft
+GRAPHICS_QA_OK: select rug craft
+GRAPHICS_QA_OK: select wall_art craft
+GRAPHICS_QA_OK: select tabletop craft
+GRAPHICS_QA_OK: select lamp craft
+GRAPHICS_QA_OK: screenshot 07_room_craft 720x1280
+GRAPHICS_QA_OK: screenshot 08_decor_craft 720x1280
+GRAPHICS_QA_OK: repair state survives load
+GRAPHICS_QA_OK: five decor choices survive load
+GRAPHICS_QA_OK: load does not add revision
+GRAPHICS_QA_OK: selected decor survives load
+GRAPHICS_QA_OK: inventory move 0
+GRAPHICS_QA_OK: inventory move 1
+GRAPHICS_QA_OK: screenshot 09_inventory 720x1280
+GRAPHICS_QA_OK: screenshot 10_daily_reward 720x1280
+GRAPHICS_QA_OK: screenshot 11_settings 720x1280
+GRAPHICS_QA_OK: pantry charges ready
+GRAPHICS_QA_OK: pantry texture ready
+GRAPHICS_QA_OK: screenshot 12_pantry_ready 720x1280
+GRAPHICS_QA_OK: pantry charges normal
+GRAPHICS_QA_OK: pantry texture normal
+GRAPHICS_QA_OK: screenshot 12_pantry_normal 720x1280
+GRAPHICS_QA_OK: pantry charges empty
+GRAPHICS_QA_OK: pantry texture empty
+GRAPHICS_QA_OK: screenshot 12_pantry_empty 720x1280
+GRAPHICS_QA_TOTAL: 155 checks, 0 failures

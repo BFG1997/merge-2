@@ -1,0 +1,809 @@
+{
+  "count": 73,
+  "errors": [],
+  "files": [
+    {
+      "file": "assets/items/packing/packing_01.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 562240
+    },
+    {
+      "file": "assets/items/packing/packing_02.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 527719
+    },
+    {
+      "file": "assets/items/packing/packing_03.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 708530
+    },
+    {
+      "file": "assets/items/packing/packing_04.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 593050
+    },
+    {
+      "file": "assets/items/packing/packing_05.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1080002
+    },
+    {
+      "file": "assets/items/packing/packing_06.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1012023
+    },
+    {
+      "file": "assets/items/wood/wood_01.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 679068
+    },
+    {
+      "file": "assets/items/wood/wood_02.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 806583
+    },
+    {
+      "file": "assets/items/wood/wood_03.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 700223
+    },
+    {
+      "file": "assets/items/wood/wood_04.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 955661
+    },
+    {
+      "file": "assets/items/wood/wood_05.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1039454
+    },
+    {
+      "file": "assets/items/wood/wood_06.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1039040
+    },
+    {
+      "file": "assets/items/sewing/sewing_01.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 497082
+    },
+    {
+      "file": "assets/items/sewing/sewing_02.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 841623
+    },
+    {
+      "file": "assets/items/sewing/sewing_03.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 554142
+    },
+    {
+      "file": "assets/items/sewing/sewing_04.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 875448
+    },
+    {
+      "file": "assets/items/sewing/sewing_05.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1020603
+    },
+    {
+      "file": "assets/items/sewing/sewing_06.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 1007111
+    },
+    {
+      "file": "assets/items/baking/baking_01.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 844222
+    },
+    {
+      "file": "assets/items/baking/baking_02.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 993772
+    },
+    {
+      "file": "assets/items/baking/baking_03.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 929090
+    },
+    {
+      "file": "assets/items/baking/baking_04.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 892037
+    },
+    {
+      "file": "assets/items/baking/baking_05.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 961088
+    },
+    {
+      "file": "assets/items/baking/baking_06.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 973434
+    },
+    {
+      "file": "assets/generators/workshop_box.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 858863
+    },
+    {
+      "file": "assets/generators/pantry.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 893177
+    },
+    {
+      "file": "assets/generators/pantry_ready.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 907194
+    },
+    {
+      "file": "assets/generators/pantry_empty.png",
+      "width": 1024,
+      "height": 1024,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 848390
+    },
+    {
+      "file": "assets/room/base.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        255,
+        255
+      ],
+      "bytes": 1862199
+    },
+    {
+      "file": "assets/room/boxes.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 377334
+    },
+    {
+      "file": "assets/room/floor_damaged.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 555306
+    },
+    {
+      "file": "assets/room/floor_clean.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 495352
+    },
+    {
+      "file": "assets/room/walls_damaged.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 990016
+    },
+    {
+      "file": "assets/room/walls_repaired.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 807797
+    },
+    {
+      "file": "assets/room/window_damaged.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 157409
+    },
+    {
+      "file": "assets/room/window_repaired.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 142996
+    },
+    {
+      "file": "assets/room/table.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 235940
+    },
+    {
+      "file": "assets/room/shelf.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 77540
+    },
+    {
+      "file": "assets/room/chair.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 86142
+    },
+    {
+      "file": "assets/room/lamp.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 51117
+    },
+    {
+      "file": "assets/room/plant.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 74737
+    },
+    {
+      "file": "assets/room/finishing.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 94857
+    },
+    {
+      "file": "assets/room/decor/curtains_craft.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 172567
+    },
+    {
+      "file": "assets/room/decor/curtains_sage.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 165685
+    },
+    {
+      "file": "assets/room/decor/curtains_terracotta.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 172916
+    },
+    {
+      "file": "assets/room/decor/lamp_craft.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 43853
+    },
+    {
+      "file": "assets/room/decor/lamp_sage.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 45452
+    },
+    {
+      "file": "assets/room/decor/lamp_terracotta.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 46050
+    },
+    {
+      "file": "assets/room/decor/rug_craft.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 312068
+    },
+    {
+      "file": "assets/room/decor/rug_sage.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 312639
+    },
+    {
+      "file": "assets/room/decor/rug_terracotta.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 317991
+    },
+    {
+      "file": "assets/room/decor/tabletop_craft.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 60377
+    },
+    {
+      "file": "assets/room/decor/tabletop_sage.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 38137
+    },
+    {
+      "file": "assets/room/decor/tabletop_terracotta.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 38210
+    },
+    {
+      "file": "assets/room/decor/wall_art_craft.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 92625
+    },
+    {
+      "file": "assets/room/decor/wall_art_sage.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 85781
+    },
+    {
+      "file": "assets/room/decor/wall_art_terracotta.png",
+      "width": 1440,
+      "height": 1440,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 83197
+    },
+    {
+      "file": "assets/ui/icons/icon_back.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 40017
+    },
+    {
+      "file": "assets/ui/icons/icon_board.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 62657
+    },
+    {
+      "file": "assets/ui/icons/icon_close.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 67236
+    },
+    {
+      "file": "assets/ui/icons/icon_cloud_save.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 42645
+    },
+    {
+      "file": "assets/ui/icons/icon_coin.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 71652
+    },
+    {
+      "file": "assets/ui/icons/icon_confirmed.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 50093
+    },
+    {
+      "file": "assets/ui/icons/icon_daily.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 72434
+    },
+    {
+      "file": "assets/ui/icons/icon_decor.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 62631
+    },
+    {
+      "file": "assets/ui/icons/icon_experience.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 54533
+    },
+    {
+      "file": "assets/ui/icons/icon_inventory.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 77299
+    },
+    {
+      "file": "assets/ui/icons/icon_orders.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 52295
+    },
+    {
+      "file": "assets/ui/icons/icon_repair.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 53281
+    },
+    {
+      "file": "assets/ui/icons/icon_rewarded.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 63112
+    },
+    {
+      "file": "assets/ui/icons/icon_settings.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 66897
+    },
+    {
+      "file": "assets/ui/icons/icon_star.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 52092
+    },
+    {
+      "file": "assets/ui/icons/icon_workshop.png",
+      "width": 256,
+      "height": 256,
+      "mode": "RGBA",
+      "alpha_extrema": [
+        0,
+        255
+      ],
+      "bytes": 62002
+    }
+  ]
+}

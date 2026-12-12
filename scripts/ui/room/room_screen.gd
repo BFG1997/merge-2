@@ -60,7 +60,7 @@ func _build_ui() -> void:
         top.mouse_filter = MOUSE_FILTER_IGNORE
         col.add_child(top)
         back_button = Button.new()
-        back_button.text = Loc.t("room.back_to_field")
+        AppTheme.configure_button(back_button, "icon_back", Loc.t("room.back_to_field"))
         back_button.custom_minimum_size = Vector2(190.0, 56.0)
         back_button.pressed.connect(func() -> void: back_requested.emit())
         top.add_child(back_button)
@@ -122,6 +122,7 @@ func _build_ui() -> void:
         reason_label.add_theme_color_override("font_color", AppTheme.COLOR_ACCENT_DARK)
         card_col.add_child(reason_label)
         repair_button = Button.new()
+        AppTheme.configure_button(repair_button, "icon_repair")
         repair_button.custom_minimum_size = Vector2(0.0, 60.0)
         repair_button.pressed.connect(_on_repair_pressed)
         card_col.add_child(repair_button)
@@ -138,7 +139,7 @@ func _build_ui() -> void:
 
         # кнопка «Декор»: только после финального ремонта (finish_workshop)
         decor_button = Button.new()
-        decor_button.text = Loc.t("room.decor_button")
+        AppTheme.configure_button(decor_button, "icon_decor", Loc.t("room.decor_button"))
         decor_button.custom_minimum_size = Vector2(0.0, 56.0)
         decor_button.visible = false
         decor_button.pressed.connect(func() -> void: decor_requested.emit())

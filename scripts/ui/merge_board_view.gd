@@ -386,18 +386,18 @@ func _update_generator_visuals() -> void:
                 var state: int = GameState.generator_state(gid)
                 var textures: Dictionary = rec.get("textures", {})
                 var tex: Texture2D = textures.get("normal")
+                var charges: int = GameState.generator_display_charges(gid)
+                var svc := GameState.get_generator_service(gid)
+                var max_charges: int = svc.definition.max_charges if svc != null else 30
                 match state:
                         0:
                                 var ready: Texture2D = textures.get("ready")
-                                if ready != null:
+                                if ready != null and charges >= max_charges:
                                         tex = ready
                         1:
                                 var empty: Texture2D = textures.get("empty")
                                 if empty != null:
                                         tex = empty
-                var charges: int = GameState.generator_display_charges(gid)
-                var svc := GameState.get_generator_service(gid)
-                var max_charges: int = svc.definition.max_charges if svc != null else 30
                 var text := "%d/%d" % [charges, max_charges]
                 cell_views[idx].set_generator_visual(tex, String(rec.get("label", "")), text, state, rec.get("color", Color("#7B5E4B")))
 

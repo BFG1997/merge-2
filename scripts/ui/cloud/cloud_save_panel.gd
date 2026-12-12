@@ -185,6 +185,12 @@ func _make_button(node_name: String, key: String) -> Button:
         var b := Button.new()
         b.name = node_name
         b.text = Loc.t(key)
+        var icon_name := "icon_cloud_save"
+        if key == "cloud.delete":
+                icon_name = "icon_close"
+        elif key == "cloud.close":
+                icon_name = "icon_back"
+        AppTheme.configure_button(b, icon_name, Loc.t(key))
         b.custom_minimum_size = Vector2(0.0, MIN_TOUCH_HEIGHT)
         return b
 

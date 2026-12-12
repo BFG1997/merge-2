@@ -75,7 +75,7 @@ func _ready() -> void:
         header.add_child(title_label)
 
         close_button = Button.new()
-        close_button.text = Loc.t("inventory.close")
+        AppTheme.configure_button(close_button, "icon_close", "")
         close_button.add_theme_font_size_override("font_size", 34)
         close_button.custom_minimum_size = Vector2(64.0, MIN_TOUCH_HEIGHT)
         close_button.pressed.connect(func() -> void: close_requested.emit())

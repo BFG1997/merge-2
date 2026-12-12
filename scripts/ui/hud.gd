@@ -23,7 +23,7 @@ signal workshop_requested
 signal inventory_requested
 
 ## Базовый размер шрифта счётчиков (совпадает с темой).
-const STATS_FONT_BASE := 26
+const STATS_FONT_BASE := 24
 ## Нижняя граница уменьшения: ниже — уже нечитаемо, лучше пусть переносится.
 const STATS_FONT_MIN := 16
 
@@ -40,6 +40,7 @@ var inventory_button: Button
 var daily_badge: Label
 ## Строка показателей (для автотестов компоновки).
 var stats_row: HBoxContainer
+var stat_icons: Array[TextureRect] = []
 ## Строка кнопок навигации.
 var buttons_row: HBoxContainer
 
@@ -68,10 +69,16 @@ func _ready() -> void:
         spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         spacer.mouse_filter = MOUSE_FILTER_IGNORE
         stats_row.add_child(level_label)
+        stats_row.add_child(AppTheme.make_icon("icon_experience", 44.0))
         stats_row.add_child(xp_label)
         stats_row.add_child(spacer)
+        stats_row.add_child(AppTheme.make_icon("icon_star", 44.0))
         stats_row.add_child(stars_label)
+        stats_row.add_child(AppTheme.make_icon("icon_coin", 44.0))
         stats_row.add_child(coins_label)
+        for child in stats_row.get_children():
+                if child is TextureRect:
+                        stat_icons.append(child)
 
         # строка 2: навигация (справа)
         buttons_row = HBoxContainer.new()
@@ -85,10 +92,13 @@ func _ready() -> void:
         buttons_row.add_child(b_spacer)
 
         settings_button = _make_button(Loc.t("hud.settings"), 132.0)
+        AppTheme.configure_button(settings_button, "icon_settings", Loc.t("hud.settings"))
         settings_button.pressed.connect(_on_settings_pressed)
         workshop_button = _make_button(Loc.t("hud.workshop"), 190.0)
+        AppTheme.configure_button(workshop_button, "icon_workshop", Loc.t("hud.workshop"))
         workshop_button.pressed.connect(_on_workshop_pressed)
         inventory_button = _make_button(Loc.t("hud.inventory") % [0, 3], 206.0)
+        AppTheme.configure_button(inventory_button, "icon_inventory", Loc.t("hud.inventory") % [0, 3])
         inventory_button.pressed.connect(_on_inventory_pressed)
         buttons_row.add_child(workshop_button)
         buttons_row.add_child(inventory_button)
@@ -216,8 +226,11 @@ func _fit_stats() -> void:
         var labels := [level_label, xp_label, stars_label, coins_label]
         var sep := float(stats_row.get_theme_constant("separation"))
         var fs := STATS_FONT_BASE
-        while fs > STATS_FONT_MIN and _stats_width(labels, fs) + sep * 3.0 > size.x:
+        while fs > STATS_FONT_MIN and _stats_width(labels, fs) + sep * 7.0 > size.x:
                 fs -= 2
+        var show_icons := _stats_width(labels, fs) + sep * 7.0 <= size.x
+        for texture in stat_icons:
+                texture.visible = show_icons
         if fs == _stats_font:
                 return
         _stats_font = fs
@@ -234,7 +247,7 @@ func _stats_width(labels: Array, fs: int) -> float:
                         font = AppTheme.default_font()
                 total += font.get_string_size((l as Label).text,
                                 HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-        return total
+        return total + 132.0
 
 
 func _make_label() -> Label:
@@ -249,6 +262,7 @@ func _make_button(text: String, min_width: float) -> Button:
         b.text = text
         # не ниже 48 логических пикселей — требование тач-доступности
         b.custom_minimum_size = Vector2(min_width, 56.0)
+        b.add_theme_font_size_override("font_size", 22)
         return b
 
 

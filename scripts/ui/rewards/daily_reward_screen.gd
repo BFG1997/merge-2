@@ -109,7 +109,7 @@ func _build() -> void:
 
         var close_button := Button.new()
         close_button.name = "CloseButton"
-        close_button.text = Loc.t("inventory.close")
+        AppTheme.configure_button(close_button, "icon_close", "")
         close_button.add_theme_font_size_override("font_size", 34)
         close_button.custom_minimum_size = Vector2(64.0, MIN_TOUCH_HEIGHT)
         close_button.pressed.connect(func() -> void: close_requested.emit())
@@ -151,7 +151,7 @@ func _build() -> void:
         # --- кнопка получения
         claim_button = Button.new()
         claim_button.name = "ClaimButton"
-        claim_button.text = Loc.t("daily.claim") % 50
+        AppTheme.configure_button(claim_button, "icon_confirmed", Loc.t("daily.claim") % 50)
         claim_button.custom_minimum_size = Vector2(0.0, 56.0)
         claim_button.pressed.connect(_on_claim_pressed)
         col.add_child(claim_button)
@@ -177,7 +177,7 @@ func _build() -> void:
         # --- возврат в меню
         var back_button := Button.new()
         back_button.name = "BackButton"
-        back_button.text = Loc.t("daily.close")
+        AppTheme.configure_button(back_button, "icon_back", Loc.t("daily.close"))
         back_button.custom_minimum_size = Vector2(0.0, MIN_TOUCH_HEIGHT)
         back_button.pressed.connect(func() -> void: close_requested.emit())
         col.add_child(back_button)

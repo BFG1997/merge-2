@@ -72,6 +72,9 @@ var cloud_panel: CloudSavePanel
 ## Нижний отступ панели (виден только при открытой панели).
 var inventory_bottom_spacer: Control
 var board_wrap: CenterContainer
+var bottom_nav: HBoxContainer
+var bottom_buttons: Array[Button] = []
+var tutorial_layout_spacer: Control
 ## Текущий режим: false — merge-поле, true — комната.
 var in_room := false
 ## Панель инвентаря открыта (выбор предметов на поле разрешён).
@@ -137,10 +140,10 @@ func _build_layout() -> void:
         hcenter.add_child(lspacer)
 
         var col := VBoxContainer.new()
-        col.add_theme_constant_override("separation", 12)
+        col.add_theme_constant_override("separation", 4)
         col.mouse_filter = MOUSE_FILTER_IGNORE
         col.custom_minimum_size = Vector2(660.0, 0.0)
-        col.size_flags_vertical = Control.SIZE_FILL
+        col.size_flags_vertical = Control.SIZE_EXPAND_FILL
         hcenter.add_child(col)
 
         var rspacer := Control.new()
@@ -212,9 +215,9 @@ func _build_layout() -> void:
         board_wrap.add_child(board_view)
 
         # панель инвентаря (этап 6): нижняя выдвижная часть колонки,
-        # поле остаётся полностью видимым и доступным для выбора предметов;
-        # снизу — переключаемый отступ, чтобы панель не упиралась в край
-        # экрана (при закрытой панели отступ скрыт — компоновка прежняя)
+        # поле остаётся полностью видимым; заказы и нижняя навигация
+        # временно скрываются, чтобы крупное поле и слоты помещались;
+        # снизу — переключаемый отступ до края экрана
         inventory_panel = InventoryPanel.new()
         inventory_panel.visible = false
         inventory_panel.close_requested.connect(func() -> void: toggle_inventory(false))
@@ -232,7 +235,7 @@ func _build_layout() -> void:
         status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         status_label.mouse_filter = MOUSE_FILTER_IGNORE
-        status_label.custom_minimum_size = Vector2(0.0, 44.0)
+        status_label.custom_minimum_size = Vector2(0.0, 28.0)
         status_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
         col.add_child(status_label)
 
@@ -252,6 +255,42 @@ func _build_layout() -> void:
         decor_screen.visible = false
         decor_screen.back_requested.connect(func() -> void: show_decor(false))
         col.add_child(decor_screen)
+
+        tutorial_layout_spacer = Control.new()
+        tutorial_layout_spacer.custom_minimum_size = Vector2(0.0, 60.0)
+        tutorial_layout_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        tutorial_layout_spacer.visible = false
+        col.add_child(tutorial_layout_spacer)
+
+        bottom_nav = HBoxContainer.new()
+        bottom_nav.name = "BottomNavigation"
+        bottom_nav.add_theme_constant_override("separation", 8)
+        bottom_nav.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        col.add_child(bottom_nav)
+        var nav_definitions := [
+                ["icon_board", Loc.t("hud.field")],
+                ["icon_workshop", Loc.t("hud.workshop")],
+                ["icon_inventory", "Инвентарь"],
+                ["icon_daily", Loc.t("hud.reward")],
+        ]
+        for i in range(nav_definitions.size()):
+                var definition: Array = nav_definitions[i]
+                var button := Button.new()
+                AppTheme.configure_button(button, String(definition[0]), String(definition[1]))
+                button.custom_minimum_size = Vector2(0.0, 64.0)
+                button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+                button.add_theme_font_size_override("font_size", 17)
+                button.add_theme_constant_override("icon_max_width", 48)
+                bottom_nav.add_child(button)
+                bottom_buttons.append(button)
+        bottom_buttons[0].pressed.connect(func() -> void: show_room(false))
+        bottom_buttons[1].pressed.connect(func() -> void: show_room(true))
+        bottom_buttons[2].pressed.connect(func() -> void:
+                if in_room:
+                        show_room(false)
+                toggle_inventory(not inventory_open))
+        bottom_buttons[3].pressed.connect(func() -> void: show_daily(true))
+        _refresh_bottom_nav()
 
         toast_label = Label.new()
         toast_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -275,7 +314,7 @@ func _build_layout() -> void:
         # поверх остального, но не перехватывает ввод (только кнопка
         # «Пропустить» обрабатывает нажатия)
         tutorial_overlay = TutorialOverlay.new()
-        tutorial_overlay.setup(board_view, order_cards, room_screen, hud)
+        tutorial_overlay.setup(board_view, order_cards, room_screen, hud, bottom_nav)
         tutorial_overlay.skip_requested.connect(func() -> void: GameState.skip_tutorial())
         safe_area.add_child(tutorial_overlay)
 
@@ -504,8 +543,30 @@ func show_room(show: bool) -> void:
                 _refresh_orders()
                 _update_status()
         _refresh_tutorial()
+        _refresh_bottom_nav()
         # комната/декор — не безопасный момент для interstitial (этап 9)
         _update_ads_ui_safe()
+
+
+func _refresh_bottom_nav() -> void:
+        for i in range(bottom_buttons.size()):
+                var button := bottom_buttons[i]
+                var active := (i == 0 and not in_room) or (i == 1 and in_room)
+                if active:
+                        var selected := AppTheme.flat_box(Color("#E7EEDF"), AppTheme.COLOR_GREEN, 3, 14)
+                        button.add_theme_stylebox_override("normal", selected)
+                        button.add_theme_stylebox_override("hover", selected)
+                        button.add_theme_stylebox_override("pressed", selected)
+                        button.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
+                        button.add_theme_color_override("font_hover_color", AppTheme.COLOR_TEXT)
+                        button.add_theme_color_override("font_pressed_color", AppTheme.COLOR_TEXT)
+                else:
+                        button.remove_theme_stylebox_override("normal")
+                        button.remove_theme_stylebox_override("hover")
+                        button.remove_theme_stylebox_override("pressed")
+                        button.remove_theme_color_override("font_color")
+                        button.remove_theme_color_override("font_hover_color")
+                        button.remove_theme_color_override("font_pressed_color")
 
 
 ## Переход между комнатой и экраном декора (этап 5). Состояние поля,
@@ -566,6 +627,10 @@ func toggle_inventory(open: bool) -> void:
                 _clear_selection()
                 board_view.set_selection_mode(false)
         inventory_panel.visible = open
+        if orders_row != null:
+                orders_row.visible = not open and not in_room
+        if bottom_nav != null:
+                bottom_nav.visible = not open
         if inventory_bottom_spacer != null:
                 inventory_bottom_spacer.visible = open
         # строка состояния уступает место панели (поле остаётся доступным)
@@ -918,7 +983,7 @@ func _open_settings() -> void:
         # открытие экрана ничего не начисляет
         var daily_btn := Button.new()
         daily_btn.name = "DailyMenuItem"
-        daily_btn.text = Loc.t("daily.menu_item")
+        AppTheme.configure_button(daily_btn, "icon_daily", Loc.t("daily.menu_item"))
         daily_btn.custom_minimum_size = Vector2(0.0, 56.0)
         daily_btn.pressed.connect(func() -> void:
                 dlg.hide()
@@ -931,7 +996,7 @@ func _open_settings() -> void:
         # после подтверждённого rewarded-callback
         var ads_btn := Button.new()
         ads_btn.name = "RewardedAdsMenuItem"
-        ads_btn.text = Loc.t("ads.menu_item")
+        AppTheme.configure_button(ads_btn, "icon_rewarded", Loc.t("ads.menu_item"))
         ads_btn.custom_minimum_size = Vector2(0.0, 56.0)
         var ads_status: Dictionary = GameState.get_ads_status()
         ads_btn.disabled = not bool(ads_status.get("rewarded_available", false))
@@ -961,7 +1026,7 @@ func _open_settings() -> void:
         # никакой имитации успешной синхронизации
         var cloud_btn := Button.new()
         cloud_btn.name = "CloudMenuItem"
-        cloud_btn.text = Loc.t("cloud.menu_item")
+        AppTheme.configure_button(cloud_btn, "icon_cloud_save", Loc.t("cloud.menu_item"))
         cloud_btn.custom_minimum_size = Vector2(0.0, 56.0)
         cloud_btn.pressed.connect(func() -> void:
                 dlg.hide()
@@ -1064,13 +1129,16 @@ func _apply_safe_area() -> void:
         var window := get_window()
         if vp == null or window == null:
                 return
+        var vp_size: Vector2 = vp.get_visible_rect().size
+        if OS.get_name() in ["Windows", "Linux", "macOS"]:
+                _set_safe_rect(Rect2(Vector2.ZERO, vp_size))
+                return
         var wa: Rect2i = DisplayServer.get_display_safe_area()
         var win_size: Vector2i = window.size
         var x0: int = clampi(wa.position.x, 0, win_size.x)
         var y0: int = clampi(wa.position.y, 0, win_size.y)
         var x1: int = clampi(wa.end.x, 0, win_size.x)
         var y1: int = clampi(wa.end.y, 0, win_size.y)
-        var vp_size: Vector2 = vp.get_visible_rect().size
         if x1 - x0 <= 10 or y1 - y0 <= 10 or vp_size.x <= 1.0 or vp_size.y <= 1.0:
                 _set_safe_rect(Rect2(Vector2.ZERO, vp_size))
                 return
@@ -1081,6 +1149,7 @@ func _apply_safe_area() -> void:
 
 
 func _set_safe_rect(r: Rect2) -> void:
+        r = r.grow_individual(-8.0, -8.0, -8.0, -8.0)
         safe_area.anchor_left = 0.0
         safe_area.anchor_top = 0.0
         safe_area.anchor_right = 0.0
@@ -2151,6 +2220,11 @@ func _refresh_tutorial() -> void:
                                 decor_screen != null and decor_screen.visible,
                                 inventory_open,
                                 daily_screen != null and daily_screen.visible)
+        if tutorial_layout_spacer != null:
+                tutorial_layout_spacer.visible = tutorial_overlay.visible \
+                                and tutorial_overlay.hint_panel.visible and not in_room
+        if status_label != null:
+                status_label.visible = not in_room and not inventory_open
 
 
 ## Детерминированные демо-скриншоты обучения (этап 7): перед построением

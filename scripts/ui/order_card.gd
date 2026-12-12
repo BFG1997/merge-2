@@ -1,16 +1,16 @@
 class_name OrderCardView
 extends PanelContainer
 ## Компактная карточка заказа — один из до трёх активных заказов.
-## Свёрнутый режим: инициал персонажа, имя, одна строка реплики с
-## многоточием, до трёх иконок требований с количеством have/need,
-## награда и кнопка «Выдать» (активна только при готовности).
+## Свёрнутый режим: инициал персонажа, имя, до трёх иконок требований
+## с количеством have/need, полная награда и кнопка «Выдать» (активна
+## только при готовности). Реплика показывается в развёрнутом режиме.
 ## Нажатие на карточку разворачивает полную реплику (обратно к свёрнутой —
 ## повторным нажатием). Кнопки карты не обрабатывают это нажатие.
 ## Один класс обслуживает любую карточку — отдельной логики на карточку нет.
 
 signal message_requested(text: String)
 
-const REQ_ICON_SIZE := Vector2(44.0, 44.0)
+const REQ_ICON_SIZE := Vector2(40.0, 40.0)
 
 var order_id := ""
 var expanded := false
@@ -32,7 +32,7 @@ var _req_slots: Array = []
 
 func _ready() -> void:
         mouse_filter = MOUSE_FILTER_STOP
-        custom_minimum_size = Vector2(0.0, 178.0)
+        custom_minimum_size = Vector2(0.0, 132.0)
         _build()
         _connect()
         refresh()
@@ -51,7 +51,7 @@ func _build() -> void:
         vb.add_child(top)
 
         avatar = PanelContainer.new()
-        avatar.custom_minimum_size = Vector2(36.0, 36.0)
+        avatar.custom_minimum_size = Vector2(28.0, 28.0)
         avatar.mouse_filter = MOUSE_FILTER_IGNORE
         avatar.add_theme_stylebox_override(
                 "panel",
@@ -65,7 +65,7 @@ func _build() -> void:
         avatar.add_child(avatar_text)
         top.add_child(avatar)
 
-        name_label = _make_label(19)
+        name_label = _make_label(16)
         name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
         top.add_child(name_label)
@@ -76,7 +76,7 @@ func _build() -> void:
         top.add_child(star_label)
 
         # строка 2: реплика (свёрнутая — одна строка с многоточием)
-        quote_label = _make_label(15)
+        quote_label = _make_label(14)
         quote_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
         vb.add_child(quote_label)
 
@@ -92,17 +92,19 @@ func _build() -> void:
         bottom.mouse_filter = MOUSE_FILTER_IGNORE
         vb.add_child(bottom)
 
-        reward_label = _make_label(15)
+        reward_label = _make_label(13)
         reward_label.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
         reward_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         reward_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-        reward_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+        reward_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        reward_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
         bottom.add_child(reward_label)
 
         give_button = Button.new()
-        give_button.text = Loc.t("order.give")
-        give_button.add_theme_font_size_override("font_size", 19)
-        give_button.custom_minimum_size = Vector2(104.0, 48.0)
+        AppTheme.configure_button(give_button, "icon_orders", Loc.t("order.give"))
+        give_button.add_theme_font_size_override("font_size", 16)
+        give_button.add_theme_constant_override("icon_max_width", 40)
+        give_button.custom_minimum_size = Vector2(96.0, 44.0)
         give_button.pressed.connect(_on_give_pressed)
         bottom.add_child(give_button)
 
@@ -183,14 +185,13 @@ func refresh() -> void:
 
 
 func _apply_quote_mode() -> void:
+        quote_label.visible = expanded
         if expanded:
                 quote_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
                 quote_label.custom_minimum_size = Vector2(0.0, 64.0)
                 quote_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
         else:
-                quote_label.autowrap_mode = TextServer.AUTOWRAP_OFF
-                quote_label.custom_minimum_size = Vector2(0.0, 20.0)
-                quote_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+                quote_label.custom_minimum_size = Vector2.ZERO
 
 
 ## Указатель цели обучения (этап 7): зелёная рамка карточки; кнопка

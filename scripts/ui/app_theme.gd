@@ -49,6 +49,30 @@ static func default_font() -> Font:
         return sf
 
 
+static func icon(icon_name: String) -> Texture2D:
+        return SpriteLoader.load_sprite("res://assets/ui/icons/%s.png" % icon_name)
+
+
+static func configure_button(button: Button, icon_name: String, text: String = "") -> void:
+        button.text = text
+        var texture := icon(icon_name)
+        if texture != null:
+                button.icon = texture
+                button.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+                button.add_theme_constant_override("icon_max_width", 48)
+                button.add_theme_constant_override("h_separation", 8)
+
+
+static func make_icon(icon_name: String, side: float = 28.0) -> TextureRect:
+        var view := TextureRect.new()
+        view.texture = icon(icon_name)
+        view.custom_minimum_size = Vector2(side, side)
+        view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+        view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+        return view
+
+
 ## StyleBoxFlat с кэшем (одинаковые боксы не пересоздаются).
 static func flat_box(bg: Color, border: Color, border_w: int, radius: int) -> StyleBoxFlat:
         var key := "%s_%s_%d_%d" % [bg.to_html(false), border.to_html(false), border_w, radius]

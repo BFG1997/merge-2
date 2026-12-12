@@ -13,8 +13,8 @@ signal board_reset
 
 const COLS: int = 6
 const ROWS: int = 8
-const CELL_SIZE: float = 72.0
-const CELL_GAP: float = 8.0
+const CELL_SIZE: float = 100.0
+const CELL_GAP: float = 7.0
 const CELL_COUNT: int = COLS * ROWS
 
 var cells: Array[BoardCell] = []

@@ -10,7 +10,8 @@ extends Control
 ##    (никакого полноэкранного STOP-слоя);
 ##  - панель не участвует в контейнерах: не меняет геометрию BoardView,
 ##    карточек заказов и RoomView (только собственные position/size);
-##  - на поле панель снизу (не закрывает генератор и карточки заказов),
+##  - на поле компактная панель размещается в зарезервированном MainUI
+##    промежутке над нижней навигацией и не перекрывает поле или кнопки;
 ##    в комнате — над карточкой ремонта (не закрывает кнопку ремонта);
 ##    при открытой панели инвентаря подсказка временно скрывается и не
 ##    мешает слотам;
@@ -43,6 +44,7 @@ var board_view: MergeBoardView
 var order_cards: Array = []
 var room_screen: RoomScreen
 var hud: Hud
+var bottom_nav: Control
 
 var hint_panel: PanelContainer
 var hint_title: Label
@@ -71,55 +73,53 @@ func _build_panel() -> void:
         var margin := MarginContainer.new()
         margin.add_theme_constant_override("margin_left", PANEL_MARGIN)
         margin.add_theme_constant_override("margin_right", PANEL_MARGIN)
-        margin.add_theme_constant_override("margin_top", 10.0)
-        margin.add_theme_constant_override("margin_bottom", 10.0)
+        margin.add_theme_constant_override("margin_top", 4.0)
+        margin.add_theme_constant_override("margin_bottom", 4.0)
         margin.mouse_filter = MOUSE_FILTER_IGNORE
         hint_panel.add_child(margin)
 
-        var col := VBoxContainer.new()
-        col.add_theme_constant_override("separation", 6)
-        col.mouse_filter = MOUSE_FILTER_IGNORE
-        margin.add_child(col)
+        var row := HBoxContainer.new()
+        row.add_theme_constant_override("separation", 12)
+        row.mouse_filter = MOUSE_FILTER_IGNORE
+        margin.add_child(row)
 
-        # заголовок шага + кнопка «Пропустить» (единственный STOP-элемент)
-        var header := HBoxContainer.new()
-        header.add_theme_constant_override("separation", 12)
-        header.mouse_filter = MOUSE_FILTER_IGNORE
-        col.add_child(header)
+        var text_col := VBoxContainer.new()
+        text_col.add_theme_constant_override("separation", 0)
+        text_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        text_col.mouse_filter = MOUSE_FILTER_IGNORE
+        row.add_child(text_col)
 
         hint_title = Label.new()
-        hint_title.add_theme_font_size_override("font_size", 26)
+        hint_title.add_theme_font_size_override("font_size", 18)
         hint_title.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
-        hint_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         hint_title.mouse_filter = MOUSE_FILTER_IGNORE
-        header.add_child(hint_title)
+        text_col.add_child(hint_title)
 
         skip_button = Button.new()
         skip_button.text = Loc.t("tutorial.skip")
-        skip_button.custom_minimum_size = Vector2(190.0, MIN_TOUCH_HEIGHT)
+        skip_button.custom_minimum_size = Vector2(170.0, MIN_TOUCH_HEIGHT)
         skip_button.pressed.connect(func() -> void: skip_requested.emit())
-        header.add_child(skip_button)
+        row.add_child(skip_button)
 
-        # текст шага: перенос по словам; минимальная ширина фиксирует
-        # расчёт высоты панели (панель — не в контейнере)
         hint_label = Label.new()
         hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        hint_label.add_theme_font_size_override("font_size", 22)
+        hint_label.add_theme_font_size_override("font_size", 16)
         hint_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
-        hint_label.custom_minimum_size = Vector2(PANEL_WIDTH - PANEL_MARGIN * 2.0 - 8.0, 0.0)
+        hint_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         hint_label.mouse_filter = MOUSE_FILTER_IGNORE
-        col.add_child(hint_label)
+        text_col.add_child(hint_label)
 
         visible = false
 
 
 ## Привязка к целям подсветки (вызывается MainUI один раз при построении).
 func setup(p_board_view: MergeBoardView, p_order_cards: Array,
-                p_room_screen: RoomScreen, p_hud: Hud) -> void:
+                p_room_screen: RoomScreen, p_hud: Hud, p_bottom_nav: Control = null) -> void:
         board_view = p_board_view
         order_cards = p_order_cards
         room_screen = p_room_screen
         hud = p_hud
+        bottom_nav = p_bottom_nav
 
 
 func _process(_delta: float) -> void:
@@ -196,7 +196,7 @@ func refresh(in_room: bool, decor_open: bool, inventory_open: bool,
                         _hide_all()
                         return
         hint_title.text = title
-        hint_title.visible = title != ""
+        hint_title.visible = false
         hint_label.text = text
         visible = true
         hint_panel.visible = not inventory_open
@@ -253,6 +253,8 @@ func _place_panel() -> void:
                         y = maxf(y, hud_bottom + TOP_LIMIT_OVER_HUD)
         else:
                 y = size.y - _panel_h - BOTTOM_MARGIN
+                if bottom_nav != null and bottom_nav.is_visible_in_tree():
+                        y = _local_y(bottom_nav.get_global_rect().position.y) - _panel_h - 8.0
         y = clampf(y, 0.0, maxf(size.y - _panel_h - BOTTOM_MARGIN, 0.0))
         var p := Vector2(x + SIDE_MARGIN * 0.0, y)
         if _panel_pos.distance_to(p) > 0.5:
