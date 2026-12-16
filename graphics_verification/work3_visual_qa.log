@@ -1,0 +1,121 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+WORK3_QA_OK: six items in packing
+WORK3_QA_OK: item resource packing_01
+WORK3_QA_OK: item resource packing_02
+WORK3_QA_OK: item resource packing_03
+WORK3_QA_OK: item resource packing_04
+WORK3_QA_OK: item resource packing_05
+WORK3_QA_OK: item resource packing_06
+WORK3_QA_OK: six items in wood
+WORK3_QA_OK: item resource wood_01
+WORK3_QA_OK: item resource wood_02
+WORK3_QA_OK: item resource wood_03
+WORK3_QA_OK: item resource wood_04
+WORK3_QA_OK: item resource wood_05
+WORK3_QA_OK: item resource wood_06
+WORK3_QA_OK: six items in sewing
+WORK3_QA_OK: item resource sewing_01
+WORK3_QA_OK: item resource sewing_02
+WORK3_QA_OK: item resource sewing_03
+WORK3_QA_OK: item resource sewing_04
+WORK3_QA_OK: item resource sewing_05
+WORK3_QA_OK: item resource sewing_06
+WORK3_QA_OK: six items in baking
+WORK3_QA_OK: item resource baking_01
+WORK3_QA_OK: item resource baking_02
+WORK3_QA_OK: item resource baking_03
+WORK3_QA_OK: item resource baking_04
+WORK3_QA_OK: item resource baking_05
+WORK3_QA_OK: item resource baking_06
+WORK3_QA_OK: icon resource board
+WORK3_QA_OK: icon resource workshop
+WORK3_QA_OK: icon resource inventory
+WORK3_QA_OK: icon resource orders
+WORK3_QA_OK: icon resource daily
+WORK3_QA_OK: icon resource settings
+WORK3_QA_OK: icon resource coin
+WORK3_QA_OK: icon resource star
+WORK3_QA_OK: icon resource experience
+WORK3_QA_OK: icon resource repair
+WORK3_QA_OK: icon resource decor
+WORK3_QA_OK: icon resource rewarded
+WORK3_QA_OK: icon resource cloud_save
+WORK3_QA_OK: icon resource back
+WORK3_QA_OK: icon resource close
+WORK3_QA_OK: icon resource confirmed
+WORK3_QA_OK: board remains 6x8
+WORK3_QA_OK: save schema remains 8
+WORK3_QA_OK: 30 story orders and 10 repairs remain
+WORK3_QA_OK: workshop_box recharge is ten seconds
+WORK3_QA_OK: pantry recharge is ten seconds
+WORK3_QA_OK: screenshot 01_main_720x1280 (720, 1280)
+WORK3_QA_OK: main board does not overlap status
+WORK3_QA_OK: main bottom navigation fully visible
+WORK3_QA_OK: screenshot 02_main_wide_1280x720 (1280, 720)
+WORK3_QA_OK: wide bottom navigation fully visible
+WORK3_QA_OK: rabbit order card is active
+WORK3_QA_OK: rabbit order hint title
+WORK3_QA_OK: rabbit order hint source
+WORK3_QA_OK: screenshot 03_rabbit_order_hint (720, 1280)
+WORK3_QA_OK: source item spawned from workshop box
+WORK3_QA_OK: source item title
+WORK3_QA_OK: six-icon sewing chain
+WORK3_QA_OK: screenshot 04_sewing_source_chain (720, 1280)
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_02
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_02
+WORK3_QA_OK: visual path merge sewing_03
+WORK3_QA_OK: visual path merge wood_01
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_02
+WORK3_QA_OK: visual path merge wood_01
+WORK3_QA_OK: visual path merge wood_02
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge wood_01
+WORK3_QA_OK: visual path merge wood_01
+WORK3_QA_OK: visual path merge wood_02
+WORK3_QA_OK: visual path merge wood_03
+WORK3_QA_OK: visual path merge sewing_02
+WORK3_QA_OK: visual path merge sewing_03
+WORK3_QA_OK: visual path merge sewing_04
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge wood_01
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_02
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_02
+WORK3_QA_OK: visual path merge sewing_03
+WORK3_QA_OK: visual path merge wood_01
+WORK3_QA_OK: visual path merge wood_02
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_02
+WORK3_QA_OK: visual path merge wood_01
+WORK3_QA_OK: visual path merge sewing_01
+WORK3_QA_OK: visual path merge sewing_02
+WORK3_QA_OK: visual path merge sewing_03
+WORK3_QA_OK: visual path merge sewing_04
+WORK3_QA_OK: visual path merge sewing_05
+WORK3_QA_OK: visual rabbit created through generator and merges
+WORK3_QA_OK: screenshot 05_created_rabbit (720, 1280)
+WORK3_QA_OK: generator timer shows charges and next charge
+WORK3_QA_OK: screenshot 06_workshop_box_timer (720, 1280)
+WORK3_QA_OK: screenshot 07_workshop (720, 1280)
+WORK3_QA_OK: inventory screenshot move
+WORK3_QA_OK: inventory screenshot move
+WORK3_QA_OK: screenshot 08_inventory (720, 1280)
+WORK3_QA_OK: screenshot 09_settings (720, 1280)
+WORK3_QA_OK: screenshot 10_daily_reward (720, 1280)
+WORK3_QA_OK: pantry texture ready
+WORK3_QA_OK: screenshot 11_pantry_ready (720, 1280)
+WORK3_QA_OK: pantry texture normal
+WORK3_QA_OK: screenshot 11_pantry_normal (720, 1280)
+WORK3_QA_OK: pantry texture empty
+WORK3_QA_OK: screenshot 11_pantry_empty (720, 1280)
+WORK3_QA_TOTAL: 117 checks, 0 failures

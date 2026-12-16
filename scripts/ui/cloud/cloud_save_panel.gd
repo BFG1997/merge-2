@@ -126,21 +126,21 @@ func _build() -> void:
 
         _local_label = Label.new()
         _local_label.name = "CloudLocalInfo"
-        _local_label.add_theme_font_size_override("font_size", 18)
+        _local_label.add_theme_font_size_override("font_size", 20)
         _local_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
         _local_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         vb.add_child(_local_label)
 
         _cloud_label = Label.new()
         _cloud_label.name = "CloudCloudInfo"
-        _cloud_label.add_theme_font_size_override("font_size", 18)
+        _cloud_label.add_theme_font_size_override("font_size", 20)
         _cloud_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
         _cloud_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         vb.add_child(_cloud_label)
 
         _message_label = Label.new()
         _message_label.name = "CloudMessage"
-        _message_label.add_theme_font_size_override("font_size", 18)
+        _message_label.add_theme_font_size_override("font_size", 20)
         _message_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
         _message_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         _message_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -495,7 +495,7 @@ func _show_conflict_dialog(st: Dictionary) -> void:
         text_label.text = Loc.t("cloud.conflict.text") % [
                         local_rev, local_updated, cloud_rev, cloud_updated]
         text_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        text_label.add_theme_font_size_override("font_size", 18)
+        text_label.add_theme_font_size_override("font_size", 20)
         text_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
         vb.add_child(text_label)
         var load_btn := Button.new()

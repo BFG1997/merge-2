@@ -289,12 +289,12 @@ func _test_generator_recharge_math() -> void:
         check(gen.charges == 30, "стартовые заряды 30")
         gen.charges = 0
         gen.last_recharge_unix = 1000.0
-        gen.recompute(1059.0)
-        check(gen.charges == 0, "59 секунд не дают заряд")
-        gen.recompute(1060.0)
-        check(gen.charges == 1, "60 секунд дают заряд")
-        gen.recompute(1600.0)
-        check(gen.charges == 10, "заряды накапливаются (10 из 600 сек)")
+        gen.recompute(1009.0)
+        check(gen.charges == 0, "9 секунд не дают заряд")
+        gen.recompute(1010.0)
+        check(gen.charges == 1, "10 секунд дают заряд")
+        gen.recompute(1100.0)
+        check(gen.charges == 10, "заряды накапливаются (10 из 100 сек)")
         gen.charges = 30
         gen.recompute(106000.0)
         check(gen.charges == 30, "заряды не превышают max_charges")
@@ -490,15 +490,25 @@ func _test_generator_cannot_be_dragged() -> void:
 func _test_missing_png_safe() -> void:
         _current = "missing_png_safe"
         var reg := _registry()
+        var path := "res://assets/items/sewing/sewing_01.png"
         check(reg.get_item("sewing_01") != null, "определение предмета загружено")
-        check(ResourceLoader.exists("res://assets/items/sewing/sewing_01.png") == false, "PNG в проекте отсутствует")
-        check(SpriteLoader.load_sprite("res://assets/items/sewing/sewing_01.png") == null, "отсутствующий PNG -> заглушка, не ошибка")
+        check(ResourceLoader.exists(path), "PNG sewing_01 существует по точному пути и регистру")
+        var texture := SpriteLoader.load_sprite(path)
+        check(texture != null and texture.get_size() == Vector2(1024, 1024),
+                "PNG sewing_01 загружается как текстура 1024×1024")
         check(SpriteLoader.load_sprite("res://assets/items/sewing/nope.png") == null, "неизвестный путь -> null")
         check(SpriteLoader.load_sprite("") == null, "пустой путь -> null")
         var view := ItemView.new()
         view.setup(ItemInstance.new("sewing_01"), reg.get_item("sewing_01"))
-        check(view.texture == null, "ItemView работает с заглушкой")
-        check(view.def.placeholder_lines().size() >= 1, "текст заглушки не пуст")
+        check(view.texture == texture and texture.get_image().detect_alpha(),
+                "ItemView реально использует PNG sewing_01 с alpha")
+        check(view.def.placeholder_lines().size() >= 1, "fallback-текст сохранён для negative-сценария")
+        var missing_def := ItemDefinition.new()
+        missing_def.display_name = "Отсутствующий предмет"
+        missing_def.sprite_path = "res://assets/items/sewing/nope.png"
+        view.setup(ItemInstance.new("sewing_01"), missing_def)
+        check(view.texture == null and view.def.placeholder_lines().size() >= 1,
+                "отдельный negative-тест: отсутствующий PNG безопасно использует placeholder")
         view.free()
 
 

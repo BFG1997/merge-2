@@ -24,6 +24,8 @@ const ORDER_SCENE := preload("res://scenes/ui/order_card.tscn")
 const BOARD_SCENE := preload("res://scenes/merge/merge_board.tscn")
 ## Максимум одновременно доступных заказов (сюжетное окно).
 const ORDER_CARDS_MAX := 3
+## Постоянная область нижней справки: её содержимое не участвует в расчёте поля.
+const INFO_AREA_HEIGHT := 224.0
 ## Состояния demo-сценария --screenshot-inventory (этап 6).
 const INVENTORY_DEMO_STATES := ["empty", "two", "three", "return"]
 ## Состояния demo-сценария --screenshot-tutorial (этап 7).
@@ -42,7 +44,16 @@ var orders_row: HBoxContainer
 var order_cards: Array[OrderCardView] = []
 var all_done_label: Label
 var board_view: MergeBoardView
+var info_area: Control
 var status_label: Label
+var item_info_panel: PanelContainer
+var item_info_title: Label
+var item_info_description: Label
+var item_info_level_hint: Label
+var item_info_source: Label
+var item_info_chain: HBoxContainer
+var selected_info_item_id := ""
+var selected_info_generator_id := ""
 var toast_label: Label
 ## Подсказка «заказы ждут ремонта» / «остался финальный ремонт»
 ## (окно пустое, история не завершена полностью).
@@ -71,10 +82,9 @@ var daily_screen: DailyRewardScreen
 var cloud_panel: CloudSavePanel
 ## Нижний отступ панели (виден только при открытой панели).
 var inventory_bottom_spacer: Control
-var board_wrap: CenterContainer
+var board_wrap: Control
 var bottom_nav: HBoxContainer
 var bottom_buttons: Array[Button] = []
-var tutorial_layout_spacer: Control
 ## Текущий режим: false — merge-поле, true — комната.
 var in_room := false
 ## Панель инвентаря открыта (выбор предметов на поле разрешён).
@@ -96,7 +106,8 @@ func _ready() -> void:
         _connect_state()
         refresh_all()
         _apply_safe_area()
-        get_viewport().size_changed.connect(_apply_safe_area)
+        get_viewport().size_changed.connect(_on_viewport_layout_changed)
+        call_deferred("_layout_board")
         # начальное состояние безопасного момента для interstitial (этап 9)
         _update_ads_ui_safe()
         # этап 11: сообщить платформе готовность игры (LoadingAPI.ready()
@@ -165,6 +176,7 @@ func _build_layout() -> void:
                 var card := ORDER_SCENE.instantiate() as OrderCardView
                 card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
                 card.message_requested.connect(_show_toast)
+                card.item_info_requested.connect(show_item_info)
                 orders_row.add_child(card)
                 order_cards.append(card)
 
@@ -206,13 +218,15 @@ func _build_layout() -> void:
         hint_button.pressed.connect(func() -> void: show_room(true))
         hint_row.add_child(hint_button)
 
-        board_wrap = CenterContainer.new()
+        board_wrap = Control.new()
         board_wrap.size_flags_vertical = Control.SIZE_EXPAND_FILL
         board_wrap.mouse_filter = MOUSE_FILTER_IGNORE
+        board_wrap.clip_contents = true
         col.add_child(board_wrap)
 
         board_view = BOARD_SCENE.instantiate() as MergeBoardView
         board_wrap.add_child(board_view)
+        board_wrap.resized.connect(_layout_board)
 
         # панель инвентаря (этап 6): нижняя выдвижная часть колонки,
         # поле остаётся полностью видимым; заказы и нижняя навигация
@@ -231,13 +245,23 @@ func _build_layout() -> void:
         inventory_bottom_spacer.visible = false
         col.add_child(inventory_bottom_spacer)
 
+        info_area = Control.new()
+        info_area.name = "InfoArea"
+        info_area.custom_minimum_size = Vector2(0.0, INFO_AREA_HEIGHT)
+        info_area.mouse_filter = MOUSE_FILTER_IGNORE
+        info_area.clip_contents = true
+        col.add_child(info_area)
         status_label = Label.new()
         status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         status_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         status_label.mouse_filter = MOUSE_FILTER_IGNORE
-        status_label.custom_minimum_size = Vector2(0.0, 28.0)
-        status_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
-        col.add_child(status_label)
+        status_label.custom_minimum_size = Vector2(0.0, 36.0)
+        status_label.add_theme_font_size_override("font_size", 24)
+        status_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
+        status_label.anchor_right = 1.0
+        status_label.offset_bottom = 40.0
+        info_area.add_child(status_label)
+        _build_item_info_panel(info_area)
 
         # экран комнаты: скрывается/показывается целиком, строится один раз
         room_screen = RoomScreen.new()
@@ -256,12 +280,6 @@ func _build_layout() -> void:
         decor_screen.back_requested.connect(func() -> void: show_decor(false))
         col.add_child(decor_screen)
 
-        tutorial_layout_spacer = Control.new()
-        tutorial_layout_spacer.custom_minimum_size = Vector2(0.0, 60.0)
-        tutorial_layout_spacer.mouse_filter = Control.MOUSE_FILTER_IGNORE
-        tutorial_layout_spacer.visible = false
-        col.add_child(tutorial_layout_spacer)
-
         bottom_nav = HBoxContainer.new()
         bottom_nav.name = "BottomNavigation"
         bottom_nav.add_theme_constant_override("separation", 8)
@@ -273,14 +291,36 @@ func _build_layout() -> void:
                 ["icon_inventory", "Инвентарь"],
                 ["icon_daily", Loc.t("hud.reward")],
         ]
+        var nav_font := AppTheme.default_font()
+        var nav_min_width := 0.0
+        for definition in nav_definitions:
+                var text_width := nav_font.get_string_size(String(definition[1]), HORIZONTAL_ALIGNMENT_LEFT, -1, 20).x
+                nav_min_width = maxf(nav_min_width, ceilf(text_width) + 16.0)
         for i in range(nav_definitions.size()):
                 var definition: Array = nav_definitions[i]
                 var button := Button.new()
-                AppTheme.configure_button(button, String(definition[0]), String(definition[1]))
-                button.custom_minimum_size = Vector2(0.0, 64.0)
+                button.custom_minimum_size = Vector2(nav_min_width, 76.0)
                 button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-                button.add_theme_font_size_override("font_size", 17)
-                button.add_theme_constant_override("icon_max_width", 48)
+                button.size_flags_stretch_ratio = 1.0
+                button.tooltip_text = String(definition[1])
+                var content := VBoxContainer.new()
+                content.name = "Content"
+                content.set_anchors_preset(PRESET_FULL_RECT)
+                content.alignment = BoxContainer.ALIGNMENT_CENTER
+                content.add_theme_constant_override("separation", 2)
+                content.mouse_filter = MOUSE_FILTER_IGNORE
+                button.add_child(content)
+                var icon := AppTheme.make_icon(String(definition[0]), 44.0)
+                icon.name = "Icon"
+                content.add_child(icon)
+                var label := Label.new()
+                label.name = "Text"
+                label.text = String(definition[1])
+                label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+                label.add_theme_font_size_override("font_size", 20)
+                label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_ON_ACCENT)
+                label.mouse_filter = MOUSE_FILTER_IGNORE
+                content.add_child(label)
                 bottom_nav.add_child(button)
                 bottom_buttons.append(button)
         bottom_buttons[0].pressed.connect(func() -> void: show_room(false))
@@ -345,6 +385,180 @@ func _build_layout() -> void:
         safe_area.add_child(cloud_panel)
 
 
+func _build_item_info_panel(parent: Control) -> void:
+        item_info_panel = PanelContainer.new()
+        item_info_panel.name = "ItemInfoPanel"
+        item_info_panel.visible = false
+        item_info_panel.mouse_filter = MOUSE_FILTER_STOP
+        item_info_panel.clip_contents = true
+        item_info_panel.set_anchors_preset(PRESET_FULL_RECT)
+        parent.add_child(item_info_panel)
+        var margin := MarginContainer.new()
+        margin.add_theme_constant_override("margin_left", 10)
+        margin.add_theme_constant_override("margin_right", 10)
+        margin.add_theme_constant_override("margin_top", 3)
+        margin.add_theme_constant_override("margin_bottom", 3)
+        margin.mouse_filter = MOUSE_FILTER_IGNORE
+        item_info_panel.add_child(margin)
+        var vb := VBoxContainer.new()
+        vb.add_theme_constant_override("separation", 1)
+        vb.mouse_filter = MOUSE_FILTER_IGNORE
+        margin.add_child(vb)
+        var header := HBoxContainer.new()
+        header.add_theme_constant_override("separation", 8)
+        header.mouse_filter = MOUSE_FILTER_IGNORE
+        vb.add_child(header)
+        item_info_title = Label.new()
+        AppTheme.apply_label(item_info_title, "item_name")
+        item_info_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        item_info_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        item_info_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        item_info_title.max_lines_visible = 2
+        item_info_title.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+        item_info_title.mouse_filter = MOUSE_FILTER_IGNORE
+        header.add_child(item_info_title)
+        var close_button := Button.new()
+        close_button.name = "CloseItemInfo"
+        close_button.tooltip_text = Loc.t("info.close")
+        AppTheme.configure_button(close_button, "icon_close", "", 44)
+        close_button.add_theme_constant_override("icon_max_width", 44)
+        close_button.custom_minimum_size = Vector2(52.0, 48.0)
+        close_button.pressed.connect(close_item_info)
+        header.add_child(close_button)
+        item_info_description = Label.new()
+        AppTheme.apply_label(item_info_description, "secondary")
+        item_info_description.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        item_info_description.max_lines_visible = 2
+        item_info_description.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+        item_info_description.mouse_filter = MOUSE_FILTER_IGNORE
+        vb.add_child(item_info_description)
+        item_info_level_hint = Label.new()
+        AppTheme.apply_label(item_info_level_hint, "body", 20)
+        item_info_level_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        item_info_level_hint.max_lines_visible = 1
+        item_info_level_hint.mouse_filter = MOUSE_FILTER_IGNORE
+        item_info_level_hint.visible = false
+        vb.add_child(item_info_level_hint)
+        item_info_source = Label.new()
+        AppTheme.apply_label(item_info_source, "secondary")
+        item_info_source.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+        item_info_source.max_lines_visible = 1
+        item_info_source.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+        item_info_source.mouse_filter = MOUSE_FILTER_IGNORE
+        vb.add_child(item_info_source)
+        item_info_chain = HBoxContainer.new()
+        item_info_chain.custom_minimum_size = Vector2(0.0, 66.0)
+        item_info_chain.alignment = BoxContainer.ALIGNMENT_CENTER
+        item_info_chain.add_theme_constant_override("separation", 2)
+        item_info_chain.mouse_filter = MOUSE_FILTER_IGNORE
+        vb.add_child(item_info_chain)
+
+
+func _on_viewport_layout_changed() -> void:
+        _apply_safe_area()
+        call_deferred("_layout_board")
+
+
+func _layout_board() -> void:
+        if board_wrap == null or board_view == null:
+                return
+        var full_size := Vector2(board_view.BOARD_W, board_view.BOARD_H)
+        if board_wrap.size.x < 1.0 or board_wrap.size.y < 1.0:
+                return
+        var factor := minf(1.0, minf(board_wrap.size.x / full_size.x, board_wrap.size.y / full_size.y))
+        factor = maxf(factor, 0.1)
+        board_view.scale = Vector2.ONE * factor
+        board_view.size = full_size
+        board_view.position = (board_wrap.size - full_size * factor) * 0.5
+
+
+func show_item_info(item_id: String, quote: String = "") -> void:
+        var def := GameState.registry.get_item(item_id)
+        if def == null or item_info_panel == null:
+                return
+        selected_info_item_id = item_id
+        selected_info_generator_id = ""
+        item_info_title.text = Loc.t("info.item_level") % [def.display_name, def.level]
+        if def.has_next():
+                var next_def := GameState.registry.get_item(def.next_item_id)
+                if next_def != null:
+                        item_info_description.text = Loc.t("info.merge_next") % [def.display_name, next_def.display_name]
+                if quote != "":
+                        item_info_description.text = "«%s»" % quote
+        else:
+                item_info_description.text = Loc.t("info.final_description." + def.chain)
+        item_info_level_hint.visible = not def.has_next()
+        item_info_level_hint.text = Loc.t("info.max_level") if not def.has_next() else ""
+        var source := GameState.registry.source_generator_for_item(item_id)
+        item_info_source.text = Loc.t("info.source") % source.display_name if source != null else Loc.t("info.source_unknown")
+        _rebuild_item_chain(def.chain)
+        item_info_panel.visible = true
+        status_label.visible = false
+        board_view.set_chain_hint(item_id)
+        _refresh_tutorial()
+
+
+func show_generator_info(generator_id: String) -> void:
+        if GameState.get_generator_service(generator_id) == null or item_info_panel == null:
+                return
+        selected_info_item_id = ""
+        selected_info_generator_id = generator_id
+        item_info_title.text = GameState.generator_status_text(generator_id)
+        item_info_description.text = Loc.t("info.generator_hint")
+        item_info_level_hint.visible = false
+        item_info_level_hint.text = ""
+        item_info_source.text = ""
+        item_info_source.visible = false
+        item_info_chain.visible = false
+        item_info_panel.visible = true
+        status_label.visible = false
+        board_view.set_chain_hint("")
+        _refresh_tutorial()
+
+
+func _rebuild_item_chain(chain_id: String) -> void:
+        for child in item_info_chain.get_children():
+                item_info_chain.remove_child(child)
+                child.queue_free()
+        var chain := GameState.registry.chain_items(chain_id)
+        for i in range(chain.size()):
+                if i > 0:
+                        var arrow := Label.new()
+                        arrow.text = "→"
+                        arrow.add_theme_font_size_override("font_size", 22)
+                        arrow.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
+                        arrow.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+                        arrow.mouse_filter = MOUSE_FILTER_IGNORE
+                        item_info_chain.add_child(arrow)
+                var slot := VBoxContainer.new()
+                slot.add_theme_constant_override("separation", 0)
+                slot.mouse_filter = MOUSE_FILTER_IGNORE
+                item_info_chain.add_child(slot)
+                var view := ItemView.new()
+                view.custom_minimum_size = Vector2(44.0, 44.0)
+                view.setup(null, chain[i])
+                view.mouse_filter = MOUSE_FILTER_IGNORE
+                slot.add_child(view)
+                var level := Label.new()
+                level.text = "ур. %d" % chain[i].level
+                level.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+                AppTheme.apply_label(level, "level")
+                level.mouse_filter = MOUSE_FILTER_IGNORE
+                slot.add_child(level)
+        item_info_chain.visible = true
+        item_info_source.visible = true
+
+
+func close_item_info() -> void:
+        selected_info_item_id = ""
+        selected_info_generator_id = ""
+        if item_info_panel != null:
+                item_info_panel.visible = false
+        if board_view != null:
+                board_view.set_chain_hint("")
+        _update_status()
+        _refresh_tutorial()
+
 
 func _connect_state() -> void:
         GameState.toast.connect(_show_toast)
@@ -363,6 +577,10 @@ func _connect_state() -> void:
 
 
 func refresh_all() -> void:
+        if item_info_panel != null and item_info_panel.visible:
+                close_item_info()
+        for card in order_cards:
+                card.expanded = false
         _refresh_orders()
         _update_status()
         _update_inventory_indicators()
@@ -519,6 +737,7 @@ func show_room(show: bool) -> void:
         # и не перекрывает управление комнаты/декора
         if show:
                 toggle_inventory(false)
+                close_item_info()
         in_room = show
         # комната и декор — взаимоисключающие режимы внутри одной колонки
         if show and decor_screen != null:
@@ -529,6 +748,7 @@ func show_room(show: bool) -> void:
                 hud.set_room_mode(show)
         orders_row.visible = not show
         board_wrap.visible = not show
+        info_area.visible = not show
         status_label.visible = not show
         # сообщения над полем (все заказы / подсказка о ремонте) — только
         # в режиме поля
@@ -542,6 +762,7 @@ func show_room(show: bool) -> void:
         else:
                 _refresh_orders()
                 _update_status()
+                call_deferred("_layout_board")
         _refresh_tutorial()
         _refresh_bottom_nav()
         # комната/декор — не безопасный момент для interstitial (этап 9)
@@ -552,21 +773,11 @@ func _refresh_bottom_nav() -> void:
         for i in range(bottom_buttons.size()):
                 var button := bottom_buttons[i]
                 var active := (i == 0 and not in_room) or (i == 1 and in_room)
-                if active:
-                        var selected := AppTheme.flat_box(Color("#E7EEDF"), AppTheme.COLOR_GREEN, 3, 14)
-                        button.add_theme_stylebox_override("normal", selected)
-                        button.add_theme_stylebox_override("hover", selected)
-                        button.add_theme_stylebox_override("pressed", selected)
-                        button.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
-                        button.add_theme_color_override("font_hover_color", AppTheme.COLOR_TEXT)
-                        button.add_theme_color_override("font_pressed_color", AppTheme.COLOR_TEXT)
-                else:
-                        button.remove_theme_stylebox_override("normal")
-                        button.remove_theme_stylebox_override("hover")
-                        button.remove_theme_stylebox_override("pressed")
-                        button.remove_theme_color_override("font_color")
-                        button.remove_theme_color_override("font_hover_color")
-                        button.remove_theme_color_override("font_pressed_color")
+                var label := button.find_child("Text", true, false) as Label
+                if label != null:
+                        label.add_theme_color_override("font_color",
+                                        AppTheme.COLOR_TEXT if active else AppTheme.COLOR_TEXT_ON_ACCENT)
+                AppTheme.set_button_selected(button, active)
 
 
 ## Переход между комнатой и экраном декора (этап 5). Состояние поля,
@@ -617,6 +828,7 @@ func toggle_inventory(open: bool) -> void:
                 return
         inventory_open = open
         if open:
+                close_item_info()
                 if board_view.drag.is_active():
                         board_view.cancel_drag()
                 _clear_selection()
@@ -627,6 +839,9 @@ func toggle_inventory(open: bool) -> void:
                 _clear_selection()
                 board_view.set_selection_mode(false)
         inventory_panel.visible = open
+        if info_area != null:
+                info_area.visible = not open and not in_room
+        call_deferred("_layout_board")
         if orders_row != null:
                 orders_row.visible = not open and not in_room
         if bottom_nav != null:
@@ -707,10 +922,14 @@ func _on_inventory_changed() -> void:
 ## в инвентарь либо возврат выбранного предмета инвентаря на свободную
 ## клетку. Генераторы и пустые клетки не выбираются.
 func _on_board_cell_tapped(index: int) -> void:
-        if not inventory_open:
-                return
         var cell := GameState.board.get_cell(index)
         if cell == null:
+                return
+        if not inventory_open:
+                if cell.kind == BoardCell.Kind.ITEM and cell.item != null:
+                        show_item_info(cell.item.item_id)
+                elif cell.kind == BoardCell.Kind.GENERATOR:
+                        show_generator_info(cell.generator_id)
                 return
         # возврат выбранного предмета инвентаря на свободную клетку
         if selected_inventory_slot >= 0:
@@ -806,6 +1025,10 @@ func _process(delta: float) -> void:
 func _update_status() -> void:
         if status_label != null:
                 status_label.text = GameState.generator_status_text()
+                status_label.visible = not in_room and not inventory_open \
+                                and item_info_panel != null and not item_info_panel.visible
+        if selected_info_generator_id != "" and item_info_title != null:
+                item_info_title.text = GameState.generator_status_text(selected_info_generator_id)
 
 
 # ---------------------------------------------------------------- заказы
@@ -822,6 +1045,7 @@ func _refresh_orders() -> void:
                 var oid: String = window[i] if i < window.size() else ""
                 if card.order_id != oid:
                         card.order_id = oid
+                        card.expanded = false
                 card.refresh()
         var story_done: bool = GameState.orders.story_finished()
         var room_finished: bool = GameState.room.is_finished()
@@ -843,6 +1067,9 @@ func _show_toast(text: String) -> void:
         if toast_label == null:
                 return
         toast_label.text = text
+        var info_height := item_info_panel.size.y + 8.0 if item_info_panel != null and item_info_panel.visible else 0.0
+        toast_label.offset_top = -180.0 - info_height
+        toast_label.offset_bottom = -126.0 - info_height
         if _toast_tween != null and _toast_tween.is_valid():
                 _toast_tween.kill()
         toast_label.modulate = Color(1.0, 1.0, 1.0, 1.0)
@@ -969,15 +1196,95 @@ func _update_daily_badge() -> void:
 func _open_settings() -> void:
         var dlg := AcceptDialog.new()
         dlg.title = Loc.t("settings.title")
+        dlg.borderless = true
+        dlg.unresizable = true
+        dlg.transparent_bg = true
+        dlg.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+        dlg.add_theme_stylebox_override("embedded_border", StyleBoxEmpty.new())
+        dlg.add_theme_stylebox_override("embedded_unfocused_border", StyleBoxEmpty.new())
+        var close_icon := AppTheme.icon_with_size("icon_close", 40)
+        dlg.add_theme_icon_override("close", close_icon)
+        dlg.add_theme_icon_override("close_hover", close_icon)
+        dlg.add_theme_icon_override("close_pressed", close_icon)
+        dlg.add_theme_color_override("title_color", AppTheme.COLOR_TEXT_ON_ACCENT)
+        dlg.add_theme_constant_override("title_height", 56)
+        dlg.add_theme_font_size_override("title_font_size", 26)
+        dlg.get_ok_button().visible = false
+        var backdrop := PanelContainer.new()
+        backdrop.name = "SettingsBackdrop"
+        backdrop.set_anchors_preset(PRESET_FULL_RECT)
+        backdrop.mouse_filter = MOUSE_FILTER_IGNORE
+        AppTheme.apply_panel(backdrop, "modal")
+        dlg.add_child(backdrop)
+        var card := PanelContainer.new()
+        card.name = "SettingsCard"
+        card.set_anchors_preset(PRESET_FULL_RECT)
+        AppTheme.apply_panel(card, "modal")
+        var card_column := VBoxContainer.new()
+        card_column.add_theme_constant_override("separation", 0)
+        card.add_child(card_column)
+        var header := PanelContainer.new()
+        header.name = "SettingsHeader"
+        header.custom_minimum_size = Vector2(0.0, 64.0)
+        AppTheme.apply_panel(header, "header")
+        card_column.add_child(header)
+        var header_margin := MarginContainer.new()
+        header_margin.add_theme_constant_override("margin_left", 16)
+        header_margin.add_theme_constant_override("margin_right", 8)
+        header_margin.add_theme_constant_override("margin_top", 4)
+        header_margin.add_theme_constant_override("margin_bottom", 4)
+        header.add_child(header_margin)
+        var header_row := HBoxContainer.new()
+        header_row.add_theme_constant_override("separation", 12)
+        header_margin.add_child(header_row)
+        var title_label := Label.new()
+        title_label.name = "SettingsTitle"
+        title_label.text = Loc.t("settings.title")
+        AppTheme.apply_label(title_label, "modal_title")
+        title_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_ON_ACCENT)
+        title_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+        title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        title_label.mouse_filter = MOUSE_FILTER_IGNORE
+        header_row.add_child(title_label)
+        var close_button := Button.new()
+        close_button.name = "SettingsCloseButton"
+        close_button.tooltip_text = Loc.t("info.close")
+        AppTheme.configure_button(close_button, "icon_close", "")
+        close_button.icon = close_icon
+        close_button.add_theme_constant_override("icon_max_width", 40)
+        close_button.custom_minimum_size = Vector2(52.0, 48.0)
+        close_button.pressed.connect(func() -> void:
+                dlg.hide()
+                dlg.close_requested.emit())
+        header_row.add_child(close_button)
+        var body := MarginContainer.new()
+        body.add_theme_constant_override("margin_left", 16)
+        body.add_theme_constant_override("margin_right", 16)
+        body.add_theme_constant_override("margin_top", 12)
+        body.add_theme_constant_override("margin_bottom", 16)
+        card_column.add_child(body)
         var vb := VBoxContainer.new()
-        vb.add_theme_constant_override("separation", 12)
+        vb.custom_minimum_size = Vector2(520.0, 0.0)
+        vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        vb.size_flags_vertical = 0
+        vb.add_theme_constant_override("separation", 10)
+        body.add_child(vb)
         var info := Label.new()
+        var platform_names := {
+                "local": "Локальное устройство",
+                "demo_local": "Локальное демо",
+                "android": "Android",
+                "yandex": "Яндекс Игры",
+        }
+        var platform_id := String(GameState.platform.platform_id)
         info.text = "%s\n%s\n%s" % [
                 Loc.t("settings.version") % GameState.APP_VERSION,
-                Loc.t("settings.platform") % GameState.platform.platform_id,
+                Loc.t("settings.platform") % platform_names.get(platform_id, "Локальное устройство"),
                 Loc.t("settings.revision") % GameState.revision,
         ]
         info.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+        AppTheme.apply_label(info, "secondary")
+        info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
         vb.add_child(info)
         # пункт меню «Ежедневная награда» (этап 8): открывает экран награды;
         # открытие экрана ничего не начисляет
@@ -1014,7 +1321,7 @@ func _open_settings() -> void:
                         ads_hint.text = Loc.t("ads.sdk_loading")
                 else:
                         ads_hint.text = Loc.t("ads.unavailable")
-                ads_hint.add_theme_font_size_override("font_size", 18)
+                ads_hint.add_theme_font_size_override("font_size", 20)
                 ads_hint.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
                 ads_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
                 vb.add_child(ads_hint)
@@ -1033,24 +1340,55 @@ func _open_settings() -> void:
                 show_cloud(true))
         vb.add_child(cloud_btn)
         var reset_btn := Button.new()
+        reset_btn.name = "ResetMenuItem"
         reset_btn.text = Loc.t("settings.reset")
+        AppTheme.apply_button(reset_btn, "destructive")
         reset_btn.custom_minimum_size = Vector2(0.0, 56.0)
         reset_btn.pressed.connect(_confirm_reset.bind(dlg))
         vb.add_child(reset_btn)
-        dlg.add_child(vb)
+        var ok_content_button := Button.new()
+        ok_content_button.name = "SettingsOkButton"
+        ok_content_button.text = "ОК"
+        ok_content_button.custom_minimum_size = Vector2(0.0, 52.0)
+        ok_content_button.add_theme_font_size_override("font_size", 22)
+        ok_content_button.pressed.connect(func() -> void:
+                dlg.hide()
+                dlg.confirmed.emit())
+        vb.add_child(ok_content_button)
+        dlg.add_child(card)
         dlg.confirmed.connect(dlg.queue_free)
         dlg.canceled.connect(dlg.queue_free)
         dlg.close_requested.connect(dlg.queue_free)
         # закрытие меню возвращает безопасный момент для interstitial
         dlg.visibility_changed.connect(_update_ads_ui_safe)
         add_child(dlg)
-        # этап 10: пункт «Облачное сохранение» увеличил содержимое — высота
-        # подобрана так, чтобы все пункты и кнопка ОК были видны целиком
-        dlg.popup_centered(Vector2i(480, 520))
+        # Высота вычисляется по фактическому содержимому, без пустой области.
+        dlg.set("exclusive", true)
+        dlg.show()
+        _finish_settings_layout(dlg)
         _update_ads_ui_safe()
 
 
+func _finish_settings_layout(dlg: AcceptDialog) -> void:
+        for _i in range(6):
+                await get_tree().process_frame
+        if not is_instance_valid(dlg) or not dlg.visible:
+                return
+        dlg.get_ok_button().visible = false
+        var dialog_height := int(ceil(dlg.get_contents_minimum_size().y))
+        var final_size := Vector2i(580, dialog_height)
+        dlg.size = final_size
+        var card := dlg.find_child("SettingsCard", true, false) as Control
+        card.position = Vector2.ZERO
+        card.size = Vector2(final_size)
+        var backdrop := dlg.find_child("SettingsBackdrop", true, false) as Control
+        backdrop.position = Vector2.ZERO
+        backdrop.size = Vector2(final_size)
+        dlg.position = Vector2i((get_viewport().get_visible_rect().size - Vector2(final_size)) * 0.5)
+
+
 func _confirm_reset(dlg: AcceptDialog) -> void:
+        dlg.hide()
         dlg.queue_free()
         var conf := ConfirmationDialog.new()
         conf.dialog_text = Loc.t("settings.reset_confirm")
@@ -2219,12 +2557,11 @@ func _refresh_tutorial() -> void:
                                 in_room,
                                 decor_screen != null and decor_screen.visible,
                                 inventory_open,
-                                daily_screen != null and daily_screen.visible)
-        if tutorial_layout_spacer != null:
-                tutorial_layout_spacer.visible = tutorial_overlay.visible \
-                                and tutorial_overlay.hint_panel.visible and not in_room
+                                daily_screen != null and daily_screen.visible,
+                                item_info_panel != null and item_info_panel.visible)
         if status_label != null:
-                status_label.visible = not in_room and not inventory_open
+                status_label.visible = not in_room and not inventory_open \
+                                and (item_info_panel == null or not item_info_panel.visible)
 
 
 ## Детерминированные демо-скриншоты обучения (этап 7): перед построением

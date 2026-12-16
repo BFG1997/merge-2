@@ -98,7 +98,7 @@ extends SceneTree
 ## путь на AndroidPlatformService: 30 заказов, 10 ремонтов, 6555/1529,
 ## 10+10 звёзд; исправления ad-session и cloud-delete этапа 11.1).
 
-const TestRunnerClass = preload("res://tests/test_stage12.gd")
+const TestRunnerClass = preload("res://tests/test_work8.gd")
 
 
 func _initialize() -> void:

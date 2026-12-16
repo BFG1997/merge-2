@@ -186,11 +186,16 @@ func _test_itemview_all_items_placeholder() -> void:
         var ok_all := true
         for iid in reg.items:
                 var view := ItemView.new()
-                view.setup(ItemInstance.new(iid), reg.items[iid])
-                if view.texture != null:
+                var def: ItemDefinition = reg.items[iid]
+                view.setup(ItemInstance.new(iid), def)
+                var actual := view.texture
+                var valid := actual != null and actual.get_size() == Vector2(1024, 1024) \
+                                and actual.get_image().detect_alpha()
+                check(valid, "%s: PNG существует, загружен, 1024×1024, alpha" % iid)
+                if not valid:
                         ok_all = false
                 view.free()
-        check(ok_all, "все 24 предмета рисуются заглушками (PNG нет, ошибок нет)")
+        check(ok_all, "все 24 предмета реально используют свои PNG")
         # оттенки цепочек различаются
         var hues := {}
         for chain in CHAIN_IDS:

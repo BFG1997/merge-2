@@ -75,8 +75,7 @@ func _build() -> void:
         var panel := PanelContainer.new()
         panel.name = "DailyPanel"
         panel.custom_minimum_size = Vector2(PANEL_WIDTH, 0.0)
-        panel.add_theme_stylebox_override(
-                "panel", AppTheme.flat_box(Color("#FFF7EA"), Color("#E3D2BB"), 2, 18))
+        AppTheme.apply_panel(panel, "modal")
         center.add_child(panel)
 
         var margin := MarginContainer.new()
@@ -101,8 +100,7 @@ func _build() -> void:
         var title := Label.new()
         title.name = "TitleLabel"
         title.text = Loc.t("daily.title")
-        title.add_theme_font_size_override("font_size", 30)
-        title.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
+        AppTheme.apply_label(title, "panel_title")
         title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         title.mouse_filter = MOUSE_FILTER_IGNORE
         header.add_child(title)
@@ -152,7 +150,8 @@ func _build() -> void:
         claim_button = Button.new()
         claim_button.name = "ClaimButton"
         AppTheme.configure_button(claim_button, "icon_confirmed", Loc.t("daily.claim") % 50)
-        claim_button.custom_minimum_size = Vector2(0.0, 56.0)
+        claim_button.custom_minimum_size = Vector2(0.0, 60.0)
+        claim_button.add_theme_font_size_override("font_size", 24)
         claim_button.pressed.connect(_on_claim_pressed)
         col.add_child(claim_button)
 
@@ -178,6 +177,7 @@ func _build() -> void:
         var back_button := Button.new()
         back_button.name = "BackButton"
         AppTheme.configure_button(back_button, "icon_back", Loc.t("daily.close"))
+        AppTheme.apply_button(back_button, "secondary")
         back_button.custom_minimum_size = Vector2(0.0, MIN_TOUCH_HEIGHT)
         back_button.pressed.connect(func() -> void: close_requested.emit())
         col.add_child(back_button)
@@ -199,7 +199,7 @@ func _build_day_card(day: int) -> PanelContainer:
 
         var day_label := Label.new()
         day_label.text = Loc.t("daily.day") % day
-        day_label.add_theme_font_size_override("font_size", 16)
+        day_label.add_theme_font_size_override("font_size", 20)
         day_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
         day_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         day_label.mouse_filter = MOUSE_FILTER_IGNORE
@@ -208,14 +208,14 @@ func _build_day_card(day: int) -> PanelContainer:
         var amount_label := Label.new()
         amount_label.text = str(DailyRewardService.REWARDS[day - 1])
         amount_label.add_theme_font_size_override("font_size", 26)
-        amount_label.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
+        amount_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
         amount_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         amount_label.mouse_filter = MOUSE_FILTER_IGNORE
         inner.add_child(amount_label)
 
         var status_label := Label.new()
         status_label.text = ""
-        status_label.add_theme_font_size_override("font_size", 14)
+        status_label.add_theme_font_size_override("font_size", 18)
         status_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
         status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         status_label.mouse_filter = MOUSE_FILTER_IGNORE

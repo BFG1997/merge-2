@@ -2127,9 +2127,9 @@ func generator_status_text(generator_id: String = "") -> String:
         var ch := svc.get_display_charges(now)
         if board.free_cell_count() == 0:
                 return Loc.t("gen.status.full")
-        if ch <= 0:
-                var secs := int(svc.seconds_to_next_charge(now))
-                return Loc.t("gen.status.recharging") % [svc.definition.display_name, secs / 60, secs % 60]
+        if ch < svc.definition.max_charges:
+                var secs := maxi(1, int(ceil(svc.seconds_to_next_charge(now))))
+                return Loc.t("gen.status.recharging") % [svc.definition.display_name, ch, svc.definition.max_charges, secs]
         return Loc.t("gen.status.ready") % [svc.definition.display_name, ch, svc.definition.max_charges]
 
 

@@ -90,7 +90,7 @@ func _build_panel() -> void:
         row.add_child(text_col)
 
         hint_title = Label.new()
-        hint_title.add_theme_font_size_override("font_size", 18)
+        hint_title.add_theme_font_size_override("font_size", 22)
         hint_title.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
         hint_title.mouse_filter = MOUSE_FILTER_IGNORE
         text_col.add_child(hint_title)
@@ -103,7 +103,7 @@ func _build_panel() -> void:
 
         hint_label = Label.new()
         hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        hint_label.add_theme_font_size_override("font_size", 16)
+        hint_label.add_theme_font_size_override("font_size", 20)
         hint_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
         hint_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         hint_label.mouse_filter = MOUSE_FILTER_IGNORE
@@ -139,9 +139,9 @@ func _process(_delta: float) -> void:
 ## награды (этап 8): модальный экран поверх всего, подсказка скрывается
 ## целиком, кнопки экрана награды не перекрываются.
 func refresh(in_room: bool, decor_open: bool, inventory_open: bool,
-                daily_open: bool = false) -> void:
+                daily_open: bool = false, item_info_open: bool = false) -> void:
         var active: bool = GameState.is_tutorial_active()
-        if not active or decor_open or daily_open:
+        if not active or decor_open or daily_open or item_info_open:
                 _hide_all()
                 return
         var step := GameState.get_tutorial_step()

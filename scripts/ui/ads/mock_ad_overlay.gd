@@ -124,7 +124,7 @@ func _build() -> void:
         reward_label = Label.new()
         reward_label.name = "MockAdReward"
         reward_label.add_theme_font_size_override("font_size", 26)
-        reward_label.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
+        reward_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
         reward_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         reward_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
         col.add_child(reward_label)

@@ -163,6 +163,6 @@ func _draw_generator_face(r: Rect2) -> void:
                                 gen_charges_text,
                                 HORIZONTAL_ALIGNMENT_CENTER,
                                 r.size.x - 4.0,
-                                13,
-                                Color(1.0, 0.88, 0.7)
+                                18,
+                                Color(1.0, 0.96, 0.88)
                 )

@@ -1,0 +1,128 @@
+{
+	"checks": [
+		{
+			"check": "screenshot 01_main_no_hint",
+			"ok": true
+		},
+		{
+			"check": "hint preserves board",
+			"ok": true
+		},
+		{
+			"check": "complete chain inside hint panel",
+			"ok": true
+		},
+		{
+			"check": "screenshot 02_main_hint",
+			"ok": true
+		},
+		{
+			"check": "closing hint preserves board",
+			"ok": true
+		},
+		{
+			"check": "workshop uses resource star icons",
+			"ok": true
+		},
+		{
+			"check": "screenshot 03_workshop",
+			"ok": true
+		},
+		{
+			"check": "screenshot 04_inventory",
+			"ok": true
+		},
+		{
+			"check": "inventory preserves board",
+			"ok": true
+		},
+		{
+			"check": "settings_portrait: dialog exists",
+			"ok": true
+		},
+		{
+			"check": "settings_portrait: title inside",
+			"ok": true
+		},
+		{
+			"check": "settings_portrait: close inside and touch-sized",
+			"ok": true
+		},
+		{
+			"check": "settings_portrait: title and close do not overlap",
+			"ok": true
+		},
+		{
+			"check": "settings_portrait: OK visible",
+			"ok": true
+		},
+		{
+			"check": "settings_portrait: light modal card with soft outline and shadow",
+			"ok": true
+		},
+		{
+			"check": "settings preserve board",
+			"ok": true
+		},
+		{
+			"check": "screenshot 05_settings_720x1280",
+			"ok": true
+		},
+		{
+			"check": "daily reward uses shared panel",
+			"ok": true
+		},
+		{
+			"check": "screenshot 07_daily_reward",
+			"ok": true
+		},
+		{
+			"check": "settings_wide: dialog exists",
+			"ok": true
+		},
+		{
+			"check": "settings_wide: title inside",
+			"ok": true
+		},
+		{
+			"check": "settings_wide: close inside and touch-sized",
+			"ok": true
+		},
+		{
+			"check": "settings_wide: title and close do not overlap",
+			"ok": true
+		},
+		{
+			"check": "settings_wide: OK visible",
+			"ok": true
+		},
+		{
+			"check": "settings_wide: light modal card with soft outline and shadow",
+			"ok": true
+		},
+		{
+			"check": "screenshot 06_settings_wide_1920x1080",
+			"ok": true
+		}
+	],
+	"count": 26,
+	"failures": 0,
+	"measurements": {
+		"settings_portrait": {
+			"backdrop": "[P: (70.0, 370.0), S: (580.0, 530.0)]",
+			"card": "[P: (70.0, 370.0), S: (580.0, 530.0)]",
+			"close": "[P: (590.0, 374.0), S: (52.0, 56.0)]",
+			"dialog": "[P: (70.0, 370.0), S: (580.0, 540.0)]",
+			"ok": "[P: (86.0, 832.0), S: (548.0, 52.0)]",
+			"title": "[P: (86.0, 386.0), S: (492.0, 32.0)]"
+		},
+		"settings_wide": {
+			"backdrop": "[P: (847.0, 370.0), S: (580.0, 530.0)]",
+			"card": "[P: (847.0, 370.0), S: (580.0, 530.0)]",
+			"close": "[P: (1367.0, 374.0), S: (52.0, 56.0)]",
+			"dialog": "[P: (847.0, 370.0), S: (580.0, 540.0)]",
+			"ok": "[P: (863.0, 832.0), S: (548.0, 52.0)]",
+			"title": "[P: (863.0, 386.0), S: (492.0, 32.0)]"
+		}
+	}
+}

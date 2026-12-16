@@ -45,7 +45,7 @@ func pop_merge() -> void:
 
 
 func _draw() -> void:
-        var box := Rect2(Vector2(4.0, 4.0), size - Vector2(8.0, 8.0))
+        var box := Rect2(Vector2(2.0, 2.0), size - Vector2(4.0, 4.0))
         if texture != null:
                 var ts := texture.get_size()
                 if ts.x > 0.5 and ts.y > 0.5:

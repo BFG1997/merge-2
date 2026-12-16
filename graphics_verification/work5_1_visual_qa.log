@@ -1,0 +1,245 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+WORK5_1_QA_OK: screenshot 01_main_before_hint
+WORK5_1_QA_OK: normal hint preserves board
+WORK5_1_QA_OK: normal_hint: level 1 inside chain and panel
+WORK5_1_QA_OK: normal_hint: level 1 clear of navigation
+WORK5_1_QA_OK: normal_hint: level 2 inside chain and panel
+WORK5_1_QA_OK: normal_hint: level 2 clear of navigation
+WORK5_1_QA_OK: normal_hint: level 3 inside chain and panel
+WORK5_1_QA_OK: normal_hint: level 3 clear of navigation
+WORK5_1_QA_OK: normal_hint: level 4 inside chain and panel
+WORK5_1_QA_OK: normal_hint: level 4 clear of navigation
+WORK5_1_QA_OK: normal_hint: level 5 inside chain and panel
+WORK5_1_QA_OK: normal_hint: level 5 clear of navigation
+WORK5_1_QA_OK: normal_hint: level 6 inside chain and panel
+WORK5_1_QA_OK: normal_hint: level 6 clear of navigation
+WORK5_1_QA_OK: normal_hint: chain inside panel
+WORK5_1_QA_OK: normal_hint: chain clear of navigation
+WORK5_1_QA_OK: normal_hint: six visible level labels
+WORK5_1_QA_OK: normal_hint: InfoArea remains 224 px
+WORK5_1_QA_OK: normal_hint: content inside panel: @Label@106
+WORK5_1_QA_OK: normal_hint: content inside panel: @Label@107
+WORK5_1_QA_OK: normal_hint: content inside panel: @Label@109
+WORK5_1_QA_OK: normal_hint: content inside panel: CloseItemInfo
+WORK5_1_QA_OK: screenshot 02_normal_item_hint
+WORK5_1_QA_OK: close hint preserves board
+WORK5_1_QA_OK: screenshot 03_main_after_hint
+WORK5_1_QA_OK: sewing_06 preserves board
+WORK5_1_QA_OK: sewing_06: level 1 inside chain and panel
+WORK5_1_QA_OK: sewing_06: level 1 clear of navigation
+WORK5_1_QA_OK: sewing_06: level 2 inside chain and panel
+WORK5_1_QA_OK: sewing_06: level 2 clear of navigation
+WORK5_1_QA_OK: sewing_06: level 3 inside chain and panel
+WORK5_1_QA_OK: sewing_06: level 3 clear of navigation
+WORK5_1_QA_OK: sewing_06: level 4 inside chain and panel
+WORK5_1_QA_OK: sewing_06: level 4 clear of navigation
+WORK5_1_QA_OK: sewing_06: level 5 inside chain and panel
+WORK5_1_QA_OK: sewing_06: level 5 clear of navigation
+WORK5_1_QA_OK: sewing_06: level 6 inside chain and panel
+WORK5_1_QA_OK: sewing_06: level 6 clear of navigation
+WORK5_1_QA_OK: sewing_06: chain inside panel
+WORK5_1_QA_OK: sewing_06: chain clear of navigation
+WORK5_1_QA_OK: sewing_06: six visible level labels
+WORK5_1_QA_OK: sewing_06: InfoArea remains 224 px
+WORK5_1_QA_OK: sewing_06: content inside panel: @Label@106
+WORK5_1_QA_OK: sewing_06: content inside panel: @Label@107
+WORK5_1_QA_OK: sewing_06: content inside panel: @Label@109
+WORK5_1_QA_OK: sewing_06: content inside panel: CloseItemInfo
+WORK5_1_QA_OK: sewing_06: maximum-level line inside panel
+WORK5_1_QA_OK: sewing_06: one-line description
+WORK5_1_QA_OK: screenshot 04_rabbit_hint_complete
+WORK5_1_QA_OK: packing_06 preserves board
+WORK5_1_QA_OK: packing_06: level 1 inside chain and panel
+WORK5_1_QA_OK: packing_06: level 1 clear of navigation
+WORK5_1_QA_OK: packing_06: level 2 inside chain and panel
+WORK5_1_QA_OK: packing_06: level 2 clear of navigation
+WORK5_1_QA_OK: packing_06: level 3 inside chain and panel
+WORK5_1_QA_OK: packing_06: level 3 clear of navigation
+WORK5_1_QA_OK: packing_06: level 4 inside chain and panel
+WORK5_1_QA_OK: packing_06: level 4 clear of navigation
+WORK5_1_QA_OK: packing_06: level 5 inside chain and panel
+WORK5_1_QA_OK: packing_06: level 5 clear of navigation
+WORK5_1_QA_OK: packing_06: level 6 inside chain and panel
+WORK5_1_QA_OK: packing_06: level 6 clear of navigation
+WORK5_1_QA_OK: packing_06: chain inside panel
+WORK5_1_QA_OK: packing_06: chain clear of navigation
+WORK5_1_QA_OK: packing_06: six visible level labels
+WORK5_1_QA_OK: packing_06: InfoArea remains 224 px
+WORK5_1_QA_OK: packing_06: content inside panel: @Label@106
+WORK5_1_QA_OK: packing_06: content inside panel: @Label@107
+WORK5_1_QA_OK: packing_06: content inside panel: @Label@109
+WORK5_1_QA_OK: packing_06: content inside panel: CloseItemInfo
+WORK5_1_QA_OK: packing_06: maximum-level line inside panel
+WORK5_1_QA_OK: packing_06: one-line description
+WORK5_1_QA_OK: screenshot 05_packing_final
+WORK5_1_QA_OK: wood_06 preserves board
+WORK5_1_QA_OK: wood_06: level 1 inside chain and panel
+WORK5_1_QA_OK: wood_06: level 1 clear of navigation
+WORK5_1_QA_OK: wood_06: level 2 inside chain and panel
+WORK5_1_QA_OK: wood_06: level 2 clear of navigation
+WORK5_1_QA_OK: wood_06: level 3 inside chain and panel
+WORK5_1_QA_OK: wood_06: level 3 clear of navigation
+WORK5_1_QA_OK: wood_06: level 4 inside chain and panel
+WORK5_1_QA_OK: wood_06: level 4 clear of navigation
+WORK5_1_QA_OK: wood_06: level 5 inside chain and panel
+WORK5_1_QA_OK: wood_06: level 5 clear of navigation
+WORK5_1_QA_OK: wood_06: level 6 inside chain and panel
+WORK5_1_QA_OK: wood_06: level 6 clear of navigation
+WORK5_1_QA_OK: wood_06: chain inside panel
+WORK5_1_QA_OK: wood_06: chain clear of navigation
+WORK5_1_QA_OK: wood_06: six visible level labels
+WORK5_1_QA_OK: wood_06: InfoArea remains 224 px
+WORK5_1_QA_OK: wood_06: content inside panel: @Label@106
+WORK5_1_QA_OK: wood_06: content inside panel: @Label@107
+WORK5_1_QA_OK: wood_06: content inside panel: @Label@109
+WORK5_1_QA_OK: wood_06: content inside panel: CloseItemInfo
+WORK5_1_QA_OK: wood_06: maximum-level line inside panel
+WORK5_1_QA_OK: wood_06: one-line description
+WORK5_1_QA_OK: screenshot 06_wood_final
+WORK5_1_QA_OK: baking_06 preserves board
+WORK5_1_QA_OK: baking_06: level 1 inside chain and panel
+WORK5_1_QA_OK: baking_06: level 1 clear of navigation
+WORK5_1_QA_OK: baking_06: level 2 inside chain and panel
+WORK5_1_QA_OK: baking_06: level 2 clear of navigation
+WORK5_1_QA_OK: baking_06: level 3 inside chain and panel
+WORK5_1_QA_OK: baking_06: level 3 clear of navigation
+WORK5_1_QA_OK: baking_06: level 4 inside chain and panel
+WORK5_1_QA_OK: baking_06: level 4 clear of navigation
+WORK5_1_QA_OK: baking_06: level 5 inside chain and panel
+WORK5_1_QA_OK: baking_06: level 5 clear of navigation
+WORK5_1_QA_OK: baking_06: level 6 inside chain and panel
+WORK5_1_QA_OK: baking_06: level 6 clear of navigation
+WORK5_1_QA_OK: baking_06: chain inside panel
+WORK5_1_QA_OK: baking_06: chain clear of navigation
+WORK5_1_QA_OK: baking_06: six visible level labels
+WORK5_1_QA_OK: baking_06: InfoArea remains 224 px
+WORK5_1_QA_OK: baking_06: content inside panel: @Label@106
+WORK5_1_QA_OK: baking_06: content inside panel: @Label@107
+WORK5_1_QA_OK: baking_06: content inside panel: @Label@109
+WORK5_1_QA_OK: baking_06: content inside panel: CloseItemInfo
+WORK5_1_QA_OK: baking_06: maximum-level line inside panel
+WORK5_1_QA_OK: baking_06: one-line description
+WORK5_1_QA_OK: screenshot 07_baking_final
+WORK5_1_QA_OK: two_line_hint: level 1 inside chain and panel
+WORK5_1_QA_OK: two_line_hint: level 1 clear of navigation
+WORK5_1_QA_OK: two_line_hint: level 2 inside chain and panel
+WORK5_1_QA_OK: two_line_hint: level 2 clear of navigation
+WORK5_1_QA_OK: two_line_hint: level 3 inside chain and panel
+WORK5_1_QA_OK: two_line_hint: level 3 clear of navigation
+WORK5_1_QA_OK: two_line_hint: level 4 inside chain and panel
+WORK5_1_QA_OK: two_line_hint: level 4 clear of navigation
+WORK5_1_QA_OK: two_line_hint: level 5 inside chain and panel
+WORK5_1_QA_OK: two_line_hint: level 5 clear of navigation
+WORK5_1_QA_OK: two_line_hint: level 6 inside chain and panel
+WORK5_1_QA_OK: two_line_hint: level 6 clear of navigation
+WORK5_1_QA_OK: two_line_hint: chain inside panel
+WORK5_1_QA_OK: two_line_hint: chain clear of navigation
+WORK5_1_QA_OK: two_line_hint: six visible level labels
+WORK5_1_QA_OK: two_line_hint: InfoArea remains 224 px
+WORK5_1_QA_OK: two_line_hint: content inside panel: @Label@106
+WORK5_1_QA_OK: two_line_hint: content inside panel: @Label@107
+WORK5_1_QA_OK: two_line_hint: content inside panel: @Label@109
+WORK5_1_QA_OK: two_line_hint: content inside panel: CloseItemInfo
+WORK5_1_QA_OK: rabbit_reopened: level 1 inside chain and panel
+WORK5_1_QA_OK: rabbit_reopened: level 1 clear of navigation
+WORK5_1_QA_OK: rabbit_reopened: level 2 inside chain and panel
+WORK5_1_QA_OK: rabbit_reopened: level 2 clear of navigation
+WORK5_1_QA_OK: rabbit_reopened: level 3 inside chain and panel
+WORK5_1_QA_OK: rabbit_reopened: level 3 clear of navigation
+WORK5_1_QA_OK: rabbit_reopened: level 4 inside chain and panel
+WORK5_1_QA_OK: rabbit_reopened: level 4 clear of navigation
+WORK5_1_QA_OK: rabbit_reopened: level 5 inside chain and panel
+WORK5_1_QA_OK: rabbit_reopened: level 5 clear of navigation
+WORK5_1_QA_OK: rabbit_reopened: level 6 inside chain and panel
+WORK5_1_QA_OK: rabbit_reopened: level 6 clear of navigation
+WORK5_1_QA_OK: rabbit_reopened: chain inside panel
+WORK5_1_QA_OK: rabbit_reopened: chain clear of navigation
+WORK5_1_QA_OK: rabbit_reopened: six visible level labels
+WORK5_1_QA_OK: rabbit_reopened: InfoArea remains 224 px
+WORK5_1_QA_OK: rabbit_reopened: content inside panel: @Label@106
+WORK5_1_QA_OK: rabbit_reopened: content inside panel: @Label@107
+WORK5_1_QA_OK: rabbit_reopened: content inside panel: @Label@109
+WORK5_1_QA_OK: rabbit_reopened: content inside panel: CloseItemInfo
+WORK5_1_QA_OK: rabbit_reopened: maximum-level line inside panel
+WORK5_1_QA_OK: repeated hints do not accumulate offsets
+WORK5_1_QA_OK: 09_settings_720x1280: dialog exists
+WORK5_1_QA_OK: 09_settings_720x1280: card and compact border fill dialog
+WORK5_1_QA_OK: 09_settings_720x1280: compact dialog
+WORK5_1_QA_OK: 09_settings_720x1280: title inside dialog and header
+WORK5_1_QA_OK: 09_settings_720x1280: close inside dialog and header
+WORK5_1_QA_OK: 09_settings_720x1280: close touch area
+WORK5_1_QA_OK: 09_settings_720x1280: close does not overlap title
+WORK5_1_QA_OK: 09_settings_720x1280: title vertically centered
+WORK5_1_QA_OK: 09_settings_720x1280: title contrast
+WORK5_1_QA_OK: 09_settings_720x1280: OK fully inside
+WORK5_1_QA_OK: screenshot 09_settings_720x1280
+WORK5_1_QA_OK: settings preserve board
+WORK5_1_QA_OK: settings_after_inventory: dialog exists
+WORK5_1_QA_OK: settings_after_inventory: card and compact border fill dialog
+WORK5_1_QA_OK: settings_after_inventory: compact dialog
+WORK5_1_QA_OK: settings_after_inventory: title inside dialog and header
+WORK5_1_QA_OK: settings_after_inventory: close inside dialog and header
+WORK5_1_QA_OK: settings_after_inventory: close touch area
+WORK5_1_QA_OK: settings_after_inventory: close does not overlap title
+WORK5_1_QA_OK: settings_after_inventory: title vertically centered
+WORK5_1_QA_OK: settings_after_inventory: title contrast
+WORK5_1_QA_OK: settings_after_inventory: OK fully inside
+WORK5_1_QA_OK: settings_available_services: dialog exists
+WORK5_1_QA_OK: settings_available_services: card and compact border fill dialog
+WORK5_1_QA_OK: settings_available_services: compact dialog
+WORK5_1_QA_OK: settings_available_services: title inside dialog and header
+WORK5_1_QA_OK: settings_available_services: close inside dialog and header
+WORK5_1_QA_OK: settings_available_services: close touch area
+WORK5_1_QA_OK: settings_available_services: close does not overlap title
+WORK5_1_QA_OK: settings_available_services: title vertically centered
+WORK5_1_QA_OK: settings_available_services: title contrast
+WORK5_1_QA_OK: settings_available_services: OK fully inside
+WORK5_1_QA_OK: workshop has one blocking requirement
+WORK5_1_QA_OK: workshop has no id or duplicate requirement
+WORK5_1_QA_OK: workshop text does not overlap repair button
+WORK5_1_QA_OK: screenshot 08_workshop_single_requirement
+WORK5_1_QA_OK: settings_from_workshop: dialog exists
+WORK5_1_QA_OK: settings_from_workshop: card and compact border fill dialog
+WORK5_1_QA_OK: settings_from_workshop: compact dialog
+WORK5_1_QA_OK: settings_from_workshop: title inside dialog and header
+WORK5_1_QA_OK: settings_from_workshop: close inside dialog and header
+WORK5_1_QA_OK: settings_from_workshop: close touch area
+WORK5_1_QA_OK: settings_from_workshop: close does not overlap title
+WORK5_1_QA_OK: settings_from_workshop: title vertically centered
+WORK5_1_QA_OK: settings_from_workshop: title contrast
+WORK5_1_QA_OK: settings_from_workshop: OK fully inside
+WORK5_1_QA_OK: wide_rabbit: level 1 inside chain and panel
+WORK5_1_QA_OK: wide_rabbit: level 1 clear of navigation
+WORK5_1_QA_OK: wide_rabbit: level 2 inside chain and panel
+WORK5_1_QA_OK: wide_rabbit: level 2 clear of navigation
+WORK5_1_QA_OK: wide_rabbit: level 3 inside chain and panel
+WORK5_1_QA_OK: wide_rabbit: level 3 clear of navigation
+WORK5_1_QA_OK: wide_rabbit: level 4 inside chain and panel
+WORK5_1_QA_OK: wide_rabbit: level 4 clear of navigation
+WORK5_1_QA_OK: wide_rabbit: level 5 inside chain and panel
+WORK5_1_QA_OK: wide_rabbit: level 5 clear of navigation
+WORK5_1_QA_OK: wide_rabbit: level 6 inside chain and panel
+WORK5_1_QA_OK: wide_rabbit: level 6 clear of navigation
+WORK5_1_QA_OK: wide_rabbit: chain inside panel
+WORK5_1_QA_OK: wide_rabbit: chain clear of navigation
+WORK5_1_QA_OK: wide_rabbit: six visible level labels
+WORK5_1_QA_OK: wide_rabbit: InfoArea remains 224 px
+WORK5_1_QA_OK: wide_rabbit: content inside panel: @Label@106
+WORK5_1_QA_OK: wide_rabbit: content inside panel: @Label@107
+WORK5_1_QA_OK: wide_rabbit: content inside panel: @Label@109
+WORK5_1_QA_OK: wide_rabbit: content inside panel: CloseItemInfo
+WORK5_1_QA_OK: wide_rabbit: maximum-level line inside panel
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: dialog exists
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: card and compact border fill dialog
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: compact dialog
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: title inside dialog and header
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: close inside dialog and header
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: close touch area
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: close does not overlap title
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: title vertically centered
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: title contrast
+WORK5_1_QA_OK: 10_settings_wide_1920x1080: OK fully inside
+WORK5_1_QA_OK: screenshot 10_settings_wide_1920x1080
+WORK5_1_QA_TOTAL: 241 checks, 0 failures

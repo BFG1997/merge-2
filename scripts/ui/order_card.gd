@@ -3,14 +3,15 @@ extends PanelContainer
 ## Компактная карточка заказа — один из до трёх активных заказов.
 ## Свёрнутый режим: инициал персонажа, имя, до трёх иконок требований
 ## с количеством have/need, полная награда и кнопка «Выдать» (активна
-## только при готовности). Реплика показывается в развёрнутом режиме.
-## Нажатие на карточку разворачивает полную реплику (обратно к свёрнутой —
-## повторным нажатием). Кнопки карты не обрабатывают это нажатие.
+## только при готовности). Нажатие на карточку или предмет открывает нижнюю
+## панель с полной репликой, цепочкой создания и источником материалов.
+## Кнопка «Выдать» не обрабатывается как нажатие на карточку.
 ## Один класс обслуживает любую карточку — отдельной логики на карточку нет.
 
 signal message_requested(text: String)
+signal item_info_requested(item_id: String, quote: String)
 
-const REQ_ICON_SIZE := Vector2(40.0, 40.0)
+const REQ_ICON_SIZE := Vector2(72.0, 72.0)
 
 var order_id := ""
 var expanded := false
@@ -22,9 +23,13 @@ var avatar: PanelContainer
 var avatar_text: Label
 var name_label: Label
 var star_label: Label
+var star_icon: TextureRect
 var quote_label: Label
 var req_row: HBoxContainer
 var reward_label: Label
+var reward_xp_label: Label
+var reward_star_label: Label
+var reward_star_icon: TextureRect
 var give_button: Button
 ## Слоты требований: [{box: VBoxContainer, view: ItemView, count: Label}]
 var _req_slots: Array = []
@@ -32,7 +37,7 @@ var _req_slots: Array = []
 
 func _ready() -> void:
         mouse_filter = MOUSE_FILTER_STOP
-        custom_minimum_size = Vector2(0.0, 132.0)
+        custom_minimum_size = Vector2(0.0, 220.0)
         _build()
         _connect()
         refresh()
@@ -51,32 +56,36 @@ func _build() -> void:
         vb.add_child(top)
 
         avatar = PanelContainer.new()
-        avatar.custom_minimum_size = Vector2(28.0, 28.0)
+        avatar.custom_minimum_size = Vector2(44.0, 44.0)
         avatar.mouse_filter = MOUSE_FILTER_IGNORE
         avatar.add_theme_stylebox_override(
                 "panel",
                 AppTheme.flat_box(Color("#E8D5C0"), Color("#C9A887"), 2, 24)
         )
         avatar_text = Label.new()
-        avatar_text.add_theme_font_size_override("font_size", 20)
+        avatar_text.add_theme_font_size_override("font_size", 24)
         avatar_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         avatar_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         avatar_text.mouse_filter = MOUSE_FILTER_IGNORE
         avatar.add_child(avatar_text)
         top.add_child(avatar)
 
-        name_label = _make_label(16)
+        name_label = _make_label(22)
+        AppTheme.apply_label(name_label, "customer")
         name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         name_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
         top.add_child(name_label)
 
-        star_label = _make_label(18)
-        star_label.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
+        star_icon = AppTheme.make_icon("icon_star", 24.0)
+        star_icon.visible = false
+        top.add_child(star_icon)
+        star_label = _make_label(20)
+        AppTheme.apply_label(star_label, "numeric", 20)
         star_label.visible = false
         top.add_child(star_label)
 
-        # строка 2: реплика (свёрнутая — одна строка с многоточием)
-        quote_label = _make_label(14)
+        # строка 2: реплика (по нажатию на карточку)
+        quote_label = _make_label(20)
         quote_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
         vb.add_child(quote_label)
 
@@ -86,25 +95,35 @@ func _build() -> void:
         req_row.mouse_filter = MOUSE_FILTER_IGNORE
         vb.add_child(req_row)
 
-        # строка 4: награда и кнопка
-        var bottom := HBoxContainer.new()
-        bottom.add_theme_constant_override("separation", 8)
+        # Награда: отдельные иконки и тёмные числа читаются на кремовом фоне.
+        var bottom := VBoxContainer.new()
+        bottom.add_theme_constant_override("separation", 4)
         bottom.mouse_filter = MOUSE_FILTER_IGNORE
         vb.add_child(bottom)
-
-        reward_label = _make_label(13)
-        reward_label.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
-        reward_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        reward_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-        reward_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        reward_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-        bottom.add_child(reward_label)
+        var reward_row := HBoxContainer.new()
+        reward_row.alignment = BoxContainer.ALIGNMENT_CENTER
+        reward_row.add_theme_constant_override("separation", 3)
+        reward_row.mouse_filter = MOUSE_FILTER_IGNORE
+        bottom.add_child(reward_row)
+        reward_row.add_child(AppTheme.make_icon("icon_coin", 28.0))
+        reward_label = _make_label(20)
+        AppTheme.apply_label(reward_label, "numeric", 20)
+        reward_row.add_child(reward_label)
+        reward_row.add_child(AppTheme.make_icon("icon_experience", 28.0))
+        reward_xp_label = _make_label(20)
+        AppTheme.apply_label(reward_xp_label, "numeric", 20)
+        reward_row.add_child(reward_xp_label)
+        reward_star_icon = AppTheme.make_icon("icon_star", 26.0)
+        reward_row.add_child(reward_star_icon)
+        reward_star_label = _make_label(20)
+        AppTheme.apply_label(reward_star_label, "numeric", 20)
+        reward_row.add_child(reward_star_label)
 
         give_button = Button.new()
-        AppTheme.configure_button(give_button, "icon_orders", Loc.t("order.give"))
-        give_button.add_theme_font_size_override("font_size", 16)
-        give_button.add_theme_constant_override("icon_max_width", 40)
-        give_button.custom_minimum_size = Vector2(96.0, 44.0)
+        AppTheme.configure_button(give_button, "icon_orders", Loc.t("order.give"), 44)
+        give_button.add_theme_font_size_override("font_size", 22)
+        give_button.add_theme_constant_override("icon_max_width", 44)
+        give_button.custom_minimum_size = Vector2(0.0, 52.0)
         give_button.pressed.connect(_on_give_pressed)
         bottom.add_child(give_button)
 
@@ -129,6 +148,7 @@ func _make_label(font_size: int) -> Label:
 func _gui_input(event: InputEvent) -> void:
         if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
                 set_expanded(not expanded)
+                _emit_first_requirement_info()
                 accept_event()
 
 
@@ -151,14 +171,16 @@ func refresh() -> void:
         name_label.text = order.character_name
         avatar_text.text = order.character_name.substr(0, 1)
         star_label.visible = order.reward_stars > 0
+        star_icon.visible = order.reward_stars > 0
         if order.reward_stars > 0:
-                star_label.text = "★%d" % order.reward_stars
+                star_label.text = str(order.reward_stars)
         quote_label.text = "«%s»" % order.quote
         _apply_quote_mode()
-        var reward_text := Loc.t("order.reward_compact") % [order.reward_coins, order.reward_xp]
-        if order.reward_stars > 0:
-                reward_text += " ·★%d" % order.reward_stars
-        reward_label.text = reward_text
+        reward_label.text = str(order.reward_coins)
+        reward_xp_label.text = str(order.reward_xp)
+        reward_star_label.text = str(order.reward_stars)
+        reward_star_label.visible = order.reward_stars > 0
+        reward_star_icon.visible = order.reward_stars > 0
         # требования: до трёх иконок
         var reqs: Array = order.get_requirements()
         var slots_needed := mini(reqs.size(), 3)
@@ -170,6 +192,7 @@ func refresh() -> void:
                 var r: Dictionary = items[i] if i < items.size() else {}
                 var def: ItemDefinition = GameState.registry.get_item(String(r.get("item_id", "")))
                 (slot.view as ItemView).setup(null, def)
+                (slot.view as ItemView).set_meta("item_id", String(r.get("item_id", "")))
                 var have := int(r.get("have", 0))
                 var need := int(r.get("need", 0))
                 var count_label: Label = slot.count
@@ -177,7 +200,7 @@ func refresh() -> void:
                 if have >= need and need > 0:
                         count_label.add_theme_color_override("font_color", AppTheme.COLOR_GREEN)
                 else:
-                        count_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
+                        count_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
         give_button.disabled = not bool(st.get("ready", false))
         # рамка обучения перерисовывается по актуальному состоянию кнопки
         if tutorial_marked:
@@ -185,13 +208,8 @@ func refresh() -> void:
 
 
 func _apply_quote_mode() -> void:
-        quote_label.visible = expanded
-        if expanded:
-                quote_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-                quote_label.custom_minimum_size = Vector2(0.0, 64.0)
-                quote_label.text_overrun_behavior = TextServer.OVERRUN_NO_TRIMMING
-        else:
-                quote_label.custom_minimum_size = Vector2.ZERO
+        quote_label.visible = false
+        quote_label.custom_minimum_size = Vector2.ZERO
 
 
 ## Указатель цели обучения (этап 7): зелёная рамка карточки; кнопка
@@ -240,9 +258,10 @@ func _rebuild_req_slots(count: int) -> void:
                 var view := ItemView.new()
                 view.custom_minimum_size = REQ_ICON_SIZE
                 view.size = REQ_ICON_SIZE
-                view.mouse_filter = MOUSE_FILTER_IGNORE
+                view.mouse_filter = MOUSE_FILTER_STOP
+                view.gui_input.connect(_on_requirement_input.bind(view))
                 box.add_child(view)
-                var count_label := _make_label(14)
+                var count_label := _make_label(20)
                 count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
                 box.add_child(count_label)
                 req_row.add_child(box)
@@ -250,6 +269,24 @@ func _rebuild_req_slots(count: int) -> void:
 
 
 # ---------------------------------------------------------------- события
+
+func _on_requirement_input(event: InputEvent, view: ItemView) -> void:
+        if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+                var item_id := String(view.get_meta("item_id", ""))
+                if item_id != "":
+                        var order := GameState.registry.get_order(order_id)
+                        item_info_requested.emit(item_id, order.quote if order != null else "")
+                view.accept_event()
+
+
+func _emit_first_requirement_info() -> void:
+        var order := GameState.registry.get_order(order_id)
+        if order == null:
+                return
+        var requirements := order.get_requirements()
+        if not requirements.is_empty():
+                item_info_requested.emit(String(requirements[0].get("item_id", "")), order.quote)
+
 
 func _on_give_pressed() -> void:
         var r: Dictionary = GameState.fulfill_order(order_id)

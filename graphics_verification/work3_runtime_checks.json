@@ -1,0 +1,474 @@
+{
+	"checks": [
+		{
+			"check": "six items in packing",
+			"ok": true
+		},
+		{
+			"check": "item resource packing_01",
+			"ok": true
+		},
+		{
+			"check": "item resource packing_02",
+			"ok": true
+		},
+		{
+			"check": "item resource packing_03",
+			"ok": true
+		},
+		{
+			"check": "item resource packing_04",
+			"ok": true
+		},
+		{
+			"check": "item resource packing_05",
+			"ok": true
+		},
+		{
+			"check": "item resource packing_06",
+			"ok": true
+		},
+		{
+			"check": "six items in wood",
+			"ok": true
+		},
+		{
+			"check": "item resource wood_01",
+			"ok": true
+		},
+		{
+			"check": "item resource wood_02",
+			"ok": true
+		},
+		{
+			"check": "item resource wood_03",
+			"ok": true
+		},
+		{
+			"check": "item resource wood_04",
+			"ok": true
+		},
+		{
+			"check": "item resource wood_05",
+			"ok": true
+		},
+		{
+			"check": "item resource wood_06",
+			"ok": true
+		},
+		{
+			"check": "six items in sewing",
+			"ok": true
+		},
+		{
+			"check": "item resource sewing_01",
+			"ok": true
+		},
+		{
+			"check": "item resource sewing_02",
+			"ok": true
+		},
+		{
+			"check": "item resource sewing_03",
+			"ok": true
+		},
+		{
+			"check": "item resource sewing_04",
+			"ok": true
+		},
+		{
+			"check": "item resource sewing_05",
+			"ok": true
+		},
+		{
+			"check": "item resource sewing_06",
+			"ok": true
+		},
+		{
+			"check": "six items in baking",
+			"ok": true
+		},
+		{
+			"check": "item resource baking_01",
+			"ok": true
+		},
+		{
+			"check": "item resource baking_02",
+			"ok": true
+		},
+		{
+			"check": "item resource baking_03",
+			"ok": true
+		},
+		{
+			"check": "item resource baking_04",
+			"ok": true
+		},
+		{
+			"check": "item resource baking_05",
+			"ok": true
+		},
+		{
+			"check": "item resource baking_06",
+			"ok": true
+		},
+		{
+			"check": "icon resource board",
+			"ok": true
+		},
+		{
+			"check": "icon resource workshop",
+			"ok": true
+		},
+		{
+			"check": "icon resource inventory",
+			"ok": true
+		},
+		{
+			"check": "icon resource orders",
+			"ok": true
+		},
+		{
+			"check": "icon resource daily",
+			"ok": true
+		},
+		{
+			"check": "icon resource settings",
+			"ok": true
+		},
+		{
+			"check": "icon resource coin",
+			"ok": true
+		},
+		{
+			"check": "icon resource star",
+			"ok": true
+		},
+		{
+			"check": "icon resource experience",
+			"ok": true
+		},
+		{
+			"check": "icon resource repair",
+			"ok": true
+		},
+		{
+			"check": "icon resource decor",
+			"ok": true
+		},
+		{
+			"check": "icon resource rewarded",
+			"ok": true
+		},
+		{
+			"check": "icon resource cloud_save",
+			"ok": true
+		},
+		{
+			"check": "icon resource back",
+			"ok": true
+		},
+		{
+			"check": "icon resource close",
+			"ok": true
+		},
+		{
+			"check": "icon resource confirmed",
+			"ok": true
+		},
+		{
+			"check": "board remains 6x8",
+			"ok": true
+		},
+		{
+			"check": "save schema remains 8",
+			"ok": true
+		},
+		{
+			"check": "30 story orders and 10 repairs remain",
+			"ok": true
+		},
+		{
+			"check": "workshop_box recharge is ten seconds",
+			"ok": true
+		},
+		{
+			"check": "pantry recharge is ten seconds",
+			"ok": true
+		},
+		{
+			"check": "screenshot 01_main_720x1280 (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "main board does not overlap status",
+			"ok": true
+		},
+		{
+			"check": "main bottom navigation fully visible",
+			"ok": true
+		},
+		{
+			"check": "screenshot 02_main_wide_1280x720 (1280, 720)",
+			"ok": true
+		},
+		{
+			"check": "wide bottom navigation fully visible",
+			"ok": true
+		},
+		{
+			"check": "rabbit order card is active",
+			"ok": true
+		},
+		{
+			"check": "rabbit order hint title",
+			"ok": true
+		},
+		{
+			"check": "rabbit order hint source",
+			"ok": true
+		},
+		{
+			"check": "screenshot 03_rabbit_order_hint (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "source item spawned from workshop box",
+			"ok": true
+		},
+		{
+			"check": "source item title",
+			"ok": true
+		},
+		{
+			"check": "six-icon sewing chain",
+			"ok": true
+		},
+		{
+			"check": "screenshot 04_sewing_source_chain (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_03",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_03",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_03",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_04",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_03",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge wood_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_01",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_02",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_03",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_04",
+			"ok": true
+		},
+		{
+			"check": "visual path merge sewing_05",
+			"ok": true
+		},
+		{
+			"check": "visual rabbit created through generator and merges",
+			"ok": true
+		},
+		{
+			"check": "screenshot 05_created_rabbit (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "generator timer shows charges and next charge",
+			"ok": true
+		},
+		{
+			"check": "screenshot 06_workshop_box_timer (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "screenshot 07_workshop (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "inventory screenshot move",
+			"ok": true
+		},
+		{
+			"check": "inventory screenshot move",
+			"ok": true
+		},
+		{
+			"check": "screenshot 08_inventory (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "screenshot 09_settings (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "screenshot 10_daily_reward (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "pantry texture ready",
+			"ok": true
+		},
+		{
+			"check": "screenshot 11_pantry_ready (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "pantry texture normal",
+			"ok": true
+		},
+		{
+			"check": "screenshot 11_pantry_normal (720, 1280)",
+			"ok": true
+		},
+		{
+			"check": "pantry texture empty",
+			"ok": true
+		},
+		{
+			"check": "screenshot 11_pantry_empty (720, 1280)",
+			"ok": true
+		}
+	],
+	"count": 117,
+	"failures": 0
+}

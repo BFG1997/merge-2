@@ -19,8 +19,8 @@ extends "res://tests/test_stage3.gd"
 ##     шрифт счётчиков остаётся читаемым (>= 16).
 ##  7. Переходы поле <-> комната не меняют поле, генераторы, заказы, звёзды
 ##     и RoomService.
-##  8. Заглушки комнаты: подписи слоёв не накладываются друг на друга
-##     в игровых состояниях и при экстремальных размерах.
+##  8. Финальные слои комнаты: PNG загружены, placeholder-подписи
+##     отсутствуют в игровых состояниях и при экстремальных размерах.
 ##
 ## Требование к состоянию автозагрузки: тест сам приводит профиль к чистому
 ## новому (стирает копии сохранений и вызывает new_game) — результат не
@@ -264,7 +264,9 @@ func _scenario_room_before_repairs(gs: Node, ui: Control, _prev: float) -> float
         check(gs.room.completed_count() == 0, "до ремонтов: 0/10")
         check(String(rs.get("progress_label").text).find("0/10") != -1, "прогресс показывает 0/10")
         var req: Label = rs.get("requirement_label")
-        check(req.text.find("story_03") != -1, "требование первого ремонта: story_03")
+        check(req.text.find("Марта") != -1 and req.text.find("Лоскутная заготовка") != -1 \
+                        and req.text.find("story_") == -1,
+                "требование первого ремонта содержит заказчика и предмет без технического id")
         return _check_room_layout(ui, "комната-до")
 
 
@@ -314,11 +316,14 @@ func _scenario_after_four_repairs(gs: Node, ui: Control, width_before: float) ->
         check(gs.room.current_repair_id() == "install_table", "текущий ремонт: install_table")
         var rs: Control = ui.get("room_screen")
         var req: Label = rs.get("requirement_label")
-        # story_15 существует (этап 4): показывается ОБЫЧНОЕ требование,
-        # а не fallback «появится в следующих главах»
-        check(req.text.find("story_15") != -1, "требование ссылается на story_15: '%s'" % req.text)
+        # story_15 существует (этап 4): одна блокирующая строка содержит
+        # человекочитаемый заказ, без fallback и повторения требования
+        check(req.text.find("Марта") != -1 and req.text.find("Домашнее печенье") != -1 \
+                        and req.text.find("story_") == -1,
+                "требование содержит человекочитаемый заказ: '%s'" % req.text)
         check(req.text.find("следующих главах") == -1, "fallback «в следующих главах» для story_15 не показывается")
-        check(req.text.find("Требуется заказ") != -1, "формат требования обычный ('Требуется заказ: ...')")
+        check(req.text.find("Сначала выполните заказ") != -1 and req.text.find("Требуется заказ") == -1,
+                "показана только одна блокирующая строка")
         check(req.get_combined_minimum_size().x <= req.size.x + 0.5, "длинное требование не расширяет карточку")
         var width_now := _check_room_layout(ui, "после-4-ремонтов")
         check(absf(width_now - width_before) < 0.5,
@@ -328,7 +333,7 @@ func _scenario_after_four_repairs(gs: Node, ui: Control, width_before: float) ->
         check(btn.is_visible_in_tree(), "кнопка ремонта видна (недоступна, но не обрезана)")
         check(bool(btn is Button) and (btn as Button).disabled, "кнопка недоступна: story_15 ещё не выполнен")
         var reason: Label = rs.get("reason_label")
-        check(reason.text != "", "причина недоступности показана")
+        check(reason.text == "", "причина недоступности не дублирует требование")
         check(reason.get_combined_minimum_size().x <= reason.size.x + 0.5, "причина недоступности не расширяет карточку")
         return width_now
 
@@ -464,26 +469,14 @@ func _test_placeholder_labels_no_overlap() -> void:
                                                 overlaps += 1
                         check(overlaps == 0, "%s при %s: подписи не накладываются (0 из %d пар)" % [state_name, size, overlaps])
                         if state_name != "полный":
-                                # подпись рисуется ТОЛЬКО если помещается в свой
-                                # прямоугольник (проверяемое правило): чем меньше
-                                # превью, тем меньше подписей. Пороги по меньшей
-                                # стороне с запасом: >=3 от 600, >=2 от 300,
-                                # >=1 от 150, на крошечных может быть 0.
-                                var min_side := minf(size.x, size.y)
-                                var min_labels := 0
-                                if min_side >= 600.0:
-                                        min_labels = 3
-                                elif min_side >= 300.0:
-                                        min_labels = 2
-                                elif min_side >= 150.0:
-                                        min_labels = 1
-                                check(n >= min_labels, "%s при %s: подписи рисуются (%d из %d ожидаемых)" % [state_name, size, n, min_labels])
+                                check(n == 0 and view.missing_textures.is_empty(),
+                                                "%s при %s: финальные PNG без placeholder-подписей" % [state_name, size])
                         # все подписи внутри холста комнаты
                         var fit: Rect2 = view.fitted_canvas_rect()
                         for lr in view.last_label_rects:
                                 check(_rect_inside(lr, fit, 2.0), "%s при %s: подпись внутри холста" % [state_name, size])
-        # PNG нет — и это не ошибка (все слои заглушки)
-        check(view.missing_textures.size() == RoomLayers.DRAW_ORDER.size(), "все слои — заглушки, PNG нет")
+        check(view.missing_textures.is_empty() and view.last_label_rects.is_empty(),
+                "все слои используют финальные PNG без placeholder-подписей")
         view.get_parent().remove_child(view)
         view.free()
 

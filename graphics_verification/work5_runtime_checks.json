@@ -1,0 +1,136 @@
+{
+	"checks": [
+		{
+			"check": "screenshot 01_main_before_hint",
+			"ok": true
+		},
+		{
+			"check": "normal hint preserves board",
+			"ok": true
+		},
+		{
+			"check": "screenshot 02_normal_item_hint",
+			"ok": true
+		},
+		{
+			"check": "close hint preserves board",
+			"ok": true
+		},
+		{
+			"check": "screenshot 03_main_after_hint",
+			"ok": true
+		},
+		{
+			"check": "final hint preserves board",
+			"ok": true
+		},
+		{
+			"check": "complete final-level line",
+			"ok": true
+		},
+		{
+			"check": "screenshot 04_rabbit_hint_complete",
+			"ok": true
+		},
+		{
+			"check": "workshop has no technical order ids",
+			"ok": true
+		},
+		{
+			"check": "workshop shows character and item",
+			"ok": true
+		},
+		{
+			"check": "screenshot 05_workshop_readable_order",
+			"ok": true
+		},
+		{
+			"check": "screenshot 06_inventory",
+			"ok": true
+		},
+		{
+			"check": "07_settings_720x1280: dialog exists",
+			"ok": true
+		},
+		{
+			"check": "07_settings_720x1280: compact width",
+			"ok": true
+		},
+		{
+			"check": "07_settings_720x1280: content height",
+			"ok": true
+		},
+		{
+			"check": "07_settings_720x1280: OK touch height",
+			"ok": true
+		},
+		{
+			"check": "07_settings_720x1280: OK visible",
+			"ok": true
+		},
+		{
+			"check": "07_settings_720x1280: OK inside dialog (ok=[P: (70.0, 784.0), S: (580.0, 52.0)] dialog=[P: (70.0, 398.0), S: (580.0, 484.0)])",
+			"ok": true
+		},
+		{
+			"check": "screenshot 07_settings_720x1280",
+			"ok": true
+		},
+		{
+			"check": "settings preserve board",
+			"ok": true
+		},
+		{
+			"check": "08_settings_wide_1920x1080: dialog exists",
+			"ok": true
+		},
+		{
+			"check": "08_settings_wide_1920x1080: compact width",
+			"ok": true
+		},
+		{
+			"check": "08_settings_wide_1920x1080: content height",
+			"ok": true
+		},
+		{
+			"check": "08_settings_wide_1920x1080: OK touch height",
+			"ok": true
+		},
+		{
+			"check": "08_settings_wide_1920x1080: OK visible",
+			"ok": true
+		},
+		{
+			"check": "08_settings_wide_1920x1080: OK inside dialog (ok=[P: (847.0, 784.0), S: (580.0, 52.0)] dialog=[P: (847.0, 398.0), S: (580.0, 484.0)])",
+			"ok": true
+		},
+		{
+			"check": "screenshot 08_settings_wide_1920x1080",
+			"ok": true
+		}
+	],
+	"count": 27,
+	"failures": 0,
+	"measurements": {
+		"07_settings_720x1280": {
+			"position": [
+				70,
+				398
+			],
+			"size": [
+				580,
+				484
+			]
+		},
+		"08_settings_wide_1920x1080": {
+			"position": [
+				847,
+				398
+			],
+			"size": [
+				580,
+				484
+			]
+		}
+	}
+}

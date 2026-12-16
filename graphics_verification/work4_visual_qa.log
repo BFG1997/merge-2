@@ -1,0 +1,107 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+WORK4_QA_OK: screenshot 01_main_without_hint
+WORK4_QA_OK: portrait open: board width stable
+WORK4_QA_OK: portrait open: board height stable
+WORK4_QA_OK: portrait open: board position stable
+WORK4_QA_OK: portrait open: cells stable
+WORK4_QA_OK: portrait open: navigation widths stable
+WORK4_QA_OK: portrait open: reserved info height stable
+WORK4_QA_OK: screenshot 02_main_item_hint
+WORK4_QA_OK: portrait close: board width stable
+WORK4_QA_OK: portrait close: board height stable
+WORK4_QA_OK: portrait close: board position stable
+WORK4_QA_OK: portrait close: cells stable
+WORK4_QA_OK: portrait close: navigation widths stable
+WORK4_QA_OK: portrait close: reserved info height stable
+WORK4_QA_OK: screenshot 03_main_after_close
+WORK4_QA_OK: repeat open 0: board width stable
+WORK4_QA_OK: repeat open 0: board height stable
+WORK4_QA_OK: repeat open 0: board position stable
+WORK4_QA_OK: repeat open 0: cells stable
+WORK4_QA_OK: repeat open 0: navigation widths stable
+WORK4_QA_OK: repeat open 0: reserved info height stable
+WORK4_QA_OK: repeat close 0: board width stable
+WORK4_QA_OK: repeat close 0: board height stable
+WORK4_QA_OK: repeat close 0: board position stable
+WORK4_QA_OK: repeat close 0: cells stable
+WORK4_QA_OK: repeat close 0: navigation widths stable
+WORK4_QA_OK: repeat close 0: reserved info height stable
+WORK4_QA_OK: repeat open 1: board width stable
+WORK4_QA_OK: repeat open 1: board height stable
+WORK4_QA_OK: repeat open 1: board position stable
+WORK4_QA_OK: repeat open 1: cells stable
+WORK4_QA_OK: repeat open 1: navigation widths stable
+WORK4_QA_OK: repeat open 1: reserved info height stable
+WORK4_QA_OK: repeat close 1: board width stable
+WORK4_QA_OK: repeat close 1: board height stable
+WORK4_QA_OK: repeat close 1: board position stable
+WORK4_QA_OK: repeat close 1: cells stable
+WORK4_QA_OK: repeat close 1: navigation widths stable
+WORK4_QA_OK: repeat close 1: reserved info height stable
+WORK4_QA_OK: repeat open 2: board width stable
+WORK4_QA_OK: repeat open 2: board height stable
+WORK4_QA_OK: repeat open 2: board position stable
+WORK4_QA_OK: repeat open 2: cells stable
+WORK4_QA_OK: repeat open 2: navigation widths stable
+WORK4_QA_OK: repeat open 2: reserved info height stable
+WORK4_QA_OK: repeat close 2: board width stable
+WORK4_QA_OK: repeat close 2: board height stable
+WORK4_QA_OK: repeat close 2: board position stable
+WORK4_QA_OK: repeat close 2: cells stable
+WORK4_QA_OK: repeat close 2: navigation widths stable
+WORK4_QA_OK: repeat close 2: reserved info height stable
+WORK4_QA_OK: repeat open 3: board width stable
+WORK4_QA_OK: repeat open 3: board height stable
+WORK4_QA_OK: repeat open 3: board position stable
+WORK4_QA_OK: repeat open 3: cells stable
+WORK4_QA_OK: repeat open 3: navigation widths stable
+WORK4_QA_OK: repeat open 3: reserved info height stable
+WORK4_QA_OK: repeat close 3: board width stable
+WORK4_QA_OK: repeat close 3: board height stable
+WORK4_QA_OK: repeat close 3: board position stable
+WORK4_QA_OK: repeat close 3: cells stable
+WORK4_QA_OK: repeat close 3: navigation widths stable
+WORK4_QA_OK: repeat close 3: reserved info height stable
+WORK4_QA_OK: repeat open 4: board width stable
+WORK4_QA_OK: repeat open 4: board height stable
+WORK4_QA_OK: repeat open 4: board position stable
+WORK4_QA_OK: repeat open 4: cells stable
+WORK4_QA_OK: repeat open 4: navigation widths stable
+WORK4_QA_OK: repeat open 4: reserved info height stable
+WORK4_QA_OK: repeat close 4: board width stable
+WORK4_QA_OK: repeat close 4: board height stable
+WORK4_QA_OK: repeat close 4: board position stable
+WORK4_QA_OK: repeat close 4: cells stable
+WORK4_QA_OK: repeat close 4: navigation widths stable
+WORK4_QA_OK: repeat close 4: reserved info height stable
+WORK4_QA_OK: portrait long description: board width stable
+WORK4_QA_OK: portrait long description: board height stable
+WORK4_QA_OK: portrait long description: board position stable
+WORK4_QA_OK: portrait long description: cells stable
+WORK4_QA_OK: portrait long description: navigation widths stable
+WORK4_QA_OK: portrait long description: reserved info height stable
+WORK4_QA_OK: full six-item chain
+WORK4_QA_OK: close button inside fixed panel
+WORK4_QA_OK: screenshot 04_long_description_chain
+WORK4_QA_OK: screenshot 06_base_hint_720x1280
+WORK4_QA_OK: wide board keeps square cells
+WORK4_QA_OK: screenshot 05_wide_hint_1920x1080
+WORK4_QA_OK: wide close: board width stable
+WORK4_QA_OK: wide close: board height stable
+WORK4_QA_OK: wide close: board position stable
+WORK4_QA_OK: wide close: cells stable
+WORK4_QA_OK: wide close: navigation widths stable
+WORK4_QA_OK: wide close: reserved info height stable
+WORK4_QA_OK: wide reopen: board width stable
+WORK4_QA_OK: wide reopen: board height stable
+WORK4_QA_OK: wide reopen: board position stable
+WORK4_QA_OK: wide reopen: cells stable
+WORK4_QA_OK: wide reopen: navigation widths stable
+WORK4_QA_OK: wide reopen: reserved info height stable
+WORK4_QA_OK: screenshot 07_workshop
+WORK4_QA_OK: inventory board has full layout
+WORK4_QA_OK: screenshot 08_inventory
+WORK4_QA_OK: screenshot 09_settings
+WORK4_QA_TOTAL: 103 checks, 0 failures

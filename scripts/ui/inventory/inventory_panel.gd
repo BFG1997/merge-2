@@ -68,8 +68,7 @@ func _ready() -> void:
 
         title_label = Label.new()
         title_label.text = Loc.t("inventory.title")
-        title_label.add_theme_font_size_override("font_size", 30)
-        title_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
+        AppTheme.apply_label(title_label, "panel_title")
         title_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         title_label.mouse_filter = MOUSE_FILTER_IGNORE
         header.add_child(title_label)
@@ -95,8 +94,7 @@ func _ready() -> void:
 
         hint_label = Label.new()
         hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-        hint_label.add_theme_font_size_override("font_size", 20)
-        hint_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_SOFT)
+        AppTheme.apply_label(hint_label, "secondary")
         hint_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         hint_label.mouse_filter = MOUSE_FILTER_IGNORE
@@ -104,7 +102,8 @@ func _ready() -> void:
 
         to_field_button = Button.new()
         to_field_button.text = Loc.t("inventory.to_field")
-        to_field_button.custom_minimum_size = Vector2(170.0, MIN_TOUCH_HEIGHT)
+        to_field_button.custom_minimum_size = Vector2(170.0, 56.0)
+        to_field_button.add_theme_font_size_override("font_size", 22)
         to_field_button.disabled = true
         to_field_button.pressed.connect(_on_to_field_pressed)
         footer.add_child(to_field_button)
@@ -165,7 +164,7 @@ func set_selected(slot_index: int) -> void:
 
 
 ## Подсказка приёма: свободные слоты подсвечиваются, когда выбран предмет
-## поля (drop_hint), выбранный слот — золотая рамка.
+## поля (drop_hint), выбранный слот — шалфейная рамка.
 func set_drop_hint(enabled: bool) -> void:
         drop_hint = enabled
         _apply_styles()
@@ -198,9 +197,9 @@ func _apply_styles() -> void:
                 var pressed: StyleBoxFlat
                 if selected:
                         # выбранный предмет — заметная золотая рамка
-                        normal = AppTheme.flat_box(Color("#FBE9C4"), AppTheme.COLOR_GOLD, 4, 14)
-                        hover = AppTheme.flat_box(Color("#FDF0CE"), AppTheme.COLOR_GOLD, 4, 14)
-                        pressed = AppTheme.flat_box(Color("#F5DFA8"), Color("#9A6E1E"), 4, 14)
+                        normal = AppTheme.flat_box(AppTheme.COLOR_SAGE_LIGHT, AppTheme.COLOR_SAGE, 3, 14)
+                        hover = AppTheme.flat_box(Color("#E4ECD9"), AppTheme.COLOR_SAGE, 3, 14)
+                        pressed = AppTheme.flat_box(Color("#D9E4CC"), AppTheme.COLOR_SAGE, 3, 14)
                 elif empty and drop_hint:
                         # свободный слот готов принять выбранный предмет поля
                         normal = AppTheme.flat_box(Color("#E7EEDF"), Color("#7FA653"), 3, 14)

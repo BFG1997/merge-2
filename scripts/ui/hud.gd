@@ -23,8 +23,8 @@ signal workshop_requested
 signal inventory_requested
 
 ## Базовый размер шрифта счётчиков (совпадает с темой).
-const STATS_FONT_BASE := 24
-## Нижняя граница уменьшения: ниже — уже нечитаемо, лучше пусть переносится.
+const STATS_FONT_BASE := 26
+## Нижняя граница уменьшения для экстремально больших сохранённых значений.
 const STATS_FONT_MIN := 16
 
 var level_label: Label
@@ -64,17 +64,18 @@ func _ready() -> void:
         xp_label = _make_label()
         stars_label = _make_label()
         coins_label = _make_label()
-        stars_label.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
+        stars_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
         var spacer := Control.new()
         spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         spacer.mouse_filter = MOUSE_FILTER_IGNORE
+        stats_row.add_child(AppTheme.make_icon("icon_experience", 52.0))
         stats_row.add_child(level_label)
-        stats_row.add_child(AppTheme.make_icon("icon_experience", 44.0))
+        stats_row.add_child(AppTheme.make_icon("icon_experience", 52.0))
         stats_row.add_child(xp_label)
         stats_row.add_child(spacer)
-        stats_row.add_child(AppTheme.make_icon("icon_star", 44.0))
+        stats_row.add_child(AppTheme.make_icon("icon_star", 52.0))
         stats_row.add_child(stars_label)
-        stats_row.add_child(AppTheme.make_icon("icon_coin", 44.0))
+        stats_row.add_child(AppTheme.make_icon("icon_coin", 52.0))
         stats_row.add_child(coins_label)
         for child in stats_row.get_children():
                 if child is TextureRect:
@@ -91,15 +92,21 @@ func _ready() -> void:
         b_spacer.mouse_filter = MOUSE_FILTER_IGNORE
         buttons_row.add_child(b_spacer)
 
-        settings_button = _make_button(Loc.t("hud.settings"), 132.0)
+        settings_button = _make_button(Loc.t("hud.settings"), 144.0)
         AppTheme.configure_button(settings_button, "icon_settings", Loc.t("hud.settings"))
         settings_button.pressed.connect(_on_settings_pressed)
-        workshop_button = _make_button(Loc.t("hud.workshop"), 190.0)
+        workshop_button = _make_button(Loc.t("hud.workshop"), 198.0)
         AppTheme.configure_button(workshop_button, "icon_workshop", Loc.t("hud.workshop"))
         workshop_button.pressed.connect(_on_workshop_pressed)
-        inventory_button = _make_button(Loc.t("hud.inventory") % [0, 3], 206.0)
+        inventory_button = _make_button(Loc.t("hud.inventory") % [0, 3], 238.0)
         AppTheme.configure_button(inventory_button, "icon_inventory", Loc.t("hud.inventory") % [0, 3])
         inventory_button.pressed.connect(_on_inventory_pressed)
+        workshop_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        workshop_button.size_flags_stretch_ratio = 1.0
+        inventory_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        inventory_button.size_flags_stretch_ratio = 1.25
+        settings_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+        settings_button.size_flags_stretch_ratio = 0.75
         buttons_row.add_child(workshop_button)
         buttons_row.add_child(inventory_button)
         buttons_row.add_child(settings_button)
@@ -226,9 +233,9 @@ func _fit_stats() -> void:
         var labels := [level_label, xp_label, stars_label, coins_label]
         var sep := float(stats_row.get_theme_constant("separation"))
         var fs := STATS_FONT_BASE
-        while fs > STATS_FONT_MIN and _stats_width(labels, fs) + sep * 7.0 > size.x:
+        while fs > STATS_FONT_MIN and _stats_width(labels, fs) + sep * 8.0 > size.x:
                 fs -= 2
-        var show_icons := _stats_width(labels, fs) + sep * 7.0 <= size.x
+        var show_icons := _stats_width(labels, fs) + sep * 8.0 <= size.x
         for texture in stat_icons:
                 texture.visible = show_icons
         if fs == _stats_font:
@@ -242,16 +249,17 @@ func _fit_stats() -> void:
 func _stats_width(labels: Array, fs: int) -> float:
         var total := 0.0
         for l in labels:
-                var font: Font = (l as Label).get_theme_default_font()
+                var font: Font = (l as Label).get_theme_font("font")
                 if font == null:
-                        font = AppTheme.default_font()
+                        font = AppTheme.bold_font()
                 total += font.get_string_size((l as Label).text,
                                 HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-        return total + 132.0
+        return total + 208.0
 
 
 func _make_label() -> Label:
         var l := Label.new()
+        AppTheme.apply_label(l, "numeric")
         l.mouse_filter = MOUSE_FILTER_IGNORE
         l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
         return l
@@ -261,8 +269,10 @@ func _make_button(text: String, min_width: float) -> Button:
         var b := Button.new()
         b.text = text
         # не ниже 48 логических пикселей — требование тач-доступности
-        b.custom_minimum_size = Vector2(min_width, 56.0)
-        b.add_theme_font_size_override("font_size", 22)
+        b.custom_minimum_size = Vector2(min_width, 60.0)
+        b.clip_text = false
+        b.add_theme_font_size_override("font_size", 24)
+        b.add_theme_constant_override("icon_max_width", 52)
         return b
 
 

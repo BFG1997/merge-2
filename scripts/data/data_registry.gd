@@ -40,6 +40,32 @@ func get_order(order_id: String) -> OrderDefinition:
         return orders.get(order_id) as OrderDefinition
 
 
+func chain_items(chain_id: String) -> Array[ItemDefinition]:
+        var out: Array[ItemDefinition] = []
+        for item in items.values():
+                var def := item as ItemDefinition
+                if def != null and def.chain == chain_id:
+                        out.append(def)
+        out.sort_custom(func(a: ItemDefinition, b: ItemDefinition) -> bool: return a.level < b.level)
+        return out
+
+
+func source_generator_for_item(item_id: String) -> GeneratorDefinition:
+        var def := get_item(item_id)
+        if def == null:
+                return null
+        var base_id := "%s_01" % def.chain
+        for generator in generators.values():
+                var gen := generator as GeneratorDefinition
+                if gen == null:
+                        continue
+                for entry in gen.drop_table:
+                        var dropped_id := String(entry.get("item_id", ""))
+                        if dropped_id == item_id or dropped_id == base_id:
+                                return gen
+        return null
+
+
 func get_repair(repair_id: String) -> RepairDefinition:
         return repairs.get(repair_id) as RepairDefinition
 

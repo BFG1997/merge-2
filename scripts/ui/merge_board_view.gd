@@ -38,6 +38,7 @@ var selected_cell := -1
 var tutorial_cell := -1
 ## Подсказка свободных клеток при выбранном предмете инвентаря.
 var free_hint := false
+var chain_hint_item_id := ""
 
 var _drag_origin_id := ""
 var _return_tween: Tween
@@ -280,13 +281,16 @@ func _handle_press(idx: int) -> void:
                 # в режиме выбора генератор также не выбирается как предмет
                 GameState.try_use_generator(cell.generator_id)
                 _flash_cell(idx)
+                cell_tapped.emit(idx)
                 return
         if selection_mode:
                 # панель инвентаря открыта: нажатие выбирает предмет,
                 # перетаскивание не начинается (защита от случайного жеста)
                 cell_tapped.emit(idx)
                 return
-        # предмет: пробуем начать перетаскивание
+        # Нажатие одновременно открывает краткую справку; перетаскивание
+        # по-прежнему начинается и завершается штатным жестом.
+        cell_tapped.emit(idx)
         drag.begin(idx)
 
 
@@ -355,18 +359,34 @@ func set_tutorial_cell(cell_index: int) -> void:
 ## в режиме выбора перетаскивание не начинается.
 func set_free_hint(enabled: bool) -> void:
         free_hint = enabled
+        _apply_idle_highlights()
+
+
+func set_chain_hint(item_id: String) -> void:
+        chain_hint_item_id = item_id
+        _apply_idle_highlights()
+
+
+func _apply_idle_highlights() -> void:
+        if drag != null and drag.is_active():
+                return
         for i in range(cell_views.size()):
-                var want: MergeCellView.Highlight = MergeCellView.Highlight.NONE
-                if enabled and GameState.board.is_empty(i):
+                var want := MergeCellView.Highlight.NONE
+                if free_hint and GameState.board.is_empty(i):
                         want = MergeCellView.Highlight.FREE_SOFT
+                elif chain_hint_item_id != "":
+                        var item := GameState.board.get_item(i)
+                        if item != null and item.item_id == chain_hint_item_id:
+                                var def := GameState.registry.get_item(item.item_id)
+                                if def != null and def.has_next():
+                                        want = MergeCellView.Highlight.MERGE_SOFT
                 cell_views[i].set_highlight(want)
 
 
 ## Подсветка свободных клеток изменилась (предмет вернули/убрали) —
 ## обновить подсказку, не меняя режим.
 func refresh_free_hint() -> void:
-        if free_hint:
-                set_free_hint(true)
+        _apply_idle_highlights()
 
 
 ## Обновление визуала ВСЕХ генераторов: текстура по состоянию, заряды,
@@ -436,11 +456,11 @@ func _on_drag_hover_changed(_cell_index: int, _mode: int) -> void:
 
 func _update_highlights() -> void:
         var active := drag.is_active()
+        if not active:
+                _apply_idle_highlights()
+                return
         for i in range(cell_views.size()):
-                if active:
-                        cell_views[i].set_highlight(drag.cell_mode(i))
-                else:
-                        cell_views[i].set_highlight(MergeCellView.Highlight.NONE)
+                cell_views[i].set_highlight(drag.cell_mode(i))
 
 
 func _on_drag_ended(result: Dictionary) -> void:

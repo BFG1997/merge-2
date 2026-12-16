@@ -15,7 +15,7 @@ extends Resource
 @export var sprite_empty_path: String = ""
 @export var max_charges: int = 30
 @export var initial_charges: int = 30
-@export var recharge_seconds: float = 60.0
+@export var recharge_seconds: float = 10.0
 ## Закреплённая клетка поля (index, zero-based). -1 — не закреплён.
 @export var board_index: int = -1
 ## Таблица выпадения: [{"item_id": "sewing_01", "weight": 55.0}].

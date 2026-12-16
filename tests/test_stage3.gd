@@ -777,12 +777,15 @@ func _test_migration_v1_to_v3_full_field() -> void:
 
 func _test_room_view_missing_png() -> void:
         _current = "room_view_missing_png"
-        # ни одного PNG комнаты нет — пути фиксированы
+        # Все финальные слои существуют по фиксированным путям и загружаются.
         for layer in RoomLayers.DRAW_ORDER:
                 var path: String = RoomView.layer_texture_path(layer)
                 check(path == "res://assets/room/%s.png" % layer, "путь слоя %s зафиксирован" % layer)
-                check(ResourceLoader.exists(path) == false, "PNG %s отсутствует (placeholder-графика)" % layer)
-                check(SpriteLoader.load_sprite(path) == null, "SpriteLoader не находит PNG и не ошибается")
+                check(ResourceLoader.exists(path), "PNG %s существует по точному пути" % layer)
+                var texture := SpriteLoader.load_sprite(path)
+                var alpha_ok := texture != null and (layer == "base" or texture.get_image().detect_alpha())
+                check(texture != null and texture.get_size() == Vector2(1440, 1440) and alpha_ok,
+                        "PNG %s загружен: 1440×1440 и корректный alpha" % layer)
         # RoomLayers: известные и неизвестные слои
         check(RoomLayers.is_known_layer("base") and RoomLayers.is_known_layer("finishing"), "известные слои распознаются")
         check(RoomLayers.is_known_layer("boxes_2") == false, "неизвестный слой не распознаётся")

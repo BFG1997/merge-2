@@ -1,0 +1,61 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+WORK8_QA_OK: initial workshop contains boxes
+WORK8_QA_OK: screenshot 04_runtime_initial_with_boxes
+WORK8_QA_OK: runtime floor crop 04_runtime_initial_with_boxes
+WORK8_QA_OK: 04_runtime_initial_with_boxes: repair preserves room layout
+WORK8_QA_OK: 04_runtime_initial_with_boxes: all visible textures loaded
+WORK8_QA_OK: repair completed through GameState: remove_boxes
+WORK8_QA_OK: workshop without boxes
+WORK8_QA_OK: screenshot 05_runtime_without_boxes
+WORK8_QA_OK: runtime floor crop 05_runtime_without_boxes
+WORK8_QA_OK: 05_runtime_without_boxes: repair preserves room layout
+WORK8_QA_OK: 05_runtime_without_boxes: all visible textures loaded
+WORK8_QA_OK: repair completed through GameState: clean_floor
+WORK8_QA_OK: immediately after clean_floor: clean layer visible
+WORK8_QA_OK: screenshot 06_runtime_after_clean_floor
+WORK8_QA_OK: runtime floor crop 06_runtime_after_clean_floor
+WORK8_QA_OK: 06_runtime_after_clean_floor: repair preserves room layout
+WORK8_QA_OK: 06_runtime_after_clean_floor: all visible textures loaded
+WORK8_QA_OK: repair completed through GameState: repair_walls
+WORK8_QA_OK: repair completed through GameState: repair_window
+WORK8_QA_OK: repair completed through GameState: install_table
+WORK8_QA_OK: repair completed through GameState: install_shelf
+WORK8_QA_OK: repair completed through GameState: install_chair
+WORK8_QA_OK: repair completed through GameState: install_lamp
+WORK8_QA_OK: repair completed through GameState: install_plant
+WORK8_QA_OK: repair completed through GameState: finish_workshop
+WORK8_QA_OK: fully repaired workshop
+WORK8_QA_OK: Craft rug equipped
+WORK8_QA_OK: screenshot 07_runtime_fully_repaired_craft
+WORK8_QA_OK: runtime floor crop 07_runtime_fully_repaired_craft
+WORK8_QA_OK: 07_runtime_fully_repaired_craft: finished room layout remains stable
+WORK8_QA_OK: 07_runtime_fully_repaired_craft: all visible textures loaded
+WORK8_QA_OK: decor selected: curtains_sage
+WORK8_QA_OK: decor selected: rug_sage
+WORK8_QA_OK: decor selected: wall_art_sage
+WORK8_QA_OK: decor selected: tabletop_sage
+WORK8_QA_OK: decor selected: lamp_sage
+WORK8_QA_OK: Sage rug equipped
+WORK8_QA_OK: screenshot 08_runtime_sage
+WORK8_QA_OK: runtime floor crop 08_runtime_sage
+WORK8_QA_OK: 08_runtime_sage: finished room layout remains stable
+WORK8_QA_OK: 08_runtime_sage: all visible textures loaded
+WORK8_QA_OK: decor selected: curtains_terracotta
+WORK8_QA_OK: decor selected: rug_terracotta
+WORK8_QA_OK: decor selected: wall_art_terracotta
+WORK8_QA_OK: decor selected: tabletop_terracotta
+WORK8_QA_OK: decor selected: lamp_terracotta
+WORK8_QA_OK: Terracotta rug equipped
+WORK8_QA_OK: screenshot 09_runtime_terracotta
+WORK8_QA_OK: runtime floor crop 09_runtime_terracotta
+WORK8_QA_OK: 09_runtime_terracotta: finished room layout remains stable
+WORK8_QA_OK: 09_runtime_terracotta: all visible textures loaded
+WORK8_QA_OK: native RoomView render 10_native_roomview_damaged
+WORK8_QA_OK: 10_native_roomview_damaged: native textures loaded
+WORK8_QA_OK: native floor crop 10_native_roomview_damaged
+WORK8_QA_OK: native RoomView render 11_native_roomview_clean
+WORK8_QA_OK: 11_native_roomview_clean: native textures loaded
+WORK8_QA_OK: native floor crop 11_native_roomview_clean
+WORK8_QA_TOTAL: 57 checks, 0 failures
