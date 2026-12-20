@@ -375,8 +375,10 @@ func _scenario_hud_big_values(gs: Node, ui: Control) -> void:
         var level: Label = hud.get("level_label")
         var coins: Label = hud.get("coins_label")
         check(level.text.find("99") != -1, "уровень 99 показан: '%s'" % level.text)
-        check(coins.text.find("99999999") != -1, "монеты 99999999 показаны: '%s'" % coins.text)
-        # экстремальные значения: шрифт уменьшается, но не ниже читаемого
+        check(coins.text == "100 млн" and gs.player.coins == 99999999,
+                "монеты 99999999 компактно показаны без изменения модели: '%s'" % coins.text)
+        # Work 12.1: экстремальные значения сокращаются только в представлении;
+        # шрифт остаётся читаемым, модель хранит точное число.
         gs.player.apply_dict(HUGE_VALUES)
         await _frames(3)
         _check_buttons_inside(ui, "экстрим-значения")
@@ -387,7 +389,7 @@ func _scenario_hud_big_values(gs: Node, ui: Control) -> void:
                 var l: Label = hud.get(l_name)
                 check(l.get_theme_font_size("font_size") >= 16,
                                 "%s: шрифт счётчика %d >= 16 (читаемость сохранена)" % [l_name, l.get_theme_font_size("font_size")])
-        # возврат к обычным значениям: шрифт восстанавливается
+        # возврат к обычным значениям: полное представление восстанавливается
         gs.player.apply_dict({"level": 1, "xp": 10, "coins": 100, "stars": 2})
         await _frames(3)
         check(stats.get_combined_minimum_size().x <= col.size.x + 0.5, "обычные значения: всё помещается")

@@ -1,0 +1,20 @@
+{
+  "source": {
+    "file": "deliverables/cozy_workshop_work9_ui_polish2_source.zip",
+    "bytes": 35206830,
+    "sha256": "38b110615d29ce3724da1d002455435d40daa49f22c504a769486b96c515ed75",
+    "entries": 469,
+    "integrity_error": null,
+    "banned_entries": [],
+    "missing_required": []
+  },
+  "tests": {
+    "checks": 9498,
+    "failures": 0
+  },
+  "visual_qa": {
+    "checks": 237,
+    "failures": 0
+  },
+  "screenshots": 14
+}

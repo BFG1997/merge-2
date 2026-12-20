@@ -6,9 +6,8 @@ extends VBoxContainer
 ## При доступной ширине центральной колонки (660) одна строка не помещалась:
 ## минимальная ширина HUD доходила до 738–836, и кнопка «Меню» выходила за
 ## край экрана. Две строки гарантируют, что всё видно целиком при любом
-## уровне валют: счётчики при необходимости плавно уменьшают шрифт
-## (не ниже STATS_FONT_MIN — текст остаётся читаемым), кнопки навигации
-## всегда полностью видны и нажимаются.
+## уровне валют: большие числа получают компактное представление,
+## иконки и подписи остаются видимыми, кнопки навигации полностью доступны.
 ## «Мастерская» скрывается, когда комната уже открыта (set_room_mode):
 ## повторная кнопка навигации не нужна и не тратит ширину.
 ## Этап 6: кнопка «Инвентарь · N/3» — только на экране поля (в комнате и
@@ -22,10 +21,8 @@ signal settings_requested
 signal workshop_requested
 signal inventory_requested
 
-## Базовый размер шрифта счётчиков (совпадает с темой).
+## Единый размер шрифта счётчиков (совпадает с темой).
 const STATS_FONT_BASE := 26
-## Нижняя граница уменьшения для экстремально больших сохранённых значений.
-const STATS_FONT_MIN := 16
 
 var level_label: Label
 var xp_label: Label
@@ -45,18 +42,18 @@ var stat_icons: Array[TextureRect] = []
 var buttons_row: HBoxContainer
 
 var _pulses: Dictionary = {}
-var _stats_font := STATS_FONT_BASE
 ## Цель обучения (этап 7): зелёная рамка кнопки «Мастерская» на шаге repair.
 var tutorial_marked := false
 
 
 func _ready() -> void:
         mouse_filter = MOUSE_FILTER_IGNORE
-        add_theme_constant_override("separation", 6)
+        add_theme_constant_override("separation", 4)
 
         # строка 1: показатели игрока
         stats_row = HBoxContainer.new()
-        stats_row.add_theme_constant_override("separation", 12)
+        stats_row.custom_minimum_size = Vector2(0.0, 48.0)
+        stats_row.add_theme_constant_override("separation", 4)
         stats_row.mouse_filter = MOUSE_FILTER_IGNORE
         add_child(stats_row)
 
@@ -68,16 +65,17 @@ func _ready() -> void:
         var spacer := Control.new()
         spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         spacer.mouse_filter = MOUSE_FILTER_IGNORE
-        stats_row.add_child(AppTheme.make_icon("icon_experience", 52.0))
+        stats_row.add_child(AppTheme.make_icon("icon_experience", 36.0))
         stats_row.add_child(level_label)
-        stats_row.add_child(AppTheme.make_icon("icon_experience", 52.0))
+        stats_row.add_child(AppTheme.make_icon("icon_experience", 36.0))
         stats_row.add_child(xp_label)
         stats_row.add_child(spacer)
-        stats_row.add_child(AppTheme.make_icon("icon_star", 52.0))
+        stats_row.add_child(AppTheme.make_icon("icon_star", 36.0))
         stats_row.add_child(stars_label)
-        stats_row.add_child(AppTheme.make_icon("icon_coin", 52.0))
+        stats_row.add_child(AppTheme.make_icon("icon_coin", 36.0))
         stats_row.add_child(coins_label)
         for child in stats_row.get_children():
+                child.size_flags_vertical = Control.SIZE_SHRINK_CENTER
                 if child is TextureRect:
                         stat_icons.append(child)
 
@@ -94,12 +92,15 @@ func _ready() -> void:
 
         settings_button = _make_button(Loc.t("hud.settings"), 144.0)
         AppTheme.configure_button(settings_button, "icon_settings", Loc.t("hud.settings"))
+        AppTheme.apply_button(settings_button, "sky")
         settings_button.pressed.connect(_on_settings_pressed)
         workshop_button = _make_button(Loc.t("hud.workshop"), 198.0)
         AppTheme.configure_button(workshop_button, "icon_workshop", Loc.t("hud.workshop"))
+        AppTheme.apply_button(workshop_button, "secondary")
         workshop_button.pressed.connect(_on_workshop_pressed)
         inventory_button = _make_button(Loc.t("hud.inventory") % [0, 3], 238.0)
         AppTheme.configure_button(inventory_button, "icon_inventory", Loc.t("hud.inventory") % [0, 3])
+        AppTheme.apply_button(inventory_button, "peach")
         inventory_button.pressed.connect(_on_inventory_pressed)
         workshop_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
         workshop_button.size_flags_stretch_ratio = 1.0
@@ -119,6 +120,29 @@ func _ready() -> void:
         _on_player_changed()
 
 
+func _draw() -> void:
+        if stats_row == null:
+                return
+        var pairs := [Vector2i(0, 1), Vector2i(2, 3), Vector2i(5, 6), Vector2i(7, 8)]
+        var backgrounds := [AppTheme.COLOR_SAGE_LIGHT, AppTheme.COLOR_SKY,
+                AppTheme.COLOR_GOLD_LIGHT, AppTheme.COLOR_PEACH]
+        var borders := [AppTheme.COLOR_INFO_BORDER, AppTheme.COLOR_SKY_BORDER,
+                AppTheme.COLOR_GOLD, AppTheme.COLOR_PANEL_BORDER]
+        var children := stats_row.get_children()
+        for i in range(pairs.size()):
+                var pair: Vector2i = pairs[i]
+                if pair.y >= children.size():
+                        continue
+                var icon := children[pair.x] as Control
+                var label := children[pair.y] as Control
+                if not label.visible:
+                        continue
+                var left := icon.position.x if icon.visible else label.position.x
+                var rect := Rect2(stats_row.position + Vector2(left - 2.0, 1.0),
+                        Vector2(label.position.x + label.size.x - left + 4.0, stats_row.size.y - 2.0))
+                draw_style_box(AppTheme.soft_box(backgrounds[i], borders[i], 1, 13, 1, 1), rect)
+
+
 func get_coins_position() -> Vector2:
         return coins_label.global_position + coins_label.size * 0.5
 
@@ -132,7 +156,7 @@ func _build_daily_badge() -> void:
         daily_badge.name = "DailyBadge"
         daily_badge.text = "●"
         daily_badge.add_theme_font_size_override("font_size", 18)
-        daily_badge.add_theme_color_override("font_color", Color("#FFE08A"))
+        daily_badge.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
         daily_badge.mouse_filter = MOUSE_FILTER_IGNORE
         daily_badge.anchor_left = 1.0
         daily_badge.anchor_right = 1.0
@@ -204,57 +228,62 @@ func set_tutorial_mark(marked: bool) -> void:
         tutorial_marked = marked
         if marked:
                 workshop_button.add_theme_stylebox_override("normal",
-                                AppTheme.flat_box(AppTheme.COLOR_ACCENT, AppTheme.COLOR_GREEN, 3, 14))
+                                AppTheme.flat_box(AppTheme.COLOR_PRIMARY, AppTheme.COLOR_GREEN, 3, 14))
                 workshop_button.add_theme_stylebox_override("hover",
-                                AppTheme.flat_box(Color("#D28A69"), AppTheme.COLOR_GREEN, 3, 14))
+                                AppTheme.flat_box(AppTheme.COLOR_PRIMARY_HOVER, AppTheme.COLOR_GREEN, 3, 14))
                 workshop_button.add_theme_stylebox_override("pressed",
                                 AppTheme.flat_box(AppTheme.COLOR_ACCENT_DARK, AppTheme.COLOR_GREEN, 3, 14))
         else:
-                workshop_button.remove_theme_stylebox_override("normal")
-                workshop_button.remove_theme_stylebox_override("hover")
-                workshop_button.remove_theme_stylebox_override("pressed")
+                AppTheme.apply_button(workshop_button, "secondary")
 
 
 func _on_player_changed() -> void:
-        level_label.text = Loc.t("hud.level") % GameState.player.level
-        xp_label.text = Loc.t("hud.xp") % GameState.player.xp
-        coins_label.text = Loc.t("hud.coins") % GameState.player.coins
-        stars_label.text = Loc.t("hud.stars") % GameState.player.stars
+        level_label.text = _stat_text("hud.level", GameState.player.level)
+        xp_label.text = _stat_text("hud.xp", GameState.player.xp)
+        coins_label.text = _stat_text("hud.coins", GameState.player.coins)
+        stars_label.text = _stat_text("hud.stars", GameState.player.stars)
         _fit_stats()
+        queue_redraw()
 
 
-## Адаптивные счётчики: если сумма ширин текстов не помещается в текущую
-## ширину панели, размер шрифта ступенчато уменьшается до STATS_FONT_MIN.
-## Панель никогда не расширяется за пределы доступной ширины, а текст
-## остаётся читаемым.
+func _stat_text(key: String, value: int) -> String:
+        if absi(value) < 100000:
+                return Loc.t(key) % value
+        return Loc.t(key + ".compact") % format_compact_number(value)
+
+
+static func format_compact_number(value: int) -> String:
+        var magnitude := absi(value)
+        if magnitude < 100000:
+                return str(value)
+        var units := [
+                [1000000000000000000.0, "квинт."],
+                [1000000000000000.0, "квадр."],
+                [1000000000000.0, "трлн"],
+                [1000000000.0, "млрд"],
+                [1000000.0, "млн"],
+                [1000.0, "тыс."],
+        ]
+        for unit in units:
+                var divisor := float(unit[0])
+                if magnitude >= int(divisor * 0.9995):
+                        var precision := 1.0 if magnitude >= 100000000 else 0.1
+                        var rounded := snappedf(value / divisor, precision)
+                        var text := "%.1f" % rounded
+                        if text.ends_with(".0"):
+                                text = text.left(-2)
+                        return text.replace(".", ",") + " " + String(unit[1])
+        return str(value)
+
+
+## Компактные значения освобождают место без скрытия иконок и уменьшения
+## шрифта. Геометрия панели и все дочерние элементы остаются постоянными.
 func _fit_stats() -> void:
-        if stats_row == null or size.x <= 1.0:
+        if stats_row == null:
                 return
-        var labels := [level_label, xp_label, stars_label, coins_label]
-        var sep := float(stats_row.get_theme_constant("separation"))
-        var fs := STATS_FONT_BASE
-        while fs > STATS_FONT_MIN and _stats_width(labels, fs) + sep * 8.0 > size.x:
-                fs -= 2
-        var show_icons := _stats_width(labels, fs) + sep * 8.0 <= size.x
         for texture in stat_icons:
-                texture.visible = show_icons
-        if fs == _stats_font:
-                return
-        _stats_font = fs
-        for l in labels:
-                (l as Label).add_theme_font_size_override("font_size", fs)
-
-
-## Ширина всех счётчиков при заданном размере шрифта.
-func _stats_width(labels: Array, fs: int) -> float:
-        var total := 0.0
-        for l in labels:
-                var font: Font = (l as Label).get_theme_font("font")
-                if font == null:
-                        font = AppTheme.bold_font()
-                total += font.get_string_size((l as Label).text,
-                                HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-        return total + 208.0
+                texture.visible = true
+        queue_redraw()
 
 
 func _make_label() -> Label:
@@ -269,7 +298,7 @@ func _make_button(text: String, min_width: float) -> Button:
         var b := Button.new()
         b.text = text
         # не ниже 48 логических пикселей — требование тач-доступности
-        b.custom_minimum_size = Vector2(min_width, 60.0)
+        b.custom_minimum_size = Vector2(min_width, 54.0)
         b.clip_text = false
         b.add_theme_font_size_override("font_size", 24)
         b.add_theme_constant_override("icon_max_width", 52)
@@ -281,5 +310,5 @@ func _pulse(l: Label) -> void:
                 (_pulses[l] as Tween).kill()
         var tw := l.create_tween()
         _pulses[l] = tw
-        tw.tween_property(l, "modulate", Color(1.7, 1.3, 0.7), 0.1)
-        tw.tween_property(l, "modulate", Color.WHITE, 0.3)
+        tw.tween_property(l, "modulate", Color(1.25, 1.15, 0.85), 0.08)
+        tw.tween_property(l, "modulate", Color.WHITE, 0.14)

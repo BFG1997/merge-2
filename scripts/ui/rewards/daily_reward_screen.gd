@@ -105,11 +105,9 @@ func _build() -> void:
         title.mouse_filter = MOUSE_FILTER_IGNORE
         header.add_child(title)
 
-        var close_button := Button.new()
+        var close_button := UiCloseButton.new()
         close_button.name = "CloseButton"
-        AppTheme.configure_button(close_button, "icon_close", "")
-        close_button.add_theme_font_size_override("font_size", 34)
-        close_button.custom_minimum_size = Vector2(64.0, MIN_TOUCH_HEIGHT)
+        close_button.tooltip_text = Loc.t("info.close")
         close_button.pressed.connect(func() -> void: close_requested.emit())
         header.add_child(close_button)
 
@@ -150,6 +148,7 @@ func _build() -> void:
         claim_button = Button.new()
         claim_button.name = "ClaimButton"
         AppTheme.configure_button(claim_button, "icon_confirmed", Loc.t("daily.claim") % 50)
+        AppTheme.apply_button(claim_button, "success")
         claim_button.custom_minimum_size = Vector2(0.0, 60.0)
         claim_button.add_theme_font_size_override("font_size", 24)
         claim_button.pressed.connect(_on_claim_pressed)

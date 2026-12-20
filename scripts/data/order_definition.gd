@@ -26,6 +26,9 @@ extends Resource
 @export var reward_stars: int = 0
 ## Сюжетный заказ (выполняется один раз, не повторяется).
 @export var is_story: bool = false
+## Порядковый номер и состояние динамического повторяющегося заказа.
+@export var generation_number: int = 0
+@export var status: String = "active"
 ## Путь к портрету персонажа (может отсутствовать — заглушка).
 @export var character_avatar_path: String = ""
 

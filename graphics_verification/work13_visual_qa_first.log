@@ -1,0 +1,779 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+WORK13_QA_OK: story complete and three repeat orders active
+WORK13_QA_OK: story balance unchanged before repeats
+WORK13_QA_OK: main_720x1280: readable customer
+WORK13_QA_OK: main_720x1280: reward icons and values present
+WORK13_QA_OK: main_720x1280: requirement fits
+WORK13_QA_OK: main_720x1280: have/need visible
+WORK13_QA_OK: main_720x1280: readable customer
+WORK13_QA_OK: main_720x1280: reward icons and values present
+WORK13_QA_OK: main_720x1280: requirement fits
+WORK13_QA_OK: main_720x1280: have/need visible
+WORK13_QA_OK: main_720x1280: readable customer
+WORK13_QA_OK: main_720x1280: reward icons and values present
+WORK13_QA_OK: main_720x1280: requirement fits
+WORK13_QA_OK: main_720x1280: have/need visible
+WORK13_QA_OK: main_720x1280: three order cards
+WORK13_QA_OK: main_720x1280: all card heights remain 160 px
+WORK13_QA_OK: main_720x1280: board inside viewport
+WORK13_QA_OK: main_720x1280: 48 cells
+WORK13_QA_OK: main_720x1280: cell 00 visible
+WORK13_QA_OK: main_720x1280: cell 00 square
+WORK13_QA_OK: main_720x1280: cell 01 visible
+WORK13_QA_OK: main_720x1280: cell 01 square
+WORK13_QA_OK: main_720x1280: cell 02 visible
+WORK13_QA_OK: main_720x1280: cell 02 square
+WORK13_QA_OK: main_720x1280: cell 03 visible
+WORK13_QA_OK: main_720x1280: cell 03 square
+WORK13_QA_OK: main_720x1280: cell 04 visible
+WORK13_QA_OK: main_720x1280: cell 04 square
+WORK13_QA_OK: main_720x1280: cell 05 visible
+WORK13_QA_OK: main_720x1280: cell 05 square
+WORK13_QA_OK: main_720x1280: cell 06 visible
+WORK13_QA_OK: main_720x1280: cell 06 square
+WORK13_QA_OK: main_720x1280: cell 07 visible
+WORK13_QA_OK: main_720x1280: cell 07 square
+WORK13_QA_OK: main_720x1280: cell 08 visible
+WORK13_QA_OK: main_720x1280: cell 08 square
+WORK13_QA_OK: main_720x1280: cell 09 visible
+WORK13_QA_OK: main_720x1280: cell 09 square
+WORK13_QA_OK: main_720x1280: cell 10 visible
+WORK13_QA_OK: main_720x1280: cell 10 square
+WORK13_QA_OK: main_720x1280: cell 11 visible
+WORK13_QA_OK: main_720x1280: cell 11 square
+WORK13_QA_OK: main_720x1280: cell 12 visible
+WORK13_QA_OK: main_720x1280: cell 12 square
+WORK13_QA_OK: main_720x1280: cell 13 visible
+WORK13_QA_OK: main_720x1280: cell 13 square
+WORK13_QA_OK: main_720x1280: cell 14 visible
+WORK13_QA_OK: main_720x1280: cell 14 square
+WORK13_QA_OK: main_720x1280: cell 15 visible
+WORK13_QA_OK: main_720x1280: cell 15 square
+WORK13_QA_OK: main_720x1280: cell 16 visible
+WORK13_QA_OK: main_720x1280: cell 16 square
+WORK13_QA_OK: main_720x1280: cell 17 visible
+WORK13_QA_OK: main_720x1280: cell 17 square
+WORK13_QA_OK: main_720x1280: cell 18 visible
+WORK13_QA_OK: main_720x1280: cell 18 square
+WORK13_QA_OK: main_720x1280: cell 19 visible
+WORK13_QA_OK: main_720x1280: cell 19 square
+WORK13_QA_OK: main_720x1280: cell 20 visible
+WORK13_QA_OK: main_720x1280: cell 20 square
+WORK13_QA_OK: main_720x1280: cell 21 visible
+WORK13_QA_OK: main_720x1280: cell 21 square
+WORK13_QA_OK: main_720x1280: cell 22 visible
+WORK13_QA_OK: main_720x1280: cell 22 square
+WORK13_QA_OK: main_720x1280: cell 23 visible
+WORK13_QA_OK: main_720x1280: cell 23 square
+WORK13_QA_OK: main_720x1280: cell 24 visible
+WORK13_QA_OK: main_720x1280: cell 24 square
+WORK13_QA_OK: main_720x1280: cell 25 visible
+WORK13_QA_OK: main_720x1280: cell 25 square
+WORK13_QA_OK: main_720x1280: cell 26 visible
+WORK13_QA_OK: main_720x1280: cell 26 square
+WORK13_QA_OK: main_720x1280: cell 27 visible
+WORK13_QA_OK: main_720x1280: cell 27 square
+WORK13_QA_OK: main_720x1280: cell 28 visible
+WORK13_QA_OK: main_720x1280: cell 28 square
+WORK13_QA_OK: main_720x1280: cell 29 visible
+WORK13_QA_OK: main_720x1280: cell 29 square
+WORK13_QA_OK: main_720x1280: cell 30 visible
+WORK13_QA_OK: main_720x1280: cell 30 square
+WORK13_QA_OK: main_720x1280: cell 31 visible
+WORK13_QA_OK: main_720x1280: cell 31 square
+WORK13_QA_OK: main_720x1280: cell 32 visible
+WORK13_QA_OK: main_720x1280: cell 32 square
+WORK13_QA_OK: main_720x1280: cell 33 visible
+WORK13_QA_OK: main_720x1280: cell 33 square
+WORK13_QA_OK: main_720x1280: cell 34 visible
+WORK13_QA_OK: main_720x1280: cell 34 square
+WORK13_QA_OK: main_720x1280: cell 35 visible
+WORK13_QA_OK: main_720x1280: cell 35 square
+WORK13_QA_OK: main_720x1280: cell 36 visible
+WORK13_QA_OK: main_720x1280: cell 36 square
+WORK13_QA_OK: main_720x1280: cell 37 visible
+WORK13_QA_OK: main_720x1280: cell 37 square
+WORK13_QA_OK: main_720x1280: cell 38 visible
+WORK13_QA_OK: main_720x1280: cell 38 square
+WORK13_QA_OK: main_720x1280: cell 39 visible
+WORK13_QA_OK: main_720x1280: cell 39 square
+WORK13_QA_OK: main_720x1280: cell 40 visible
+WORK13_QA_OK: main_720x1280: cell 40 square
+WORK13_QA_OK: main_720x1280: cell 41 visible
+WORK13_QA_OK: main_720x1280: cell 41 square
+WORK13_QA_OK: main_720x1280: cell 42 visible
+WORK13_QA_OK: main_720x1280: cell 42 square
+WORK13_QA_OK: main_720x1280: cell 43 visible
+WORK13_QA_OK: main_720x1280: cell 43 square
+WORK13_QA_OK: main_720x1280: cell 44 visible
+WORK13_QA_OK: main_720x1280: cell 44 square
+WORK13_QA_OK: main_720x1280: cell 45 visible
+WORK13_QA_OK: main_720x1280: cell 45 square
+WORK13_QA_OK: main_720x1280: cell 46 visible
+WORK13_QA_OK: main_720x1280: cell 46 square
+WORK13_QA_OK: main_720x1280: cell 47 visible
+WORK13_QA_OK: main_720x1280: cell 47 square
+WORK13_QA_OK: main_720x1280: board clear of orders_row
+WORK13_QA_OK: main_720x1280: board clear of info_area
+WORK13_QA_OK: main_720x1280: board clear of bottom_nav
+WORK13_QA_OK: main_720x1280: board clear of hud
+WORK13_QA_OK: main_720x1280: fixed InfoArea
+WORK13_QA_OK: screenshot 01_main_720x1280
+WORK13_QA_OK: selected chain preserves board
+WORK13_QA_OK: selected cell index retained
+WORK13_QA_OK: selection overlay visible
+WORK13_QA_OK: selected chain: InfoArea remains 208 px
+WORK13_QA_OK: selected chain: hint inside InfoArea
+WORK13_QA_OK: selected chain: item_info_title: text visible
+WORK13_QA_OK: selected chain: item_info_title: combined minimum fits
+WORK13_QA_OK: selected chain: item_info_title: all font lines fit
+WORK13_QA_OK: selected chain: item_info_title: all lines visible
+WORK13_QA_OK: selected chain: item_info_title: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: item_info_title: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: item_info_description: text visible
+WORK13_QA_OK: selected chain: item_info_description: combined minimum fits
+WORK13_QA_OK: selected chain: item_info_description: all font lines fit
+WORK13_QA_OK: selected chain: item_info_description: all lines visible
+WORK13_QA_OK: selected chain: item_info_description: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: item_info_description: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: item_info_source: text visible
+WORK13_QA_OK: selected chain: item_info_source: combined minimum fits
+WORK13_QA_OK: selected chain: item_info_source: all font lines fit
+WORK13_QA_OK: selected chain: item_info_source: all lines visible
+WORK13_QA_OK: selected chain: item_info_source: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: item_info_source: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: level 1: text visible
+WORK13_QA_OK: selected chain: level 1: combined minimum fits
+WORK13_QA_OK: selected chain: level 1: all font lines fit
+WORK13_QA_OK: selected chain: level 1: all lines visible
+WORK13_QA_OK: selected chain: level 1: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: level 1: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: level 2: text visible
+WORK13_QA_OK: selected chain: level 2: combined minimum fits
+WORK13_QA_OK: selected chain: level 2: all font lines fit
+WORK13_QA_OK: selected chain: level 2: all lines visible
+WORK13_QA_OK: selected chain: level 2: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: level 2: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: level 3: text visible
+WORK13_QA_OK: selected chain: level 3: combined minimum fits
+WORK13_QA_OK: selected chain: level 3: all font lines fit
+WORK13_QA_OK: selected chain: level 3: all lines visible
+WORK13_QA_OK: selected chain: level 3: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: level 3: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: level 4: text visible
+WORK13_QA_OK: selected chain: level 4: combined minimum fits
+WORK13_QA_OK: selected chain: level 4: all font lines fit
+WORK13_QA_OK: selected chain: level 4: all lines visible
+WORK13_QA_OK: selected chain: level 4: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: level 4: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: level 5: text visible
+WORK13_QA_OK: selected chain: level 5: combined minimum fits
+WORK13_QA_OK: selected chain: level 5: all font lines fit
+WORK13_QA_OK: selected chain: level 5: all lines visible
+WORK13_QA_OK: selected chain: level 5: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: level 5: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: level 6: text visible
+WORK13_QA_OK: selected chain: level 6: combined minimum fits
+WORK13_QA_OK: selected chain: level 6: all font lines fit
+WORK13_QA_OK: selected chain: level 6: all lines visible
+WORK13_QA_OK: selected chain: level 6: max_lines_visible does not truncate
+WORK13_QA_OK: selected chain: level 6: ancestor clipping preserves text
+WORK13_QA_OK: selected chain: chain child inside panel
+WORK13_QA_OK: selected chain: full six-item chain
+WORK13_QA_OK: selected chain: six equal steps and five arrows
+WORK13_QA_OK: selected chain: item 1 visible size 44.00
+WORK13_QA_OK: selected chain: item 1 centered in step
+WORK13_QA_OK: selected chain: label 1 matches its item
+WORK13_QA_OK: selected chain: step 1 has equal width
+WORK13_QA_OK: selected chain: item 2 visible size 44.00
+WORK13_QA_OK: selected chain: item 2 centered in step
+WORK13_QA_OK: selected chain: label 2 matches its item
+WORK13_QA_OK: selected chain: step 2 has equal width
+WORK13_QA_OK: selected chain: item 3 visible size 44.00
+WORK13_QA_OK: selected chain: item 3 centered in step
+WORK13_QA_OK: selected chain: label 3 matches its item
+WORK13_QA_OK: selected chain: step 3 has equal width
+WORK13_QA_OK: selected chain: item 4 visible size 44.00
+WORK13_QA_OK: selected chain: item 4 centered in step
+WORK13_QA_OK: selected chain: label 4 matches its item
+WORK13_QA_OK: selected chain: step 4 has equal width
+WORK13_QA_OK: selected chain: item 5 visible size 44.00
+WORK13_QA_OK: selected chain: item 5 centered in step
+WORK13_QA_OK: selected chain: label 5 matches its item
+WORK13_QA_OK: selected chain: step 5 has equal width
+WORK13_QA_OK: selected chain: item 6 visible size 44.00
+WORK13_QA_OK: selected chain: item 6 centered in step
+WORK13_QA_OK: selected chain: label 6 matches its item
+WORK13_QA_OK: selected chain: step 6 has equal width
+WORK13_QA_OK: selected chain: arrow 1 between items
+WORK13_QA_OK: selected chain: arrow 1 aligned to icon center
+WORK13_QA_OK: selected chain: arrow 2 between items
+WORK13_QA_OK: selected chain: arrow 2 aligned to icon center
+WORK13_QA_OK: selected chain: arrow 3 between items
+WORK13_QA_OK: selected chain: arrow 3 aligned to icon center
+WORK13_QA_OK: selected chain: arrow 4 between items
+WORK13_QA_OK: selected chain: arrow 4 aligned to icon center
+WORK13_QA_OK: selected chain: arrow 5 between items
+WORK13_QA_OK: selected chain: arrow 5 aligned to icon center
+WORK13_QA_OK: selection overlay alpha settled after delay: 1.000
+WORK13_QA_OK: screenshot 02_chain_720x1280
+WORK13_QA_OK: InfoArea close 720x1280: shared close component
+WORK13_QA_OK: InfoArea close 720x1280: visible pixel center matches button (0.062 px)
+WORK13_QA_OK: InfoArea close 720x1280: pressed visible pixel center matches button
+WORK13_QA_OK: InfoArea close 720x1280: normal/pressed icon does not move
+WORK13_QA_OK: fragment source 02_chain_720x1280
+WORK13_QA_OK: fragment chain_720x1280_x3
+WORK13_QA_OK: fragment source 02_chain_720x1280
+WORK13_QA_OK: fragment close_info_x4
+WORK13_QA_OK: hint cycle 0 open
+WORK13_QA_OK: hint cycle 0 close
+WORK13_QA_OK: hint cycle 1 open
+WORK13_QA_OK: hint cycle 1 close
+WORK13_QA_OK: hint cycle 2 open
+WORK13_QA_OK: hint cycle 2 close
+WORK13_QA_OK: hint cycle 3 open
+WORK13_QA_OK: hint cycle 3 close
+WORK13_QA_OK: hint cycle 4 open
+WORK13_QA_OK: hint cycle 4 close
+WORK13_QA_OK: chain 540x960: InfoArea remains 208 px
+WORK13_QA_OK: chain 540x960: hint inside InfoArea
+WORK13_QA_OK: chain 540x960: item_info_title: text visible
+WORK13_QA_OK: chain 540x960: item_info_title: combined minimum fits
+WORK13_QA_OK: chain 540x960: item_info_title: all font lines fit
+WORK13_QA_OK: chain 540x960: item_info_title: all lines visible
+WORK13_QA_OK: chain 540x960: item_info_title: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: item_info_title: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: item_info_description: text visible
+WORK13_QA_OK: chain 540x960: item_info_description: combined minimum fits
+WORK13_QA_OK: chain 540x960: item_info_description: all font lines fit
+WORK13_QA_OK: chain 540x960: item_info_description: all lines visible
+WORK13_QA_OK: chain 540x960: item_info_description: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: item_info_description: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: item_info_source: text visible
+WORK13_QA_OK: chain 540x960: item_info_source: combined minimum fits
+WORK13_QA_OK: chain 540x960: item_info_source: all font lines fit
+WORK13_QA_OK: chain 540x960: item_info_source: all lines visible
+WORK13_QA_OK: chain 540x960: item_info_source: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: item_info_source: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: level 1: text visible
+WORK13_QA_OK: chain 540x960: level 1: combined minimum fits
+WORK13_QA_OK: chain 540x960: level 1: all font lines fit
+WORK13_QA_OK: chain 540x960: level 1: all lines visible
+WORK13_QA_OK: chain 540x960: level 1: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: level 1: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: level 2: text visible
+WORK13_QA_OK: chain 540x960: level 2: combined minimum fits
+WORK13_QA_OK: chain 540x960: level 2: all font lines fit
+WORK13_QA_OK: chain 540x960: level 2: all lines visible
+WORK13_QA_OK: chain 540x960: level 2: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: level 2: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: level 3: text visible
+WORK13_QA_OK: chain 540x960: level 3: combined minimum fits
+WORK13_QA_OK: chain 540x960: level 3: all font lines fit
+WORK13_QA_OK: chain 540x960: level 3: all lines visible
+WORK13_QA_OK: chain 540x960: level 3: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: level 3: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: level 4: text visible
+WORK13_QA_OK: chain 540x960: level 4: combined minimum fits
+WORK13_QA_OK: chain 540x960: level 4: all font lines fit
+WORK13_QA_OK: chain 540x960: level 4: all lines visible
+WORK13_QA_OK: chain 540x960: level 4: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: level 4: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: level 5: text visible
+WORK13_QA_OK: chain 540x960: level 5: combined minimum fits
+WORK13_QA_OK: chain 540x960: level 5: all font lines fit
+WORK13_QA_OK: chain 540x960: level 5: all lines visible
+WORK13_QA_OK: chain 540x960: level 5: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: level 5: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: level 6: text visible
+WORK13_QA_OK: chain 540x960: level 6: combined minimum fits
+WORK13_QA_OK: chain 540x960: level 6: all font lines fit
+WORK13_QA_OK: chain 540x960: level 6: all lines visible
+WORK13_QA_OK: chain 540x960: level 6: max_lines_visible does not truncate
+WORK13_QA_OK: chain 540x960: level 6: ancestor clipping preserves text
+WORK13_QA_OK: chain 540x960: chain child inside panel
+WORK13_QA_OK: chain 540x960: full six-item chain
+WORK13_QA_OK: chain 540x960: six equal steps and five arrows
+WORK13_QA_OK: chain 540x960: item 1 visible size 44.00
+WORK13_QA_OK: chain 540x960: item 1 centered in step
+WORK13_QA_OK: chain 540x960: label 1 matches its item
+WORK13_QA_OK: chain 540x960: step 1 has equal width
+WORK13_QA_OK: chain 540x960: item 2 visible size 44.00
+WORK13_QA_OK: chain 540x960: item 2 centered in step
+WORK13_QA_OK: chain 540x960: label 2 matches its item
+WORK13_QA_OK: chain 540x960: step 2 has equal width
+WORK13_QA_OK: chain 540x960: item 3 visible size 44.00
+WORK13_QA_OK: chain 540x960: item 3 centered in step
+WORK13_QA_OK: chain 540x960: label 3 matches its item
+WORK13_QA_OK: chain 540x960: step 3 has equal width
+WORK13_QA_OK: chain 540x960: item 4 visible size 44.00
+WORK13_QA_OK: chain 540x960: item 4 centered in step
+WORK13_QA_OK: chain 540x960: label 4 matches its item
+WORK13_QA_OK: chain 540x960: step 4 has equal width
+WORK13_QA_OK: chain 540x960: item 5 visible size 44.00
+WORK13_QA_OK: chain 540x960: item 5 centered in step
+WORK13_QA_OK: chain 540x960: label 5 matches its item
+WORK13_QA_OK: chain 540x960: step 5 has equal width
+WORK13_QA_OK: chain 540x960: item 6 visible size 44.00
+WORK13_QA_OK: chain 540x960: item 6 centered in step
+WORK13_QA_OK: chain 540x960: label 6 matches its item
+WORK13_QA_OK: chain 540x960: step 6 has equal width
+WORK13_QA_OK: chain 540x960: arrow 1 between items
+WORK13_QA_OK: chain 540x960: arrow 1 aligned to icon center
+WORK13_QA_OK: chain 540x960: arrow 2 between items
+WORK13_QA_OK: chain 540x960: arrow 2 aligned to icon center
+WORK13_QA_OK: chain 540x960: arrow 3 between items
+WORK13_QA_OK: chain 540x960: arrow 3 aligned to icon center
+WORK13_QA_OK: chain 540x960: arrow 4 between items
+WORK13_QA_OK: chain 540x960: arrow 4 aligned to icon center
+WORK13_QA_OK: chain 540x960: arrow 5 between items
+WORK13_QA_OK: chain 540x960: arrow 5 aligned to icon center
+WORK13_QA_OK: screenshot 03_chain_540x960
+WORK13_QA_OK: InfoArea close 540x960: shared close component
+WORK13_QA_OK: InfoArea close 540x960: visible pixel center matches button (0.137 px)
+WORK13_QA_OK: InfoArea close 540x960: pressed visible pixel center matches button
+WORK13_QA_OK: InfoArea close 540x960: normal/pressed icon does not move
+WORK13_QA_OK: fragment source 03_chain_540x960
+WORK13_QA_OK: fragment chain_540x960_x4
+WORK13_QA_OK: first repeat ready
+WORK13_QA_OK: ready_repeat: readable customer
+WORK13_QA_OK: ready_repeat: reward icons and values present
+WORK13_QA_OK: ready_repeat: requirement fits
+WORK13_QA_OK: ready_repeat: have/need visible
+WORK13_QA_OK: ready_repeat: readable customer
+WORK13_QA_OK: ready_repeat: reward icons and values present
+WORK13_QA_OK: ready_repeat: requirement fits
+WORK13_QA_OK: ready_repeat: have/need visible
+WORK13_QA_OK: ready_repeat: readable customer
+WORK13_QA_OK: ready_repeat: reward icons and values present
+WORK13_QA_OK: ready_repeat: requirement fits
+WORK13_QA_OK: ready_repeat: have/need visible
+WORK13_QA_OK: ready_repeat: three order cards
+WORK13_QA_OK: ready_repeat: all card heights remain 160 px
+WORK13_QA_OK: ready_repeat: board inside viewport
+WORK13_QA_OK: ready_repeat: 48 cells
+WORK13_QA_OK: ready_repeat: cell 00 visible
+WORK13_QA_OK: ready_repeat: cell 00 square
+WORK13_QA_OK: ready_repeat: cell 01 visible
+WORK13_QA_OK: ready_repeat: cell 01 square
+WORK13_QA_OK: ready_repeat: cell 02 visible
+WORK13_QA_OK: ready_repeat: cell 02 square
+WORK13_QA_OK: ready_repeat: cell 03 visible
+WORK13_QA_OK: ready_repeat: cell 03 square
+WORK13_QA_OK: ready_repeat: cell 04 visible
+WORK13_QA_OK: ready_repeat: cell 04 square
+WORK13_QA_OK: ready_repeat: cell 05 visible
+WORK13_QA_OK: ready_repeat: cell 05 square
+WORK13_QA_OK: ready_repeat: cell 06 visible
+WORK13_QA_OK: ready_repeat: cell 06 square
+WORK13_QA_OK: ready_repeat: cell 07 visible
+WORK13_QA_OK: ready_repeat: cell 07 square
+WORK13_QA_OK: ready_repeat: cell 08 visible
+WORK13_QA_OK: ready_repeat: cell 08 square
+WORK13_QA_OK: ready_repeat: cell 09 visible
+WORK13_QA_OK: ready_repeat: cell 09 square
+WORK13_QA_OK: ready_repeat: cell 10 visible
+WORK13_QA_OK: ready_repeat: cell 10 square
+WORK13_QA_OK: ready_repeat: cell 11 visible
+WORK13_QA_OK: ready_repeat: cell 11 square
+WORK13_QA_OK: ready_repeat: cell 12 visible
+WORK13_QA_OK: ready_repeat: cell 12 square
+WORK13_QA_OK: ready_repeat: cell 13 visible
+WORK13_QA_OK: ready_repeat: cell 13 square
+WORK13_QA_OK: ready_repeat: cell 14 visible
+WORK13_QA_OK: ready_repeat: cell 14 square
+WORK13_QA_OK: ready_repeat: cell 15 visible
+WORK13_QA_OK: ready_repeat: cell 15 square
+WORK13_QA_OK: ready_repeat: cell 16 visible
+WORK13_QA_OK: ready_repeat: cell 16 square
+WORK13_QA_OK: ready_repeat: cell 17 visible
+WORK13_QA_OK: ready_repeat: cell 17 square
+WORK13_QA_OK: ready_repeat: cell 18 visible
+WORK13_QA_OK: ready_repeat: cell 18 square
+WORK13_QA_OK: ready_repeat: cell 19 visible
+WORK13_QA_OK: ready_repeat: cell 19 square
+WORK13_QA_OK: ready_repeat: cell 20 visible
+WORK13_QA_OK: ready_repeat: cell 20 square
+WORK13_QA_OK: ready_repeat: cell 21 visible
+WORK13_QA_OK: ready_repeat: cell 21 square
+WORK13_QA_OK: ready_repeat: cell 22 visible
+WORK13_QA_OK: ready_repeat: cell 22 square
+WORK13_QA_OK: ready_repeat: cell 23 visible
+WORK13_QA_OK: ready_repeat: cell 23 square
+WORK13_QA_OK: ready_repeat: cell 24 visible
+WORK13_QA_OK: ready_repeat: cell 24 square
+WORK13_QA_OK: ready_repeat: cell 25 visible
+WORK13_QA_OK: ready_repeat: cell 25 square
+WORK13_QA_OK: ready_repeat: cell 26 visible
+WORK13_QA_OK: ready_repeat: cell 26 square
+WORK13_QA_OK: ready_repeat: cell 27 visible
+WORK13_QA_OK: ready_repeat: cell 27 square
+WORK13_QA_OK: ready_repeat: cell 28 visible
+WORK13_QA_OK: ready_repeat: cell 28 square
+WORK13_QA_OK: ready_repeat: cell 29 visible
+WORK13_QA_OK: ready_repeat: cell 29 square
+WORK13_QA_OK: ready_repeat: cell 30 visible
+WORK13_QA_OK: ready_repeat: cell 30 square
+WORK13_QA_OK: ready_repeat: cell 31 visible
+WORK13_QA_OK: ready_repeat: cell 31 square
+WORK13_QA_OK: ready_repeat: cell 32 visible
+WORK13_QA_OK: ready_repeat: cell 32 square
+WORK13_QA_OK: ready_repeat: cell 33 visible
+WORK13_QA_OK: ready_repeat: cell 33 square
+WORK13_QA_OK: ready_repeat: cell 34 visible
+WORK13_QA_OK: ready_repeat: cell 34 square
+WORK13_QA_OK: ready_repeat: cell 35 visible
+WORK13_QA_OK: ready_repeat: cell 35 square
+WORK13_QA_OK: ready_repeat: cell 36 visible
+WORK13_QA_OK: ready_repeat: cell 36 square
+WORK13_QA_OK: ready_repeat: cell 37 visible
+WORK13_QA_OK: ready_repeat: cell 37 square
+WORK13_QA_OK: ready_repeat: cell 38 visible
+WORK13_QA_OK: ready_repeat: cell 38 square
+WORK13_QA_OK: ready_repeat: cell 39 visible
+WORK13_QA_OK: ready_repeat: cell 39 square
+WORK13_QA_OK: ready_repeat: cell 40 visible
+WORK13_QA_OK: ready_repeat: cell 40 square
+WORK13_QA_OK: ready_repeat: cell 41 visible
+WORK13_QA_OK: ready_repeat: cell 41 square
+WORK13_QA_OK: ready_repeat: cell 42 visible
+WORK13_QA_OK: ready_repeat: cell 42 square
+WORK13_QA_OK: ready_repeat: cell 43 visible
+WORK13_QA_OK: ready_repeat: cell 43 square
+WORK13_QA_OK: ready_repeat: cell 44 visible
+WORK13_QA_OK: ready_repeat: cell 44 square
+WORK13_QA_OK: ready_repeat: cell 45 visible
+WORK13_QA_OK: ready_repeat: cell 45 square
+WORK13_QA_OK: ready_repeat: cell 46 visible
+WORK13_QA_OK: ready_repeat: cell 46 square
+WORK13_QA_OK: ready_repeat: cell 47 visible
+WORK13_QA_OK: ready_repeat: cell 47 square
+WORK13_QA_OK: ready_repeat: board clear of orders_row
+WORK13_QA_OK: ready_repeat: board clear of info_area
+WORK13_QA_OK: ready_repeat: board clear of bottom_nav
+WORK13_QA_OK: ready_repeat: board clear of hud
+WORK13_QA_OK: ready_repeat: fixed InfoArea
+WORK13_QA_OK: screenshot 04_ready_order
+WORK13_QA_OK: fragment source 04_ready_order
+WORK13_QA_OK: fragment order_ready_x3
+WORK13_QA_OK: fulfill grants exact reward and no stars
+WORK13_QA_OK: screenshot 11_after_fulfill
+WORK13_QA_OK: repeat_000002: ready before fulfill
+WORK13_QA_OK: repeat_000002: exactly one replacement
+WORK13_QA_OK: repeat_000003: ready before fulfill
+WORK13_QA_OK: repeat_000003: exactly one replacement
+WORK13_QA_OK: repeat_000004: ready before fulfill
+WORK13_QA_OK: repeat_000004: exactly one replacement
+WORK13_QA_OK: repeat_000005: ready before fulfill
+WORK13_QA_OK: repeat_000005: exactly one replacement
+WORK13_QA_OK: repeat_000006: ready before fulfill
+WORK13_QA_OK: repeat_000006: exactly one replacement
+WORK13_QA_OK: repeat_000007: ready before fulfill
+WORK13_QA_OK: repeat_000007: exactly one replacement
+WORK13_QA_OK: repeat_000008: ready before fulfill
+WORK13_QA_OK: repeat_000008: exactly one replacement
+WORK13_QA_OK: repeat_000009: ready before fulfill
+WORK13_QA_OK: repeat_000009: exactly one replacement
+WORK13_QA_OK: two-requirement repeat found
+WORK13_QA_OK: two_requirements: readable customer
+WORK13_QA_OK: two_requirements: reward icons and values present
+WORK13_QA_OK: two_requirements: requirement fits
+WORK13_QA_OK: two_requirements: have/need visible
+WORK13_QA_OK: two_requirements: readable customer
+WORK13_QA_OK: two_requirements: reward icons and values present
+WORK13_QA_OK: two_requirements: requirement fits
+WORK13_QA_OK: two_requirements: have/need visible
+WORK13_QA_OK: two_requirements: readable customer
+WORK13_QA_OK: two_requirements: reward icons and values present
+WORK13_QA_OK: two_requirements: requirement fits
+WORK13_QA_OK: two_requirements: have/need visible
+WORK13_QA_OK: two_requirements: requirement fits
+WORK13_QA_OK: two_requirements: have/need visible
+WORK13_QA_OK: two_requirements: three order cards
+WORK13_QA_OK: two_requirements: all card heights remain 160 px
+WORK13_QA_OK: two_requirements: board inside viewport
+WORK13_QA_OK: two_requirements: 48 cells
+WORK13_QA_OK: two_requirements: cell 00 visible
+WORK13_QA_OK: two_requirements: cell 00 square
+WORK13_QA_OK: two_requirements: cell 01 visible
+WORK13_QA_OK: two_requirements: cell 01 square
+WORK13_QA_OK: two_requirements: cell 02 visible
+WORK13_QA_OK: two_requirements: cell 02 square
+WORK13_QA_OK: two_requirements: cell 03 visible
+WORK13_QA_OK: two_requirements: cell 03 square
+WORK13_QA_OK: two_requirements: cell 04 visible
+WORK13_QA_OK: two_requirements: cell 04 square
+WORK13_QA_OK: two_requirements: cell 05 visible
+WORK13_QA_OK: two_requirements: cell 05 square
+WORK13_QA_OK: two_requirements: cell 06 visible
+WORK13_QA_OK: two_requirements: cell 06 square
+WORK13_QA_OK: two_requirements: cell 07 visible
+WORK13_QA_OK: two_requirements: cell 07 square
+WORK13_QA_OK: two_requirements: cell 08 visible
+WORK13_QA_OK: two_requirements: cell 08 square
+WORK13_QA_OK: two_requirements: cell 09 visible
+WORK13_QA_OK: two_requirements: cell 09 square
+WORK13_QA_OK: two_requirements: cell 10 visible
+WORK13_QA_OK: two_requirements: cell 10 square
+WORK13_QA_OK: two_requirements: cell 11 visible
+WORK13_QA_OK: two_requirements: cell 11 square
+WORK13_QA_OK: two_requirements: cell 12 visible
+WORK13_QA_OK: two_requirements: cell 12 square
+WORK13_QA_OK: two_requirements: cell 13 visible
+WORK13_QA_OK: two_requirements: cell 13 square
+WORK13_QA_OK: two_requirements: cell 14 visible
+WORK13_QA_OK: two_requirements: cell 14 square
+WORK13_QA_OK: two_requirements: cell 15 visible
+WORK13_QA_OK: two_requirements: cell 15 square
+WORK13_QA_OK: two_requirements: cell 16 visible
+WORK13_QA_OK: two_requirements: cell 16 square
+WORK13_QA_OK: two_requirements: cell 17 visible
+WORK13_QA_OK: two_requirements: cell 17 square
+WORK13_QA_OK: two_requirements: cell 18 visible
+WORK13_QA_OK: two_requirements: cell 18 square
+WORK13_QA_OK: two_requirements: cell 19 visible
+WORK13_QA_OK: two_requirements: cell 19 square
+WORK13_QA_OK: two_requirements: cell 20 visible
+WORK13_QA_OK: two_requirements: cell 20 square
+WORK13_QA_OK: two_requirements: cell 21 visible
+WORK13_QA_OK: two_requirements: cell 21 square
+WORK13_QA_OK: two_requirements: cell 22 visible
+WORK13_QA_OK: two_requirements: cell 22 square
+WORK13_QA_OK: two_requirements: cell 23 visible
+WORK13_QA_OK: two_requirements: cell 23 square
+WORK13_QA_OK: two_requirements: cell 24 visible
+WORK13_QA_OK: two_requirements: cell 24 square
+WORK13_QA_OK: two_requirements: cell 25 visible
+WORK13_QA_OK: two_requirements: cell 25 square
+WORK13_QA_OK: two_requirements: cell 26 visible
+WORK13_QA_OK: two_requirements: cell 26 square
+WORK13_QA_OK: two_requirements: cell 27 visible
+WORK13_QA_OK: two_requirements: cell 27 square
+WORK13_QA_OK: two_requirements: cell 28 visible
+WORK13_QA_OK: two_requirements: cell 28 square
+WORK13_QA_OK: two_requirements: cell 29 visible
+WORK13_QA_OK: two_requirements: cell 29 square
+WORK13_QA_OK: two_requirements: cell 30 visible
+WORK13_QA_OK: two_requirements: cell 30 square
+WORK13_QA_OK: two_requirements: cell 31 visible
+WORK13_QA_OK: two_requirements: cell 31 square
+WORK13_QA_OK: two_requirements: cell 32 visible
+WORK13_QA_OK: two_requirements: cell 32 square
+WORK13_QA_OK: two_requirements: cell 33 visible
+WORK13_QA_OK: two_requirements: cell 33 square
+WORK13_QA_OK: two_requirements: cell 34 visible
+WORK13_QA_OK: two_requirements: cell 34 square
+WORK13_QA_OK: two_requirements: cell 35 visible
+WORK13_QA_OK: two_requirements: cell 35 square
+WORK13_QA_OK: two_requirements: cell 36 visible
+WORK13_QA_OK: two_requirements: cell 36 square
+WORK13_QA_OK: two_requirements: cell 37 visible
+WORK13_QA_OK: two_requirements: cell 37 square
+WORK13_QA_OK: two_requirements: cell 38 visible
+WORK13_QA_OK: two_requirements: cell 38 square
+WORK13_QA_OK: two_requirements: cell 39 visible
+WORK13_QA_OK: two_requirements: cell 39 square
+WORK13_QA_OK: two_requirements: cell 40 visible
+WORK13_QA_OK: two_requirements: cell 40 square
+WORK13_QA_OK: two_requirements: cell 41 visible
+WORK13_QA_OK: two_requirements: cell 41 square
+WORK13_QA_OK: two_requirements: cell 42 visible
+WORK13_QA_OK: two_requirements: cell 42 square
+WORK13_QA_OK: two_requirements: cell 43 visible
+WORK13_QA_OK: two_requirements: cell 43 square
+WORK13_QA_OK: two_requirements: cell 44 visible
+WORK13_QA_OK: two_requirements: cell 44 square
+WORK13_QA_OK: two_requirements: cell 45 visible
+WORK13_QA_OK: two_requirements: cell 45 square
+WORK13_QA_OK: two_requirements: cell 46 visible
+WORK13_QA_OK: two_requirements: cell 46 square
+WORK13_QA_OK: two_requirements: cell 47 visible
+WORK13_QA_OK: two_requirements: cell 47 square
+WORK13_QA_OK: two_requirements: board clear of orders_row
+WORK13_QA_OK: two_requirements: board clear of info_area
+WORK13_QA_OK: two_requirements: board clear of bottom_nav
+WORK13_QA_OK: two_requirements: board clear of hud
+WORK13_QA_OK: two_requirements: fixed InfoArea
+WORK13_QA_OK: screenshot 05_two_requirements
+WORK13_QA_OK: fragment source 05_two_requirements
+WORK13_QA_OK: fragment order_two_requirements_x3
+WORK13_QA_OK: compact_540x960: readable customer
+WORK13_QA_OK: compact_540x960: reward icons and values present
+WORK13_QA_OK: compact_540x960: requirement fits
+WORK13_QA_OK: compact_540x960: have/need visible
+WORK13_QA_OK: compact_540x960: readable customer
+WORK13_QA_OK: compact_540x960: reward icons and values present
+WORK13_QA_OK: compact_540x960: requirement fits
+WORK13_QA_OK: compact_540x960: have/need visible
+WORK13_QA_OK: compact_540x960: readable customer
+WORK13_QA_OK: compact_540x960: reward icons and values present
+WORK13_QA_OK: compact_540x960: requirement fits
+WORK13_QA_OK: compact_540x960: have/need visible
+WORK13_QA_OK: compact_540x960: requirement fits
+WORK13_QA_OK: compact_540x960: have/need visible
+WORK13_QA_OK: compact_540x960: three order cards
+WORK13_QA_OK: compact_540x960: all card heights remain 160 px
+WORK13_QA_OK: compact_540x960: board inside viewport
+WORK13_QA_OK: compact_540x960: 48 cells
+WORK13_QA_OK: compact_540x960: cell 00 visible
+WORK13_QA_OK: compact_540x960: cell 00 square
+WORK13_QA_OK: compact_540x960: cell 01 visible
+WORK13_QA_OK: compact_540x960: cell 01 square
+WORK13_QA_OK: compact_540x960: cell 02 visible
+WORK13_QA_OK: compact_540x960: cell 02 square
+WORK13_QA_OK: compact_540x960: cell 03 visible
+WORK13_QA_OK: compact_540x960: cell 03 square
+WORK13_QA_OK: compact_540x960: cell 04 visible
+WORK13_QA_OK: compact_540x960: cell 04 square
+WORK13_QA_OK: compact_540x960: cell 05 visible
+WORK13_QA_OK: compact_540x960: cell 05 square
+WORK13_QA_OK: compact_540x960: cell 06 visible
+WORK13_QA_OK: compact_540x960: cell 06 square
+WORK13_QA_OK: compact_540x960: cell 07 visible
+WORK13_QA_OK: compact_540x960: cell 07 square
+WORK13_QA_OK: compact_540x960: cell 08 visible
+WORK13_QA_OK: compact_540x960: cell 08 square
+WORK13_QA_OK: compact_540x960: cell 09 visible
+WORK13_QA_OK: compact_540x960: cell 09 square
+WORK13_QA_OK: compact_540x960: cell 10 visible
+WORK13_QA_OK: compact_540x960: cell 10 square
+WORK13_QA_OK: compact_540x960: cell 11 visible
+WORK13_QA_OK: compact_540x960: cell 11 square
+WORK13_QA_OK: compact_540x960: cell 12 visible
+WORK13_QA_OK: compact_540x960: cell 12 square
+WORK13_QA_OK: compact_540x960: cell 13 visible
+WORK13_QA_OK: compact_540x960: cell 13 square
+WORK13_QA_OK: compact_540x960: cell 14 visible
+WORK13_QA_OK: compact_540x960: cell 14 square
+WORK13_QA_OK: compact_540x960: cell 15 visible
+WORK13_QA_OK: compact_540x960: cell 15 square
+WORK13_QA_OK: compact_540x960: cell 16 visible
+WORK13_QA_OK: compact_540x960: cell 16 square
+WORK13_QA_OK: compact_540x960: cell 17 visible
+WORK13_QA_OK: compact_540x960: cell 17 square
+WORK13_QA_OK: compact_540x960: cell 18 visible
+WORK13_QA_OK: compact_540x960: cell 18 square
+WORK13_QA_OK: compact_540x960: cell 19 visible
+WORK13_QA_OK: compact_540x960: cell 19 square
+WORK13_QA_OK: compact_540x960: cell 20 visible
+WORK13_QA_OK: compact_540x960: cell 20 square
+WORK13_QA_OK: compact_540x960: cell 21 visible
+WORK13_QA_OK: compact_540x960: cell 21 square
+WORK13_QA_OK: compact_540x960: cell 22 visible
+WORK13_QA_OK: compact_540x960: cell 22 square
+WORK13_QA_OK: compact_540x960: cell 23 visible
+WORK13_QA_OK: compact_540x960: cell 23 square
+WORK13_QA_OK: compact_540x960: cell 24 visible
+WORK13_QA_OK: compact_540x960: cell 24 square
+WORK13_QA_OK: compact_540x960: cell 25 visible
+WORK13_QA_OK: compact_540x960: cell 25 square
+WORK13_QA_OK: compact_540x960: cell 26 visible
+WORK13_QA_OK: compact_540x960: cell 26 square
+WORK13_QA_OK: compact_540x960: cell 27 visible
+WORK13_QA_OK: compact_540x960: cell 27 square
+WORK13_QA_OK: compact_540x960: cell 28 visible
+WORK13_QA_OK: compact_540x960: cell 28 square
+WORK13_QA_OK: compact_540x960: cell 29 visible
+WORK13_QA_OK: compact_540x960: cell 29 square
+WORK13_QA_OK: compact_540x960: cell 30 visible
+WORK13_QA_OK: compact_540x960: cell 30 square
+WORK13_QA_OK: compact_540x960: cell 31 visible
+WORK13_QA_OK: compact_540x960: cell 31 square
+WORK13_QA_OK: compact_540x960: cell 32 visible
+WORK13_QA_OK: compact_540x960: cell 32 square
+WORK13_QA_OK: compact_540x960: cell 33 visible
+WORK13_QA_OK: compact_540x960: cell 33 square
+WORK13_QA_OK: compact_540x960: cell 34 visible
+WORK13_QA_OK: compact_540x960: cell 34 square
+WORK13_QA_OK: compact_540x960: cell 35 visible
+WORK13_QA_OK: compact_540x960: cell 35 square
+WORK13_QA_OK: compact_540x960: cell 36 visible
+WORK13_QA_OK: compact_540x960: cell 36 square
+WORK13_QA_OK: compact_540x960: cell 37 visible
+WORK13_QA_OK: compact_540x960: cell 37 square
+WORK13_QA_OK: compact_540x960: cell 38 visible
+WORK13_QA_OK: compact_540x960: cell 38 square
+WORK13_QA_OK: compact_540x960: cell 39 visible
+WORK13_QA_OK: compact_540x960: cell 39 square
+WORK13_QA_OK: compact_540x960: cell 40 visible
+WORK13_QA_OK: compact_540x960: cell 40 square
+WORK13_QA_OK: compact_540x960: cell 41 visible
+WORK13_QA_OK: compact_540x960: cell 41 square
+WORK13_QA_OK: compact_540x960: cell 42 visible
+WORK13_QA_OK: compact_540x960: cell 42 square
+WORK13_QA_OK: compact_540x960: cell 43 visible
+WORK13_QA_OK: compact_540x960: cell 43 square
+WORK13_QA_OK: compact_540x960: cell 44 visible
+WORK13_QA_OK: compact_540x960: cell 44 square
+WORK13_QA_OK: compact_540x960: cell 45 visible
+WORK13_QA_OK: compact_540x960: cell 45 square
+WORK13_QA_OK: compact_540x960: cell 46 visible
+WORK13_QA_OK: compact_540x960: cell 46 square
+WORK13_QA_OK: compact_540x960: cell 47 visible
+WORK13_QA_OK: compact_540x960: cell 47 square
+WORK13_QA_OK: compact_540x960: board clear of orders_row
+WORK13_QA_OK: compact_540x960: board clear of info_area
+WORK13_QA_OK: compact_540x960: board clear of bottom_nav
+WORK13_QA_OK: compact_540x960: board clear of hud
+WORK13_QA_OK: compact_540x960: fixed InfoArea
+WORK13_QA_OK: screenshot 12_compact_540x960
+WORK13_QA_OK: inventory starts at 0/3
+WORK13_QA_OK: screenshot 13_inventory_empty
+WORK13_QA_OK: move to inventory 0
+WORK13_QA_OK: move to inventory 1
+WORK13_QA_OK: move to inventory 2
+WORK13_QA_OK: inventory full at 3/3
+WORK13_QA_OK: screenshot 06_inventory_close
+WORK13_QA_OK: inventory close 720x1280: shared close component
+WORK13_QA_OK: inventory close 720x1280: visible pixel center matches button (0.062 px)
+WORK13_QA_OK: inventory close 720x1280: pressed visible pixel center matches button
+WORK13_QA_OK: inventory close 720x1280: normal/pressed icon does not move
+WORK13_QA_OK: fragment source 06_inventory_close
+WORK13_QA_OK: fragment close_inventory_x4
+WORK13_QA_OK: settings dialog visible
+WORK13_QA_OK: screenshot 07_settings
+WORK13_QA_OK: settings close 720x1280: shared close component
+WORK13_QA_OK: settings close 720x1280: visible pixel center matches button (0.062 px)
+WORK13_QA_OK: settings close 720x1280: pressed visible pixel center matches button
+WORK13_QA_OK: settings close 720x1280: normal/pressed icon does not move
+WORK13_QA_OK: fragment source 07_settings
+WORK13_QA_OK: fragment close_settings_x4
+WORK13_QA_OK: daily reward shows seven days
+WORK13_QA_OK: screenshot 08_daily_reward
+WORK13_QA_OK: daily close 720x1280: shared close component
+WORK13_QA_OK: daily close 720x1280: visible pixel center matches button (0.062 px)
+WORK13_QA_OK: daily close 720x1280: pressed visible pixel center matches button
+WORK13_QA_OK: daily close 720x1280: normal/pressed icon does not move
+WORK13_QA_OK: fragment source 08_daily_reward
+WORK13_QA_OK: fragment close_daily_x4
+WORK13_QA_OK: workshop repair card visible
+WORK13_QA_OK: screenshot 11_workshop_repair
+WORK13_QA_OK: all existing repairs completed for decor preview
+WORK13_QA_OK: room preview width unchanged after repairs
+WORK13_QA_OK: decor screen shows existing variants
+WORK13_QA_OK: screenshot 12_decor
+WORK13_QA_FIRST: 775 checks, 0 failures

@@ -10,7 +10,7 @@ var cell_index := -1
 var kind: int = BoardCell.Kind.EMPTY
 var highlight: Highlight = Highlight.NONE
 ## Предмет в этой клетке выбран для переноса в инвентарь (этап 6):
-## рисуется заметная золотая рамка поверх обычного состояния клетки.
+## рисуется мягкая шалфейная рамка поверх обычного состояния клетки.
 var selected := false
 ## Цель обучения (этап 7): зелёная рамка-указатель. Отдельный стиль,
 ## НЕ смешивается с золотой рамкой выбора предмета инвентаря.
@@ -23,6 +23,8 @@ var gen_state := 0  # 0 готов, 1 восстановление, 2 поле �
 var gen_color := Color("#7B5E4B")
 
 var _flash := 0.0
+var _selection_strength := 0.0
+var _selection_tween: Tween
 
 
 func _ready() -> void:
@@ -43,9 +45,19 @@ func set_kind(k: int) -> void:
 
 ## Рамка выбора предмета (перенос в инвентарь/возврат на поле).
 func set_selected(v: bool) -> void:
-        if selected != v:
-                selected = v
-                queue_redraw()
+        if selected == v:
+                return
+        selected = v
+        if _selection_tween != null and _selection_tween.is_valid():
+                _selection_tween.kill()
+        if selected:
+                _selection_strength = 0.0
+                _selection_tween = create_tween()
+                _selection_tween.tween_property(self, "_selection_strength", 1.0, 0.18)
+                _selection_tween.step_finished.connect(func(_i: int) -> void: queue_redraw())
+        else:
+                _selection_strength = 0.0
+        queue_redraw()
 
 
 ## Указатель цели обучения (этап 7): зелёная рамка. Не влияет на
@@ -79,14 +91,20 @@ func _draw() -> void:
         if kind == BoardCell.Kind.GENERATOR:
                 draw_style_box(_generator_style(), r)
                 _draw_generator_face(r)
+                if gen_state == 0:
+                        var center := Vector2(r.end.x - 10.0, r.position.y + 10.0)
+                        draw_circle(center, 6.0, AppTheme.COLOR_GOLD_LIGHT)
+                        draw_circle(center, 3.5, AppTheme.COLOR_GOLD)
         else:
                 draw_style_box(_cell_style(), r)
         if _flash > 0.004:
                 draw_rect(Rect2(r.position + Vector2(2.0, 2.0), r.size - Vector2(4.0, 4.0)), Color(1.0, 0.98, 0.9, _flash * 0.65))
         # рамка выбора предмета — поверх всего остального
         if selected:
-                draw_rect(Rect2(Vector2(2.0, 2.0), r.size - Vector2(4.0, 4.0)), AppTheme.COLOR_GOLD, false, 4.0)
-                draw_rect(Rect2(Vector2(5.0, 5.0), r.size - Vector2(10.0, 10.0)), Color(1.0, 0.83, 0.35, 0.35), false, 2.0)
+                var fill := Color(AppTheme.COLOR_SAGE_LIGHT, 0.5 * _selection_strength)
+                var border := Color(AppTheme.COLOR_GREEN, _selection_strength)
+                draw_style_box(AppTheme.flat_box(fill, border, 5, 12),
+                        Rect2(Vector2(6.0, 6.0), r.size - Vector2(12.0, 12.0)))
         # указатель цели обучения — самый верхний слой, свой стиль (зелёный)
         if tutorial_marked:
                 draw_style_box(
@@ -111,7 +129,10 @@ func _cell_style() -> StyleBoxFlat:
                         return AppTheme.flat_box(Color("#EDE2CF"), Color("#BCAFA2"), 2, 10)
                 Highlight.ORIGIN:
                         return AppTheme.flat_box(Color("#DFD4BF"), Color("#C4B49B"), 2, 10)
-        return AppTheme.flat_box(Color("#EDE2CF"), Color("#D8C6A9"), 1, 10)
+        var row := int(cell_index / BoardModel.COLS)
+        var col := cell_index % BoardModel.COLS
+        var bg := AppTheme.COLOR_CELL_A if (row + col) % 2 == 0 else AppTheme.COLOR_CELL_B
+        return AppTheme.soft_box(bg, AppTheme.COLOR_CELL_BORDER, 1, 10, 1, 1)
 
 
 func _generator_style() -> StyleBoxFlat:
@@ -122,18 +143,19 @@ func _generator_style() -> StyleBoxFlat:
                         return AppTheme.flat_box(grey, gen_color.darkened(0.45), 2, 10)
                 2:
                         return AppTheme.flat_box(gen_color.darkened(0.3), gen_color.darkened(0.55), 3, 10)
-        return AppTheme.flat_box(gen_color, gen_color.darkened(0.35), 2, 10)
+        return AppTheme.soft_box(gen_color.lightened(0.04), AppTheme.COLOR_GOLD, 3, 12, 2, 1)
 
 
 func _draw_generator_face(r: Rect2) -> void:
         var f := get_theme_default_font()
         if gen_texture != null:
-                var ts := gen_texture.get_size()
-                var area := Rect2(r.position + Vector2(6.0, 3.0), Vector2(r.size.x - 12.0, r.size.x - 12.0))
+                var display_texture := AppTheme.trimmed_texture(gen_texture)
+                var ts := display_texture.get_size()
+                var area := Rect2(r.position + Vector2(5.0, 3.0), Vector2(r.size.x - 10.0, r.size.y - 25.0))
                 if ts.x > 0.5 and ts.y > 0.5:
                         var sc: float = minf(area.size.x / ts.x, area.size.y / ts.y)
                         var ds := ts * sc
-                        draw_texture_rect(gen_texture, Rect2(area.get_center() - ds * 0.5, ds), false)
+                        draw_texture_rect(display_texture, Rect2(area.get_center() - ds * 0.5, ds), false)
                 else:
                         gen_texture = null
         if gen_texture == null:
@@ -156,13 +178,14 @@ func _draw_generator_face(r: Rect2) -> void:
                                         Color(1.0, 0.95, 0.88)
                         )
         if f != null and gen_charges_text != "":
-                # заряды — в самом низу клетки, без наложения на подпись
+                var badge := Rect2(r.position + Vector2(17.0, r.size.y - 23.0), Vector2(r.size.x - 34.0, 20.0))
+                draw_style_box(AppTheme.flat_box(Color(0.24, 0.18, 0.13, 0.88), Color(0, 0, 0, 0), 0, 9), badge)
                 draw_string(
                                 f,
-                                Vector2(r.position.x + 2.0, r.position.y + r.size.y - 4.0),
+                                Vector2(badge.position.x, badge.position.y + 15.0),
                                 gen_charges_text,
                                 HORIZONTAL_ALIGNMENT_CENTER,
-                                r.size.x - 4.0,
-                                18,
+                                badge.size.x,
+                                16,
                                 Color(1.0, 0.96, 0.88)
                 )

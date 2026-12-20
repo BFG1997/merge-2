@@ -1,0 +1,76 @@
+{
+	"active": [
+		{
+			"character_avatar_path": "",
+			"character_id": "marta",
+			"character_name": "Марта",
+			"generation": 17,
+			"id": "repeat_000017",
+			"is_story": false,
+			"quote": "Для мастерской снова понадобилась аккуратная работа",
+			"required_items": [
+				{
+					"count": 1,
+					"item_id": "sewing_03"
+				}
+			],
+			"reward_coins": 70,
+			"reward_stars": 0,
+			"reward_xp": 17,
+			"signature": "sewing_03:1",
+			"status": "active"
+		},
+		{
+			"character_avatar_path": "",
+			"character_id": "tikhon",
+			"character_name": "Тихон",
+			"generation": 18,
+			"id": "repeat_000018",
+			"is_story": false,
+			"quote": "Подготовь материалы для очередного заказа мастерской",
+			"required_items": [
+				{
+					"count": 1,
+					"item_id": "baking_04"
+				}
+			],
+			"reward_coins": 160,
+			"reward_stars": 0,
+			"reward_xp": 38,
+			"signature": "baking_04:1",
+			"status": "active"
+		},
+		{
+			"character_avatar_path": "",
+			"character_id": "tikhon",
+			"character_name": "Тихон",
+			"generation": 19,
+			"id": "repeat_000019",
+			"is_story": false,
+			"quote": "Подготовь материалы для очередного заказа мастерской",
+			"required_items": [
+				{
+					"count": 1,
+					"item_id": "sewing_02"
+				},
+				{
+					"count": 1,
+					"item_id": "wood_02"
+				}
+			],
+			"reward_coins": 40,
+			"reward_stars": 0,
+			"reward_xp": 10,
+			"signature": "sewing_02:1|wood_02:1",
+			"status": "active"
+		}
+	],
+	"coins": 8250,
+	"completed_count": 16,
+	"next_number": 20,
+	"room_finished": true,
+	"schema": 8,
+	"seed": 192043031054457720,
+	"stars": 0,
+	"xp": 1924
+}

@@ -1,0 +1,2238 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+WORK15_QA_OK: screenshot 00_tutorial
+WORK15_QA_OK: screenshot 00_story_three_portraits
+WORK15_QA_OK: fragment source 00_story_three_portraits
+WORK15_QA_OK: fragment story_order_card_x4
+WORK15_QA_OK: screenshot 00_nearly_empty_board
+WORK15_QA_OK: story portrait story_01
+WORK15_QA_OK: story portrait story_02
+WORK15_QA_OK: story portrait story_03
+WORK15_QA_OK: story complete and three repeat orders active
+WORK15_QA_OK: story balance unchanged before repeats
+WORK15_QA_OK: main_720x1280: readable customer
+WORK15_QA_OK: main_720x1280: painted portrait replaces initials
+WORK15_QA_OK: main_720x1280: portrait clear of name and reward
+WORK15_QA_OK: main_720x1280: reward icons and values present
+WORK15_QA_OK: main_720x1280: requirement fits
+WORK15_QA_OK: main_720x1280: large requirement icon
+WORK15_QA_OK: main_720x1280: have/need visible
+WORK15_QA_OK: main_720x1280: readable customer
+WORK15_QA_OK: main_720x1280: painted portrait replaces initials
+WORK15_QA_OK: main_720x1280: portrait clear of name and reward
+WORK15_QA_OK: main_720x1280: reward icons and values present
+WORK15_QA_OK: main_720x1280: requirement fits
+WORK15_QA_OK: main_720x1280: large requirement icon
+WORK15_QA_OK: main_720x1280: have/need visible
+WORK15_QA_OK: main_720x1280: readable customer
+WORK15_QA_OK: main_720x1280: painted portrait replaces initials
+WORK15_QA_OK: main_720x1280: portrait clear of name and reward
+WORK15_QA_OK: main_720x1280: reward icons and values present
+WORK15_QA_OK: main_720x1280: requirement fits
+WORK15_QA_OK: main_720x1280: large requirement icon
+WORK15_QA_OK: main_720x1280: have/need visible
+WORK15_QA_OK: main_720x1280: three order cards
+WORK15_QA_OK: main_720x1280: all portrait card heights are 200 px
+WORK15_QA_OK: main_720x1280: board inside viewport
+WORK15_QA_OK: main_720x1280: 48 cells
+WORK15_QA_OK: main_720x1280: cell 00 visible
+WORK15_QA_OK: main_720x1280: cell 00 square
+WORK15_QA_OK: main_720x1280: cell 01 visible
+WORK15_QA_OK: main_720x1280: cell 01 square
+WORK15_QA_OK: main_720x1280: cell 02 visible
+WORK15_QA_OK: main_720x1280: cell 02 square
+WORK15_QA_OK: main_720x1280: cell 03 visible
+WORK15_QA_OK: main_720x1280: cell 03 square
+WORK15_QA_OK: main_720x1280: cell 04 visible
+WORK15_QA_OK: main_720x1280: cell 04 square
+WORK15_QA_OK: main_720x1280: cell 05 visible
+WORK15_QA_OK: main_720x1280: cell 05 square
+WORK15_QA_OK: main_720x1280: cell 06 visible
+WORK15_QA_OK: main_720x1280: cell 06 square
+WORK15_QA_OK: main_720x1280: cell 07 visible
+WORK15_QA_OK: main_720x1280: cell 07 square
+WORK15_QA_OK: main_720x1280: cell 08 visible
+WORK15_QA_OK: main_720x1280: cell 08 square
+WORK15_QA_OK: main_720x1280: cell 09 visible
+WORK15_QA_OK: main_720x1280: cell 09 square
+WORK15_QA_OK: main_720x1280: cell 10 visible
+WORK15_QA_OK: main_720x1280: cell 10 square
+WORK15_QA_OK: main_720x1280: cell 11 visible
+WORK15_QA_OK: main_720x1280: cell 11 square
+WORK15_QA_OK: main_720x1280: cell 12 visible
+WORK15_QA_OK: main_720x1280: cell 12 square
+WORK15_QA_OK: main_720x1280: cell 13 visible
+WORK15_QA_OK: main_720x1280: cell 13 square
+WORK15_QA_OK: main_720x1280: cell 14 visible
+WORK15_QA_OK: main_720x1280: cell 14 square
+WORK15_QA_OK: main_720x1280: cell 15 visible
+WORK15_QA_OK: main_720x1280: cell 15 square
+WORK15_QA_OK: main_720x1280: cell 16 visible
+WORK15_QA_OK: main_720x1280: cell 16 square
+WORK15_QA_OK: main_720x1280: cell 17 visible
+WORK15_QA_OK: main_720x1280: cell 17 square
+WORK15_QA_OK: main_720x1280: cell 18 visible
+WORK15_QA_OK: main_720x1280: cell 18 square
+WORK15_QA_OK: main_720x1280: cell 19 visible
+WORK15_QA_OK: main_720x1280: cell 19 square
+WORK15_QA_OK: main_720x1280: cell 20 visible
+WORK15_QA_OK: main_720x1280: cell 20 square
+WORK15_QA_OK: main_720x1280: cell 21 visible
+WORK15_QA_OK: main_720x1280: cell 21 square
+WORK15_QA_OK: main_720x1280: cell 22 visible
+WORK15_QA_OK: main_720x1280: cell 22 square
+WORK15_QA_OK: main_720x1280: cell 23 visible
+WORK15_QA_OK: main_720x1280: cell 23 square
+WORK15_QA_OK: main_720x1280: cell 24 visible
+WORK15_QA_OK: main_720x1280: cell 24 square
+WORK15_QA_OK: main_720x1280: cell 25 visible
+WORK15_QA_OK: main_720x1280: cell 25 square
+WORK15_QA_OK: main_720x1280: cell 26 visible
+WORK15_QA_OK: main_720x1280: cell 26 square
+WORK15_QA_OK: main_720x1280: cell 27 visible
+WORK15_QA_OK: main_720x1280: cell 27 square
+WORK15_QA_OK: main_720x1280: cell 28 visible
+WORK15_QA_OK: main_720x1280: cell 28 square
+WORK15_QA_OK: main_720x1280: cell 29 visible
+WORK15_QA_OK: main_720x1280: cell 29 square
+WORK15_QA_OK: main_720x1280: cell 30 visible
+WORK15_QA_OK: main_720x1280: cell 30 square
+WORK15_QA_OK: main_720x1280: cell 31 visible
+WORK15_QA_OK: main_720x1280: cell 31 square
+WORK15_QA_OK: main_720x1280: cell 32 visible
+WORK15_QA_OK: main_720x1280: cell 32 square
+WORK15_QA_OK: main_720x1280: cell 33 visible
+WORK15_QA_OK: main_720x1280: cell 33 square
+WORK15_QA_OK: main_720x1280: cell 34 visible
+WORK15_QA_OK: main_720x1280: cell 34 square
+WORK15_QA_OK: main_720x1280: cell 35 visible
+WORK15_QA_OK: main_720x1280: cell 35 square
+WORK15_QA_OK: main_720x1280: cell 36 visible
+WORK15_QA_OK: main_720x1280: cell 36 square
+WORK15_QA_OK: main_720x1280: cell 37 visible
+WORK15_QA_OK: main_720x1280: cell 37 square
+WORK15_QA_OK: main_720x1280: cell 38 visible
+WORK15_QA_OK: main_720x1280: cell 38 square
+WORK15_QA_OK: main_720x1280: cell 39 visible
+WORK15_QA_OK: main_720x1280: cell 39 square
+WORK15_QA_OK: main_720x1280: cell 40 visible
+WORK15_QA_OK: main_720x1280: cell 40 square
+WORK15_QA_OK: main_720x1280: cell 41 visible
+WORK15_QA_OK: main_720x1280: cell 41 square
+WORK15_QA_OK: main_720x1280: cell 42 visible
+WORK15_QA_OK: main_720x1280: cell 42 square
+WORK15_QA_OK: main_720x1280: cell 43 visible
+WORK15_QA_OK: main_720x1280: cell 43 square
+WORK15_QA_OK: main_720x1280: cell 44 visible
+WORK15_QA_OK: main_720x1280: cell 44 square
+WORK15_QA_OK: main_720x1280: cell 45 visible
+WORK15_QA_OK: main_720x1280: cell 45 square
+WORK15_QA_OK: main_720x1280: cell 46 visible
+WORK15_QA_OK: main_720x1280: cell 46 square
+WORK15_QA_OK: main_720x1280: cell 47 visible
+WORK15_QA_OK: main_720x1280: cell 47 square
+WORK15_QA_OK: main_720x1280: board clear of orders_row
+WORK15_QA_OK: main_720x1280: board clear of info_area
+WORK15_QA_OK: main_720x1280: board clear of bottom_nav
+WORK15_QA_OK: main_720x1280: board clear of hud
+WORK15_QA_OK: main_720x1280: compact generator area
+WORK15_QA_OK: main_720x1280: board width 590–620 px
+WORK15_QA_OK: main_720x1280: no duplicate status text behind generator cards
+WORK15_QA_OK: main 720x1280 Мастерская normal: real frame captured
+WORK15_QA_OK: main 720x1280 Мастерская normal: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Мастерская normal: visible icon/text gap 8.00 px
+WORK15_QA_OK: main 720x1280 Мастерская normal: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Мастерская normal: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Мастерская pressed: real frame captured
+WORK15_QA_OK: main 720x1280 Мастерская pressed: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Мастерская pressed: visible icon/text gap 8.00 px
+WORK15_QA_OK: main 720x1280 Мастерская pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Мастерская pressed: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Мастерская disabled: real frame captured
+WORK15_QA_OK: main 720x1280 Мастерская disabled: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Мастерская disabled: visible icon/text gap 8.00 px
+WORK15_QA_OK: main 720x1280 Мастерская disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Мастерская disabled: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 normal: real frame captured
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 normal: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 normal: visible icon/text gap 8.50 px
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 normal: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 normal: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 pressed: real frame captured
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 pressed: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 pressed: visible icon/text gap 8.50 px
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 pressed: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 disabled: real frame captured
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 disabled: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 disabled: visible icon/text gap 8.50 px
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Инвентарь · 0/3 disabled: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Меню normal: real frame captured
+WORK15_QA_OK: main 720x1280 Меню normal: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Меню normal: visible icon/text gap 14.50 px
+WORK15_QA_OK: main 720x1280 Меню normal: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Меню normal: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Меню pressed: real frame captured
+WORK15_QA_OK: main 720x1280 Меню pressed: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Меню pressed: visible icon/text gap 14.50 px
+WORK15_QA_OK: main 720x1280 Меню pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Меню pressed: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Меню disabled: real frame captured
+WORK15_QA_OK: main 720x1280 Меню disabled: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Меню disabled: visible icon/text gap 14.50 px
+WORK15_QA_OK: main 720x1280 Меню disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Меню disabled: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать normal: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать normal: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 720x1280 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать pressed: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать pressed: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 720x1280 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать disabled: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать disabled: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 720x1280 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать normal: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать normal: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 720x1280 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать pressed: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать pressed: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 720x1280 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать disabled: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать disabled: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 720x1280 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать normal: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать normal: visible icon/text gap 54.50 px
+WORK15_QA_OK: main 720x1280 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать pressed: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать pressed: visible icon/text gap 54.50 px
+WORK15_QA_OK: main 720x1280 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 Выдать disabled: real frame captured
+WORK15_QA_OK: main 720x1280 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: main 720x1280 Выдать disabled: visible icon/text gap 54.50 px
+WORK15_QA_OK: main 720x1280 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 720x1280 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: main 720x1280 nav 0: separate controls
+WORK15_QA_OK: main 720x1280 nav 0: visible icon/text vertical gap
+WORK15_QA_OK: main 720x1280 nav 0: content inside button
+WORK15_QA_OK: main 720x1280 nav 1: separate controls
+WORK15_QA_OK: main 720x1280 nav 1: visible icon/text vertical gap
+WORK15_QA_OK: main 720x1280 nav 1: content inside button
+WORK15_QA_OK: main 720x1280 nav 1: no icon/icon overlap
+WORK15_QA_OK: main 720x1280 nav 2: separate controls
+WORK15_QA_OK: main 720x1280 nav 2: visible icon/text vertical gap
+WORK15_QA_OK: main 720x1280 nav 2: content inside button
+WORK15_QA_OK: main 720x1280 nav 2: no icon/icon overlap
+WORK15_QA_OK: main 720x1280 nav 2: no icon/icon overlap
+WORK15_QA_OK: main 720x1280 nav 3: separate controls
+WORK15_QA_OK: main 720x1280 nav 3: visible icon/text vertical gap
+WORK15_QA_OK: main 720x1280 nav 3: content inside button
+WORK15_QA_OK: main 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: main 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: main 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: screenshot 01_main_720x1280
+WORK15_QA_OK: fragment source 01_main_720x1280
+WORK15_QA_OK: fragment hud_buttons_x3
+WORK15_QA_OK: fragment source 01_main_720x1280
+WORK15_QA_OK: fragment bottom_navigation_x3
+WORK15_QA_OK: fragment source 01_main_720x1280
+WORK15_QA_OK: fragment generators_x4
+WORK15_QA_OK: selected chain preserves board
+WORK15_QA_OK: selected cell index retained
+WORK15_QA_OK: selection overlay visible
+WORK15_QA_OK: selected chain: compact generator area is 68 px
+WORK15_QA_OK: selected chain: popup inside safe area
+WORK15_QA_OK: selected chain: popup clears bottom navigation
+WORK15_QA_OK: selected chain: item_info_title: text visible
+WORK15_QA_OK: selected chain: item_info_title: combined minimum fits
+WORK15_QA_OK: selected chain: item_info_title: all font lines fit
+WORK15_QA_OK: selected chain: item_info_title: all lines visible
+WORK15_QA_OK: selected chain: item_info_title: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: item_info_title: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: item_info_description: text visible
+WORK15_QA_OK: selected chain: item_info_description: combined minimum fits
+WORK15_QA_OK: selected chain: item_info_description: all font lines fit
+WORK15_QA_OK: selected chain: item_info_description: all lines visible
+WORK15_QA_OK: selected chain: item_info_description: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: item_info_description: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: item_info_source: text visible
+WORK15_QA_OK: selected chain: item_info_source: combined minimum fits
+WORK15_QA_OK: selected chain: item_info_source: all font lines fit
+WORK15_QA_OK: selected chain: item_info_source: all lines visible
+WORK15_QA_OK: selected chain: item_info_source: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: item_info_source: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: level 1: text visible
+WORK15_QA_OK: selected chain: level 1: combined minimum fits
+WORK15_QA_OK: selected chain: level 1: all font lines fit
+WORK15_QA_OK: selected chain: level 1: all lines visible
+WORK15_QA_OK: selected chain: level 1: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: level 1: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: level 2: text visible
+WORK15_QA_OK: selected chain: level 2: combined minimum fits
+WORK15_QA_OK: selected chain: level 2: all font lines fit
+WORK15_QA_OK: selected chain: level 2: all lines visible
+WORK15_QA_OK: selected chain: level 2: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: level 2: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: level 3: text visible
+WORK15_QA_OK: selected chain: level 3: combined minimum fits
+WORK15_QA_OK: selected chain: level 3: all font lines fit
+WORK15_QA_OK: selected chain: level 3: all lines visible
+WORK15_QA_OK: selected chain: level 3: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: level 3: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: level 4: text visible
+WORK15_QA_OK: selected chain: level 4: combined minimum fits
+WORK15_QA_OK: selected chain: level 4: all font lines fit
+WORK15_QA_OK: selected chain: level 4: all lines visible
+WORK15_QA_OK: selected chain: level 4: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: level 4: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: level 5: text visible
+WORK15_QA_OK: selected chain: level 5: combined minimum fits
+WORK15_QA_OK: selected chain: level 5: all font lines fit
+WORK15_QA_OK: selected chain: level 5: all lines visible
+WORK15_QA_OK: selected chain: level 5: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: level 5: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: level 6: text visible
+WORK15_QA_OK: selected chain: level 6: combined minimum fits
+WORK15_QA_OK: selected chain: level 6: all font lines fit
+WORK15_QA_OK: selected chain: level 6: all lines visible
+WORK15_QA_OK: selected chain: level 6: max_lines_visible does not truncate
+WORK15_QA_OK: selected chain: level 6: ancestor clipping preserves text
+WORK15_QA_OK: selected chain: chain child inside panel
+WORK15_QA_OK: selected chain: full six-item chain
+WORK15_QA_OK: selected chain: six equal steps and five arrows
+WORK15_QA_OK: selected chain: item 1 visible size 54.00
+WORK15_QA_OK: selected chain: item 1 centered in step
+WORK15_QA_OK: selected chain: label 1 matches its item
+WORK15_QA_OK: selected chain: step 1 has equal width
+WORK15_QA_OK: selected chain: item 2 visible size 54.00
+WORK15_QA_OK: selected chain: item 2 centered in step
+WORK15_QA_OK: selected chain: label 2 matches its item
+WORK15_QA_OK: selected chain: step 2 has equal width
+WORK15_QA_OK: selected chain: item 3 visible size 54.00
+WORK15_QA_OK: selected chain: item 3 centered in step
+WORK15_QA_OK: selected chain: label 3 matches its item
+WORK15_QA_OK: selected chain: step 3 has equal width
+WORK15_QA_OK: selected chain: item 4 visible size 54.00
+WORK15_QA_OK: selected chain: item 4 centered in step
+WORK15_QA_OK: selected chain: label 4 matches its item
+WORK15_QA_OK: selected chain: step 4 has equal width
+WORK15_QA_OK: selected chain: item 5 visible size 54.00
+WORK15_QA_OK: selected chain: item 5 centered in step
+WORK15_QA_OK: selected chain: label 5 matches its item
+WORK15_QA_OK: selected chain: step 5 has equal width
+WORK15_QA_OK: selected chain: item 6 visible size 54.00
+WORK15_QA_OK: selected chain: item 6 centered in step
+WORK15_QA_OK: selected chain: label 6 matches its item
+WORK15_QA_OK: selected chain: step 6 has equal width
+WORK15_QA_OK: selected chain: arrow 1 between items
+WORK15_QA_OK: selected chain: arrow 1 aligned to icon center
+WORK15_QA_OK: selected chain: arrow 2 between items
+WORK15_QA_OK: selected chain: arrow 2 aligned to icon center
+WORK15_QA_OK: selected chain: arrow 3 between items
+WORK15_QA_OK: selected chain: arrow 3 aligned to icon center
+WORK15_QA_OK: selected chain: arrow 4 between items
+WORK15_QA_OK: selected chain: arrow 4 aligned to icon center
+WORK15_QA_OK: selected chain: arrow 5 between items
+WORK15_QA_OK: selected chain: arrow 5 aligned to icon center
+WORK15_QA_OK: selection overlay alpha settled after delay: 1.000
+WORK15_QA_OK: screenshot 02_chain_720x1280
+WORK15_QA_OK: InfoArea close 720x1280: shared close component
+WORK15_QA_OK: InfoArea close 720x1280: visible pixel center matches button (0.062 px)
+WORK15_QA_OK: InfoArea close 720x1280: pressed visible pixel center matches button
+WORK15_QA_OK: InfoArea close 720x1280: normal/pressed icon does not move
+WORK15_QA_OK: fragment source 02_chain_720x1280
+WORK15_QA_OK: fragment chain_720x1280_x3
+WORK15_QA_OK: fragment source 02_chain_720x1280
+WORK15_QA_OK: fragment close_info_x4
+WORK15_QA_OK: hint cycle 0 open
+WORK15_QA_OK: hint cycle 0 close
+WORK15_QA_OK: hint cycle 1 open
+WORK15_QA_OK: hint cycle 1 close
+WORK15_QA_OK: hint cycle 2 open
+WORK15_QA_OK: hint cycle 2 close
+WORK15_QA_OK: hint cycle 3 open
+WORK15_QA_OK: hint cycle 3 close
+WORK15_QA_OK: hint cycle 4 open
+WORK15_QA_OK: hint cycle 4 close
+WORK15_QA_OK: all chains sewing: compact generator area is 68 px
+WORK15_QA_OK: all chains sewing: popup inside safe area
+WORK15_QA_OK: all chains sewing: popup clears bottom navigation
+WORK15_QA_OK: all chains sewing: item_info_title: text visible
+WORK15_QA_OK: all chains sewing: item_info_title: combined minimum fits
+WORK15_QA_OK: all chains sewing: item_info_title: all font lines fit
+WORK15_QA_OK: all chains sewing: item_info_title: all lines visible
+WORK15_QA_OK: all chains sewing: item_info_title: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: item_info_title: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: item_info_description: text visible
+WORK15_QA_OK: all chains sewing: item_info_description: combined minimum fits
+WORK15_QA_OK: all chains sewing: item_info_description: all font lines fit
+WORK15_QA_OK: all chains sewing: item_info_description: all lines visible
+WORK15_QA_OK: all chains sewing: item_info_description: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: item_info_description: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: item_info_source: text visible
+WORK15_QA_OK: all chains sewing: item_info_source: combined minimum fits
+WORK15_QA_OK: all chains sewing: item_info_source: all font lines fit
+WORK15_QA_OK: all chains sewing: item_info_source: all lines visible
+WORK15_QA_OK: all chains sewing: item_info_source: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: item_info_source: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: level 1: text visible
+WORK15_QA_OK: all chains sewing: level 1: combined minimum fits
+WORK15_QA_OK: all chains sewing: level 1: all font lines fit
+WORK15_QA_OK: all chains sewing: level 1: all lines visible
+WORK15_QA_OK: all chains sewing: level 1: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: level 1: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: level 2: text visible
+WORK15_QA_OK: all chains sewing: level 2: combined minimum fits
+WORK15_QA_OK: all chains sewing: level 2: all font lines fit
+WORK15_QA_OK: all chains sewing: level 2: all lines visible
+WORK15_QA_OK: all chains sewing: level 2: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: level 2: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: level 3: text visible
+WORK15_QA_OK: all chains sewing: level 3: combined minimum fits
+WORK15_QA_OK: all chains sewing: level 3: all font lines fit
+WORK15_QA_OK: all chains sewing: level 3: all lines visible
+WORK15_QA_OK: all chains sewing: level 3: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: level 3: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: level 4: text visible
+WORK15_QA_OK: all chains sewing: level 4: combined minimum fits
+WORK15_QA_OK: all chains sewing: level 4: all font lines fit
+WORK15_QA_OK: all chains sewing: level 4: all lines visible
+WORK15_QA_OK: all chains sewing: level 4: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: level 4: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: level 5: text visible
+WORK15_QA_OK: all chains sewing: level 5: combined minimum fits
+WORK15_QA_OK: all chains sewing: level 5: all font lines fit
+WORK15_QA_OK: all chains sewing: level 5: all lines visible
+WORK15_QA_OK: all chains sewing: level 5: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: level 5: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: level 6: text visible
+WORK15_QA_OK: all chains sewing: level 6: combined minimum fits
+WORK15_QA_OK: all chains sewing: level 6: all font lines fit
+WORK15_QA_OK: all chains sewing: level 6: all lines visible
+WORK15_QA_OK: all chains sewing: level 6: max_lines_visible does not truncate
+WORK15_QA_OK: all chains sewing: level 6: ancestor clipping preserves text
+WORK15_QA_OK: all chains sewing: chain child inside panel
+WORK15_QA_OK: all chains sewing: full six-item chain
+WORK15_QA_OK: all chains sewing: six equal steps and five arrows
+WORK15_QA_OK: all chains sewing: item 1 visible size 54.00
+WORK15_QA_OK: all chains sewing: item 1 centered in step
+WORK15_QA_OK: all chains sewing: label 1 matches its item
+WORK15_QA_OK: all chains sewing: step 1 has equal width
+WORK15_QA_OK: all chains sewing: item 2 visible size 54.00
+WORK15_QA_OK: all chains sewing: item 2 centered in step
+WORK15_QA_OK: all chains sewing: label 2 matches its item
+WORK15_QA_OK: all chains sewing: step 2 has equal width
+WORK15_QA_OK: all chains sewing: item 3 visible size 54.00
+WORK15_QA_OK: all chains sewing: item 3 centered in step
+WORK15_QA_OK: all chains sewing: label 3 matches its item
+WORK15_QA_OK: all chains sewing: step 3 has equal width
+WORK15_QA_OK: all chains sewing: item 4 visible size 54.00
+WORK15_QA_OK: all chains sewing: item 4 centered in step
+WORK15_QA_OK: all chains sewing: label 4 matches its item
+WORK15_QA_OK: all chains sewing: step 4 has equal width
+WORK15_QA_OK: all chains sewing: item 5 visible size 54.00
+WORK15_QA_OK: all chains sewing: item 5 centered in step
+WORK15_QA_OK: all chains sewing: label 5 matches its item
+WORK15_QA_OK: all chains sewing: step 5 has equal width
+WORK15_QA_OK: all chains sewing: item 6 visible size 54.00
+WORK15_QA_OK: all chains sewing: item 6 centered in step
+WORK15_QA_OK: all chains sewing: label 6 matches its item
+WORK15_QA_OK: all chains sewing: step 6 has equal width
+WORK15_QA_OK: all chains sewing: arrow 1 between items
+WORK15_QA_OK: all chains sewing: arrow 1 aligned to icon center
+WORK15_QA_OK: all chains sewing: arrow 2 between items
+WORK15_QA_OK: all chains sewing: arrow 2 aligned to icon center
+WORK15_QA_OK: all chains sewing: arrow 3 between items
+WORK15_QA_OK: all chains sewing: arrow 3 aligned to icon center
+WORK15_QA_OK: all chains sewing: arrow 4 between items
+WORK15_QA_OK: all chains sewing: arrow 4 aligned to icon center
+WORK15_QA_OK: all chains sewing: arrow 5 between items
+WORK15_QA_OK: all chains sewing: arrow 5 aligned to icon center
+WORK15_QA_OK: all chains preserve board sewing
+WORK15_QA_OK: all chains wood: compact generator area is 68 px
+WORK15_QA_OK: all chains wood: popup inside safe area
+WORK15_QA_OK: all chains wood: popup clears bottom navigation
+WORK15_QA_OK: all chains wood: item_info_title: text visible
+WORK15_QA_OK: all chains wood: item_info_title: combined minimum fits
+WORK15_QA_OK: all chains wood: item_info_title: all font lines fit
+WORK15_QA_OK: all chains wood: item_info_title: all lines visible
+WORK15_QA_OK: all chains wood: item_info_title: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: item_info_title: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: item_info_description: text visible
+WORK15_QA_OK: all chains wood: item_info_description: combined minimum fits
+WORK15_QA_OK: all chains wood: item_info_description: all font lines fit
+WORK15_QA_OK: all chains wood: item_info_description: all lines visible
+WORK15_QA_OK: all chains wood: item_info_description: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: item_info_description: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: item_info_source: text visible
+WORK15_QA_OK: all chains wood: item_info_source: combined minimum fits
+WORK15_QA_OK: all chains wood: item_info_source: all font lines fit
+WORK15_QA_OK: all chains wood: item_info_source: all lines visible
+WORK15_QA_OK: all chains wood: item_info_source: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: item_info_source: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: level 1: text visible
+WORK15_QA_OK: all chains wood: level 1: combined minimum fits
+WORK15_QA_OK: all chains wood: level 1: all font lines fit
+WORK15_QA_OK: all chains wood: level 1: all lines visible
+WORK15_QA_OK: all chains wood: level 1: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: level 1: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: level 2: text visible
+WORK15_QA_OK: all chains wood: level 2: combined minimum fits
+WORK15_QA_OK: all chains wood: level 2: all font lines fit
+WORK15_QA_OK: all chains wood: level 2: all lines visible
+WORK15_QA_OK: all chains wood: level 2: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: level 2: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: level 3: text visible
+WORK15_QA_OK: all chains wood: level 3: combined minimum fits
+WORK15_QA_OK: all chains wood: level 3: all font lines fit
+WORK15_QA_OK: all chains wood: level 3: all lines visible
+WORK15_QA_OK: all chains wood: level 3: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: level 3: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: level 4: text visible
+WORK15_QA_OK: all chains wood: level 4: combined minimum fits
+WORK15_QA_OK: all chains wood: level 4: all font lines fit
+WORK15_QA_OK: all chains wood: level 4: all lines visible
+WORK15_QA_OK: all chains wood: level 4: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: level 4: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: level 5: text visible
+WORK15_QA_OK: all chains wood: level 5: combined minimum fits
+WORK15_QA_OK: all chains wood: level 5: all font lines fit
+WORK15_QA_OK: all chains wood: level 5: all lines visible
+WORK15_QA_OK: all chains wood: level 5: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: level 5: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: level 6: text visible
+WORK15_QA_OK: all chains wood: level 6: combined minimum fits
+WORK15_QA_OK: all chains wood: level 6: all font lines fit
+WORK15_QA_OK: all chains wood: level 6: all lines visible
+WORK15_QA_OK: all chains wood: level 6: max_lines_visible does not truncate
+WORK15_QA_OK: all chains wood: level 6: ancestor clipping preserves text
+WORK15_QA_OK: all chains wood: chain child inside panel
+WORK15_QA_OK: all chains wood: full six-item chain
+WORK15_QA_OK: all chains wood: six equal steps and five arrows
+WORK15_QA_OK: all chains wood: item 1 visible size 54.00
+WORK15_QA_OK: all chains wood: item 1 centered in step
+WORK15_QA_OK: all chains wood: label 1 matches its item
+WORK15_QA_OK: all chains wood: step 1 has equal width
+WORK15_QA_OK: all chains wood: item 2 visible size 54.00
+WORK15_QA_OK: all chains wood: item 2 centered in step
+WORK15_QA_OK: all chains wood: label 2 matches its item
+WORK15_QA_OK: all chains wood: step 2 has equal width
+WORK15_QA_OK: all chains wood: item 3 visible size 54.00
+WORK15_QA_OK: all chains wood: item 3 centered in step
+WORK15_QA_OK: all chains wood: label 3 matches its item
+WORK15_QA_OK: all chains wood: step 3 has equal width
+WORK15_QA_OK: all chains wood: item 4 visible size 54.00
+WORK15_QA_OK: all chains wood: item 4 centered in step
+WORK15_QA_OK: all chains wood: label 4 matches its item
+WORK15_QA_OK: all chains wood: step 4 has equal width
+WORK15_QA_OK: all chains wood: item 5 visible size 54.00
+WORK15_QA_OK: all chains wood: item 5 centered in step
+WORK15_QA_OK: all chains wood: label 5 matches its item
+WORK15_QA_OK: all chains wood: step 5 has equal width
+WORK15_QA_OK: all chains wood: item 6 visible size 54.00
+WORK15_QA_OK: all chains wood: item 6 centered in step
+WORK15_QA_OK: all chains wood: label 6 matches its item
+WORK15_QA_OK: all chains wood: step 6 has equal width
+WORK15_QA_OK: all chains wood: arrow 1 between items
+WORK15_QA_OK: all chains wood: arrow 1 aligned to icon center
+WORK15_QA_OK: all chains wood: arrow 2 between items
+WORK15_QA_OK: all chains wood: arrow 2 aligned to icon center
+WORK15_QA_OK: all chains wood: arrow 3 between items
+WORK15_QA_OK: all chains wood: arrow 3 aligned to icon center
+WORK15_QA_OK: all chains wood: arrow 4 between items
+WORK15_QA_OK: all chains wood: arrow 4 aligned to icon center
+WORK15_QA_OK: all chains wood: arrow 5 between items
+WORK15_QA_OK: all chains wood: arrow 5 aligned to icon center
+WORK15_QA_OK: all chains preserve board wood
+WORK15_QA_OK: all chains packing: compact generator area is 68 px
+WORK15_QA_OK: all chains packing: popup inside safe area
+WORK15_QA_OK: all chains packing: popup clears bottom navigation
+WORK15_QA_OK: all chains packing: item_info_title: text visible
+WORK15_QA_OK: all chains packing: item_info_title: combined minimum fits
+WORK15_QA_OK: all chains packing: item_info_title: all font lines fit
+WORK15_QA_OK: all chains packing: item_info_title: all lines visible
+WORK15_QA_OK: all chains packing: item_info_title: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: item_info_title: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: item_info_description: text visible
+WORK15_QA_OK: all chains packing: item_info_description: combined minimum fits
+WORK15_QA_OK: all chains packing: item_info_description: all font lines fit
+WORK15_QA_OK: all chains packing: item_info_description: all lines visible
+WORK15_QA_OK: all chains packing: item_info_description: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: item_info_description: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: item_info_source: text visible
+WORK15_QA_OK: all chains packing: item_info_source: combined minimum fits
+WORK15_QA_OK: all chains packing: item_info_source: all font lines fit
+WORK15_QA_OK: all chains packing: item_info_source: all lines visible
+WORK15_QA_OK: all chains packing: item_info_source: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: item_info_source: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: level 1: text visible
+WORK15_QA_OK: all chains packing: level 1: combined minimum fits
+WORK15_QA_OK: all chains packing: level 1: all font lines fit
+WORK15_QA_OK: all chains packing: level 1: all lines visible
+WORK15_QA_OK: all chains packing: level 1: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: level 1: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: level 2: text visible
+WORK15_QA_OK: all chains packing: level 2: combined minimum fits
+WORK15_QA_OK: all chains packing: level 2: all font lines fit
+WORK15_QA_OK: all chains packing: level 2: all lines visible
+WORK15_QA_OK: all chains packing: level 2: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: level 2: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: level 3: text visible
+WORK15_QA_OK: all chains packing: level 3: combined minimum fits
+WORK15_QA_OK: all chains packing: level 3: all font lines fit
+WORK15_QA_OK: all chains packing: level 3: all lines visible
+WORK15_QA_OK: all chains packing: level 3: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: level 3: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: level 4: text visible
+WORK15_QA_OK: all chains packing: level 4: combined minimum fits
+WORK15_QA_OK: all chains packing: level 4: all font lines fit
+WORK15_QA_OK: all chains packing: level 4: all lines visible
+WORK15_QA_OK: all chains packing: level 4: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: level 4: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: level 5: text visible
+WORK15_QA_OK: all chains packing: level 5: combined minimum fits
+WORK15_QA_OK: all chains packing: level 5: all font lines fit
+WORK15_QA_OK: all chains packing: level 5: all lines visible
+WORK15_QA_OK: all chains packing: level 5: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: level 5: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: level 6: text visible
+WORK15_QA_OK: all chains packing: level 6: combined minimum fits
+WORK15_QA_OK: all chains packing: level 6: all font lines fit
+WORK15_QA_OK: all chains packing: level 6: all lines visible
+WORK15_QA_OK: all chains packing: level 6: max_lines_visible does not truncate
+WORK15_QA_OK: all chains packing: level 6: ancestor clipping preserves text
+WORK15_QA_OK: all chains packing: chain child inside panel
+WORK15_QA_OK: all chains packing: full six-item chain
+WORK15_QA_OK: all chains packing: six equal steps and five arrows
+WORK15_QA_OK: all chains packing: item 1 visible size 54.00
+WORK15_QA_OK: all chains packing: item 1 centered in step
+WORK15_QA_OK: all chains packing: label 1 matches its item
+WORK15_QA_OK: all chains packing: step 1 has equal width
+WORK15_QA_OK: all chains packing: item 2 visible size 54.00
+WORK15_QA_OK: all chains packing: item 2 centered in step
+WORK15_QA_OK: all chains packing: label 2 matches its item
+WORK15_QA_OK: all chains packing: step 2 has equal width
+WORK15_QA_OK: all chains packing: item 3 visible size 54.00
+WORK15_QA_OK: all chains packing: item 3 centered in step
+WORK15_QA_OK: all chains packing: label 3 matches its item
+WORK15_QA_OK: all chains packing: step 3 has equal width
+WORK15_QA_OK: all chains packing: item 4 visible size 54.00
+WORK15_QA_OK: all chains packing: item 4 centered in step
+WORK15_QA_OK: all chains packing: label 4 matches its item
+WORK15_QA_OK: all chains packing: step 4 has equal width
+WORK15_QA_OK: all chains packing: item 5 visible size 54.00
+WORK15_QA_OK: all chains packing: item 5 centered in step
+WORK15_QA_OK: all chains packing: label 5 matches its item
+WORK15_QA_OK: all chains packing: step 5 has equal width
+WORK15_QA_OK: all chains packing: item 6 visible size 54.00
+WORK15_QA_OK: all chains packing: item 6 centered in step
+WORK15_QA_OK: all chains packing: label 6 matches its item
+WORK15_QA_OK: all chains packing: step 6 has equal width
+WORK15_QA_OK: all chains packing: arrow 1 between items
+WORK15_QA_OK: all chains packing: arrow 1 aligned to icon center
+WORK15_QA_OK: all chains packing: arrow 2 between items
+WORK15_QA_OK: all chains packing: arrow 2 aligned to icon center
+WORK15_QA_OK: all chains packing: arrow 3 between items
+WORK15_QA_OK: all chains packing: arrow 3 aligned to icon center
+WORK15_QA_OK: all chains packing: arrow 4 between items
+WORK15_QA_OK: all chains packing: arrow 4 aligned to icon center
+WORK15_QA_OK: all chains packing: arrow 5 between items
+WORK15_QA_OK: all chains packing: arrow 5 aligned to icon center
+WORK15_QA_OK: all chains preserve board packing
+WORK15_QA_OK: all chains baking: compact generator area is 68 px
+WORK15_QA_OK: all chains baking: popup inside safe area
+WORK15_QA_OK: all chains baking: popup clears bottom navigation
+WORK15_QA_OK: all chains baking: item_info_title: text visible
+WORK15_QA_OK: all chains baking: item_info_title: combined minimum fits
+WORK15_QA_OK: all chains baking: item_info_title: all font lines fit
+WORK15_QA_OK: all chains baking: item_info_title: all lines visible
+WORK15_QA_OK: all chains baking: item_info_title: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: item_info_title: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: item_info_description: text visible
+WORK15_QA_OK: all chains baking: item_info_description: combined minimum fits
+WORK15_QA_OK: all chains baking: item_info_description: all font lines fit
+WORK15_QA_OK: all chains baking: item_info_description: all lines visible
+WORK15_QA_OK: all chains baking: item_info_description: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: item_info_description: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: item_info_source: text visible
+WORK15_QA_OK: all chains baking: item_info_source: combined minimum fits
+WORK15_QA_OK: all chains baking: item_info_source: all font lines fit
+WORK15_QA_OK: all chains baking: item_info_source: all lines visible
+WORK15_QA_OK: all chains baking: item_info_source: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: item_info_source: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: level 1: text visible
+WORK15_QA_OK: all chains baking: level 1: combined minimum fits
+WORK15_QA_OK: all chains baking: level 1: all font lines fit
+WORK15_QA_OK: all chains baking: level 1: all lines visible
+WORK15_QA_OK: all chains baking: level 1: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: level 1: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: level 2: text visible
+WORK15_QA_OK: all chains baking: level 2: combined minimum fits
+WORK15_QA_OK: all chains baking: level 2: all font lines fit
+WORK15_QA_OK: all chains baking: level 2: all lines visible
+WORK15_QA_OK: all chains baking: level 2: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: level 2: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: level 3: text visible
+WORK15_QA_OK: all chains baking: level 3: combined minimum fits
+WORK15_QA_OK: all chains baking: level 3: all font lines fit
+WORK15_QA_OK: all chains baking: level 3: all lines visible
+WORK15_QA_OK: all chains baking: level 3: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: level 3: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: level 4: text visible
+WORK15_QA_OK: all chains baking: level 4: combined minimum fits
+WORK15_QA_OK: all chains baking: level 4: all font lines fit
+WORK15_QA_OK: all chains baking: level 4: all lines visible
+WORK15_QA_OK: all chains baking: level 4: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: level 4: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: level 5: text visible
+WORK15_QA_OK: all chains baking: level 5: combined minimum fits
+WORK15_QA_OK: all chains baking: level 5: all font lines fit
+WORK15_QA_OK: all chains baking: level 5: all lines visible
+WORK15_QA_OK: all chains baking: level 5: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: level 5: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: level 6: text visible
+WORK15_QA_OK: all chains baking: level 6: combined minimum fits
+WORK15_QA_OK: all chains baking: level 6: all font lines fit
+WORK15_QA_OK: all chains baking: level 6: all lines visible
+WORK15_QA_OK: all chains baking: level 6: max_lines_visible does not truncate
+WORK15_QA_OK: all chains baking: level 6: ancestor clipping preserves text
+WORK15_QA_OK: all chains baking: chain child inside panel
+WORK15_QA_OK: all chains baking: full six-item chain
+WORK15_QA_OK: all chains baking: six equal steps and five arrows
+WORK15_QA_OK: all chains baking: item 1 visible size 54.00
+WORK15_QA_OK: all chains baking: item 1 centered in step
+WORK15_QA_OK: all chains baking: label 1 matches its item
+WORK15_QA_OK: all chains baking: step 1 has equal width
+WORK15_QA_OK: all chains baking: item 2 visible size 54.00
+WORK15_QA_OK: all chains baking: item 2 centered in step
+WORK15_QA_OK: all chains baking: label 2 matches its item
+WORK15_QA_OK: all chains baking: step 2 has equal width
+WORK15_QA_OK: all chains baking: item 3 visible size 54.00
+WORK15_QA_OK: all chains baking: item 3 centered in step
+WORK15_QA_OK: all chains baking: label 3 matches its item
+WORK15_QA_OK: all chains baking: step 3 has equal width
+WORK15_QA_OK: all chains baking: item 4 visible size 54.00
+WORK15_QA_OK: all chains baking: item 4 centered in step
+WORK15_QA_OK: all chains baking: label 4 matches its item
+WORK15_QA_OK: all chains baking: step 4 has equal width
+WORK15_QA_OK: all chains baking: item 5 visible size 54.00
+WORK15_QA_OK: all chains baking: item 5 centered in step
+WORK15_QA_OK: all chains baking: label 5 matches its item
+WORK15_QA_OK: all chains baking: step 5 has equal width
+WORK15_QA_OK: all chains baking: item 6 visible size 54.00
+WORK15_QA_OK: all chains baking: item 6 centered in step
+WORK15_QA_OK: all chains baking: label 6 matches its item
+WORK15_QA_OK: all chains baking: step 6 has equal width
+WORK15_QA_OK: all chains baking: arrow 1 between items
+WORK15_QA_OK: all chains baking: arrow 1 aligned to icon center
+WORK15_QA_OK: all chains baking: arrow 2 between items
+WORK15_QA_OK: all chains baking: arrow 2 aligned to icon center
+WORK15_QA_OK: all chains baking: arrow 3 between items
+WORK15_QA_OK: all chains baking: arrow 3 aligned to icon center
+WORK15_QA_OK: all chains baking: arrow 4 between items
+WORK15_QA_OK: all chains baking: arrow 4 aligned to icon center
+WORK15_QA_OK: all chains baking: arrow 5 between items
+WORK15_QA_OK: all chains baking: arrow 5 aligned to icon center
+WORK15_QA_OK: all chains preserve board baking
+WORK15_QA_OK: chain 540x960: compact generator area is 68 px
+WORK15_QA_OK: chain 540x960: popup inside safe area
+WORK15_QA_OK: chain 540x960: popup clears bottom navigation
+WORK15_QA_OK: chain 540x960: item_info_title: text visible
+WORK15_QA_OK: chain 540x960: item_info_title: combined minimum fits
+WORK15_QA_OK: chain 540x960: item_info_title: all font lines fit
+WORK15_QA_OK: chain 540x960: item_info_title: all lines visible
+WORK15_QA_OK: chain 540x960: item_info_title: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: item_info_title: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: item_info_description: text visible
+WORK15_QA_OK: chain 540x960: item_info_description: combined minimum fits
+WORK15_QA_OK: chain 540x960: item_info_description: all font lines fit
+WORK15_QA_OK: chain 540x960: item_info_description: all lines visible
+WORK15_QA_OK: chain 540x960: item_info_description: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: item_info_description: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: item_info_source: text visible
+WORK15_QA_OK: chain 540x960: item_info_source: combined minimum fits
+WORK15_QA_OK: chain 540x960: item_info_source: all font lines fit
+WORK15_QA_OK: chain 540x960: item_info_source: all lines visible
+WORK15_QA_OK: chain 540x960: item_info_source: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: item_info_source: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: level 1: text visible
+WORK15_QA_OK: chain 540x960: level 1: combined minimum fits
+WORK15_QA_OK: chain 540x960: level 1: all font lines fit
+WORK15_QA_OK: chain 540x960: level 1: all lines visible
+WORK15_QA_OK: chain 540x960: level 1: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: level 1: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: level 2: text visible
+WORK15_QA_OK: chain 540x960: level 2: combined minimum fits
+WORK15_QA_OK: chain 540x960: level 2: all font lines fit
+WORK15_QA_OK: chain 540x960: level 2: all lines visible
+WORK15_QA_OK: chain 540x960: level 2: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: level 2: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: level 3: text visible
+WORK15_QA_OK: chain 540x960: level 3: combined minimum fits
+WORK15_QA_OK: chain 540x960: level 3: all font lines fit
+WORK15_QA_OK: chain 540x960: level 3: all lines visible
+WORK15_QA_OK: chain 540x960: level 3: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: level 3: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: level 4: text visible
+WORK15_QA_OK: chain 540x960: level 4: combined minimum fits
+WORK15_QA_OK: chain 540x960: level 4: all font lines fit
+WORK15_QA_OK: chain 540x960: level 4: all lines visible
+WORK15_QA_OK: chain 540x960: level 4: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: level 4: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: level 5: text visible
+WORK15_QA_OK: chain 540x960: level 5: combined minimum fits
+WORK15_QA_OK: chain 540x960: level 5: all font lines fit
+WORK15_QA_OK: chain 540x960: level 5: all lines visible
+WORK15_QA_OK: chain 540x960: level 5: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: level 5: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: level 6: text visible
+WORK15_QA_OK: chain 540x960: level 6: combined minimum fits
+WORK15_QA_OK: chain 540x960: level 6: all font lines fit
+WORK15_QA_OK: chain 540x960: level 6: all lines visible
+WORK15_QA_OK: chain 540x960: level 6: max_lines_visible does not truncate
+WORK15_QA_OK: chain 540x960: level 6: ancestor clipping preserves text
+WORK15_QA_OK: chain 540x960: chain child inside panel
+WORK15_QA_OK: chain 540x960: full six-item chain
+WORK15_QA_OK: chain 540x960: six equal steps and five arrows
+WORK15_QA_OK: chain 540x960: item 1 visible size 54.00
+WORK15_QA_OK: chain 540x960: item 1 centered in step
+WORK15_QA_OK: chain 540x960: label 1 matches its item
+WORK15_QA_OK: chain 540x960: step 1 has equal width
+WORK15_QA_OK: chain 540x960: item 2 visible size 54.00
+WORK15_QA_OK: chain 540x960: item 2 centered in step
+WORK15_QA_OK: chain 540x960: label 2 matches its item
+WORK15_QA_OK: chain 540x960: step 2 has equal width
+WORK15_QA_OK: chain 540x960: item 3 visible size 54.00
+WORK15_QA_OK: chain 540x960: item 3 centered in step
+WORK15_QA_OK: chain 540x960: label 3 matches its item
+WORK15_QA_OK: chain 540x960: step 3 has equal width
+WORK15_QA_OK: chain 540x960: item 4 visible size 54.00
+WORK15_QA_OK: chain 540x960: item 4 centered in step
+WORK15_QA_OK: chain 540x960: label 4 matches its item
+WORK15_QA_OK: chain 540x960: step 4 has equal width
+WORK15_QA_OK: chain 540x960: item 5 visible size 54.00
+WORK15_QA_OK: chain 540x960: item 5 centered in step
+WORK15_QA_OK: chain 540x960: label 5 matches its item
+WORK15_QA_OK: chain 540x960: step 5 has equal width
+WORK15_QA_OK: chain 540x960: item 6 visible size 54.00
+WORK15_QA_OK: chain 540x960: item 6 centered in step
+WORK15_QA_OK: chain 540x960: label 6 matches its item
+WORK15_QA_OK: chain 540x960: step 6 has equal width
+WORK15_QA_OK: chain 540x960: arrow 1 between items
+WORK15_QA_OK: chain 540x960: arrow 1 aligned to icon center
+WORK15_QA_OK: chain 540x960: arrow 2 between items
+WORK15_QA_OK: chain 540x960: arrow 2 aligned to icon center
+WORK15_QA_OK: chain 540x960: arrow 3 between items
+WORK15_QA_OK: chain 540x960: arrow 3 aligned to icon center
+WORK15_QA_OK: chain 540x960: arrow 4 between items
+WORK15_QA_OK: chain 540x960: arrow 4 aligned to icon center
+WORK15_QA_OK: chain 540x960: arrow 5 between items
+WORK15_QA_OK: chain 540x960: arrow 5 aligned to icon center
+WORK15_QA_OK: screenshot 03_chain_540x960
+WORK15_QA_OK: InfoArea close 540x960: shared close component
+WORK15_QA_OK: InfoArea close 540x960: visible pixel center matches button (0.170 px)
+WORK15_QA_OK: InfoArea close 540x960: pressed visible pixel center matches button
+WORK15_QA_OK: InfoArea close 540x960: normal/pressed icon does not move
+WORK15_QA_OK: fragment source 03_chain_540x960
+WORK15_QA_OK: fragment chain_540x960_x4
+WORK15_QA_OK: BACK targets popup before exit
+WORK15_QA_OK: BACK closes popup
+WORK15_QA_OK: second tap on selected item closes popup
+WORK15_QA_OK: first repeat ready
+WORK15_QA_OK: ready_repeat: readable customer
+WORK15_QA_OK: ready_repeat: painted portrait replaces initials
+WORK15_QA_OK: ready_repeat: portrait clear of name and reward
+WORK15_QA_OK: ready_repeat: reward icons and values present
+WORK15_QA_OK: ready_repeat: requirement fits
+WORK15_QA_OK: ready_repeat: large requirement icon
+WORK15_QA_OK: ready_repeat: have/need visible
+WORK15_QA_OK: ready_repeat: readable customer
+WORK15_QA_OK: ready_repeat: painted portrait replaces initials
+WORK15_QA_OK: ready_repeat: portrait clear of name and reward
+WORK15_QA_OK: ready_repeat: reward icons and values present
+WORK15_QA_OK: ready_repeat: requirement fits
+WORK15_QA_OK: ready_repeat: large requirement icon
+WORK15_QA_OK: ready_repeat: have/need visible
+WORK15_QA_OK: ready_repeat: readable customer
+WORK15_QA_OK: ready_repeat: painted portrait replaces initials
+WORK15_QA_OK: ready_repeat: portrait clear of name and reward
+WORK15_QA_OK: ready_repeat: reward icons and values present
+WORK15_QA_OK: ready_repeat: requirement fits
+WORK15_QA_OK: ready_repeat: large requirement icon
+WORK15_QA_OK: ready_repeat: have/need visible
+WORK15_QA_OK: ready_repeat: three order cards
+WORK15_QA_OK: ready_repeat: all portrait card heights are 200 px
+WORK15_QA_OK: ready_repeat: board inside viewport
+WORK15_QA_OK: ready_repeat: 48 cells
+WORK15_QA_OK: ready_repeat: cell 00 visible
+WORK15_QA_OK: ready_repeat: cell 00 square
+WORK15_QA_OK: ready_repeat: cell 01 visible
+WORK15_QA_OK: ready_repeat: cell 01 square
+WORK15_QA_OK: ready_repeat: cell 02 visible
+WORK15_QA_OK: ready_repeat: cell 02 square
+WORK15_QA_OK: ready_repeat: cell 03 visible
+WORK15_QA_OK: ready_repeat: cell 03 square
+WORK15_QA_OK: ready_repeat: cell 04 visible
+WORK15_QA_OK: ready_repeat: cell 04 square
+WORK15_QA_OK: ready_repeat: cell 05 visible
+WORK15_QA_OK: ready_repeat: cell 05 square
+WORK15_QA_OK: ready_repeat: cell 06 visible
+WORK15_QA_OK: ready_repeat: cell 06 square
+WORK15_QA_OK: ready_repeat: cell 07 visible
+WORK15_QA_OK: ready_repeat: cell 07 square
+WORK15_QA_OK: ready_repeat: cell 08 visible
+WORK15_QA_OK: ready_repeat: cell 08 square
+WORK15_QA_OK: ready_repeat: cell 09 visible
+WORK15_QA_OK: ready_repeat: cell 09 square
+WORK15_QA_OK: ready_repeat: cell 10 visible
+WORK15_QA_OK: ready_repeat: cell 10 square
+WORK15_QA_OK: ready_repeat: cell 11 visible
+WORK15_QA_OK: ready_repeat: cell 11 square
+WORK15_QA_OK: ready_repeat: cell 12 visible
+WORK15_QA_OK: ready_repeat: cell 12 square
+WORK15_QA_OK: ready_repeat: cell 13 visible
+WORK15_QA_OK: ready_repeat: cell 13 square
+WORK15_QA_OK: ready_repeat: cell 14 visible
+WORK15_QA_OK: ready_repeat: cell 14 square
+WORK15_QA_OK: ready_repeat: cell 15 visible
+WORK15_QA_OK: ready_repeat: cell 15 square
+WORK15_QA_OK: ready_repeat: cell 16 visible
+WORK15_QA_OK: ready_repeat: cell 16 square
+WORK15_QA_OK: ready_repeat: cell 17 visible
+WORK15_QA_OK: ready_repeat: cell 17 square
+WORK15_QA_OK: ready_repeat: cell 18 visible
+WORK15_QA_OK: ready_repeat: cell 18 square
+WORK15_QA_OK: ready_repeat: cell 19 visible
+WORK15_QA_OK: ready_repeat: cell 19 square
+WORK15_QA_OK: ready_repeat: cell 20 visible
+WORK15_QA_OK: ready_repeat: cell 20 square
+WORK15_QA_OK: ready_repeat: cell 21 visible
+WORK15_QA_OK: ready_repeat: cell 21 square
+WORK15_QA_OK: ready_repeat: cell 22 visible
+WORK15_QA_OK: ready_repeat: cell 22 square
+WORK15_QA_OK: ready_repeat: cell 23 visible
+WORK15_QA_OK: ready_repeat: cell 23 square
+WORK15_QA_OK: ready_repeat: cell 24 visible
+WORK15_QA_OK: ready_repeat: cell 24 square
+WORK15_QA_OK: ready_repeat: cell 25 visible
+WORK15_QA_OK: ready_repeat: cell 25 square
+WORK15_QA_OK: ready_repeat: cell 26 visible
+WORK15_QA_OK: ready_repeat: cell 26 square
+WORK15_QA_OK: ready_repeat: cell 27 visible
+WORK15_QA_OK: ready_repeat: cell 27 square
+WORK15_QA_OK: ready_repeat: cell 28 visible
+WORK15_QA_OK: ready_repeat: cell 28 square
+WORK15_QA_OK: ready_repeat: cell 29 visible
+WORK15_QA_OK: ready_repeat: cell 29 square
+WORK15_QA_OK: ready_repeat: cell 30 visible
+WORK15_QA_OK: ready_repeat: cell 30 square
+WORK15_QA_OK: ready_repeat: cell 31 visible
+WORK15_QA_OK: ready_repeat: cell 31 square
+WORK15_QA_OK: ready_repeat: cell 32 visible
+WORK15_QA_OK: ready_repeat: cell 32 square
+WORK15_QA_OK: ready_repeat: cell 33 visible
+WORK15_QA_OK: ready_repeat: cell 33 square
+WORK15_QA_OK: ready_repeat: cell 34 visible
+WORK15_QA_OK: ready_repeat: cell 34 square
+WORK15_QA_OK: ready_repeat: cell 35 visible
+WORK15_QA_OK: ready_repeat: cell 35 square
+WORK15_QA_OK: ready_repeat: cell 36 visible
+WORK15_QA_OK: ready_repeat: cell 36 square
+WORK15_QA_OK: ready_repeat: cell 37 visible
+WORK15_QA_OK: ready_repeat: cell 37 square
+WORK15_QA_OK: ready_repeat: cell 38 visible
+WORK15_QA_OK: ready_repeat: cell 38 square
+WORK15_QA_OK: ready_repeat: cell 39 visible
+WORK15_QA_OK: ready_repeat: cell 39 square
+WORK15_QA_OK: ready_repeat: cell 40 visible
+WORK15_QA_OK: ready_repeat: cell 40 square
+WORK15_QA_OK: ready_repeat: cell 41 visible
+WORK15_QA_OK: ready_repeat: cell 41 square
+WORK15_QA_OK: ready_repeat: cell 42 visible
+WORK15_QA_OK: ready_repeat: cell 42 square
+WORK15_QA_OK: ready_repeat: cell 43 visible
+WORK15_QA_OK: ready_repeat: cell 43 square
+WORK15_QA_OK: ready_repeat: cell 44 visible
+WORK15_QA_OK: ready_repeat: cell 44 square
+WORK15_QA_OK: ready_repeat: cell 45 visible
+WORK15_QA_OK: ready_repeat: cell 45 square
+WORK15_QA_OK: ready_repeat: cell 46 visible
+WORK15_QA_OK: ready_repeat: cell 46 square
+WORK15_QA_OK: ready_repeat: cell 47 visible
+WORK15_QA_OK: ready_repeat: cell 47 square
+WORK15_QA_OK: ready_repeat: board clear of orders_row
+WORK15_QA_OK: ready_repeat: board clear of info_area
+WORK15_QA_OK: ready_repeat: board clear of bottom_nav
+WORK15_QA_OK: ready_repeat: board clear of hud
+WORK15_QA_OK: ready_repeat: compact generator area
+WORK15_QA_OK: ready_repeat: board width 590–620 px
+WORK15_QA_OK: ready_repeat: no duplicate status text behind generator cards
+WORK15_QA_OK: ready order 720x1280 Мастерская normal: real frame captured
+WORK15_QA_OK: ready order 720x1280 Мастерская normal: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Мастерская normal: visible icon/text gap 8.00 px
+WORK15_QA_OK: ready order 720x1280 Мастерская normal: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Мастерская normal: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Мастерская pressed: real frame captured
+WORK15_QA_OK: ready order 720x1280 Мастерская pressed: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Мастерская pressed: visible icon/text gap 8.00 px
+WORK15_QA_OK: ready order 720x1280 Мастерская pressed: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Мастерская pressed: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Мастерская disabled: real frame captured
+WORK15_QA_OK: ready order 720x1280 Мастерская disabled: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Мастерская disabled: visible icon/text gap 8.00 px
+WORK15_QA_OK: ready order 720x1280 Мастерская disabled: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Мастерская disabled: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 normal: real frame captured
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 normal: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 normal: visible icon/text gap 8.50 px
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 normal: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 normal: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 pressed: real frame captured
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 pressed: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 pressed: visible icon/text gap 8.50 px
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 pressed: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 pressed: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 disabled: real frame captured
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 disabled: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 disabled: visible icon/text gap 8.50 px
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 disabled: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Инвентарь · 0/3 disabled: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Меню normal: real frame captured
+WORK15_QA_OK: ready order 720x1280 Меню normal: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Меню normal: visible icon/text gap 14.50 px
+WORK15_QA_OK: ready order 720x1280 Меню normal: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Меню normal: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Меню pressed: real frame captured
+WORK15_QA_OK: ready order 720x1280 Меню pressed: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Меню pressed: visible icon/text gap 14.50 px
+WORK15_QA_OK: ready order 720x1280 Меню pressed: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Меню pressed: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Меню disabled: real frame captured
+WORK15_QA_OK: ready order 720x1280 Меню disabled: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Меню disabled: visible icon/text gap 14.50 px
+WORK15_QA_OK: ready order 720x1280 Меню disabled: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Меню disabled: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать normal: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать normal: visible icon/text gap 54.00 px
+WORK15_QA_OK: ready order 720x1280 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: visible icon/text gap 54.00 px
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: visible icon/text gap 54.00 px
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать normal: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать normal: visible icon/text gap 54.00 px
+WORK15_QA_OK: ready order 720x1280 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: visible icon/text gap 54.00 px
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: visible icon/text gap 54.00 px
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать normal: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать normal: visible icon/text gap 54.50 px
+WORK15_QA_OK: ready order 720x1280 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: visible icon/text gap 54.50 px
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: real frame captured
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: visible icon/text gap 54.50 px
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: ready order 720x1280 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: screenshot 04_ready_order
+WORK15_QA_OK: fragment source 04_ready_order
+WORK15_QA_OK: fragment order_ready_x3
+WORK15_QA_OK: fragment source 04_ready_order
+WORK15_QA_OK: fragment give_ready_x4
+WORK15_QA_OK: fulfill grants exact reward and no stars
+WORK15_QA_OK: screenshot 11_after_fulfill
+WORK15_QA_OK: repeat_000002: ready before fulfill
+WORK15_QA_OK: repeat_000002: exactly one replacement
+WORK15_QA_OK: repeat_000003: ready before fulfill
+WORK15_QA_OK: repeat_000003: exactly one replacement
+WORK15_QA_OK: repeat_000004: ready before fulfill
+WORK15_QA_OK: repeat_000004: exactly one replacement
+WORK15_QA_OK: repeat_000005: ready before fulfill
+WORK15_QA_OK: repeat_000005: exactly one replacement
+WORK15_QA_OK: repeat_000006: ready before fulfill
+WORK15_QA_OK: repeat_000006: exactly one replacement
+WORK15_QA_OK: repeat_000007: ready before fulfill
+WORK15_QA_OK: repeat_000007: exactly one replacement
+WORK15_QA_OK: repeat_000008: ready before fulfill
+WORK15_QA_OK: repeat_000008: exactly one replacement
+WORK15_QA_OK: repeat_000009: ready before fulfill
+WORK15_QA_OK: repeat_000009: exactly one replacement
+WORK15_QA_OK: repeat_000010: ready before fulfill
+WORK15_QA_OK: repeat_000010: exactly one replacement
+WORK15_QA_OK: repeat_000011: ready before fulfill
+WORK15_QA_OK: repeat_000011: exactly one replacement
+WORK15_QA_OK: repeat_000012: ready before fulfill
+WORK15_QA_OK: repeat_000012: exactly one replacement
+WORK15_QA_OK: repeat_000013: ready before fulfill
+WORK15_QA_OK: repeat_000013: exactly one replacement
+WORK15_QA_OK: repeat_000014: ready before fulfill
+WORK15_QA_OK: repeat_000014: exactly one replacement
+WORK15_QA_OK: repeat_000015: ready before fulfill
+WORK15_QA_OK: repeat_000015: exactly one replacement
+WORK15_QA_OK: repeat_000016: ready before fulfill
+WORK15_QA_OK: repeat_000016: exactly one replacement
+WORK15_QA_OK: two-requirement repeat found
+WORK15_QA_OK: two_requirements: readable customer
+WORK15_QA_OK: two_requirements: painted portrait replaces initials
+WORK15_QA_OK: two_requirements: portrait clear of name and reward
+WORK15_QA_OK: two_requirements: reward icons and values present
+WORK15_QA_OK: two_requirements: requirement fits
+WORK15_QA_OK: two_requirements: large requirement icon
+WORK15_QA_OK: two_requirements: have/need visible
+WORK15_QA_OK: two_requirements: readable customer
+WORK15_QA_OK: two_requirements: painted portrait replaces initials
+WORK15_QA_OK: two_requirements: portrait clear of name and reward
+WORK15_QA_OK: two_requirements: reward icons and values present
+WORK15_QA_OK: two_requirements: requirement fits
+WORK15_QA_OK: two_requirements: large requirement icon
+WORK15_QA_OK: two_requirements: have/need visible
+WORK15_QA_OK: two_requirements: readable customer
+WORK15_QA_OK: two_requirements: painted portrait replaces initials
+WORK15_QA_OK: two_requirements: portrait clear of name and reward
+WORK15_QA_OK: two_requirements: reward icons and values present
+WORK15_QA_OK: two_requirements: requirement fits
+WORK15_QA_OK: two_requirements: large requirement icon
+WORK15_QA_OK: two_requirements: have/need visible
+WORK15_QA_OK: two_requirements: requirement fits
+WORK15_QA_OK: two_requirements: large requirement icon
+WORK15_QA_OK: two_requirements: have/need visible
+WORK15_QA_OK: two_requirements: three order cards
+WORK15_QA_OK: two_requirements: all portrait card heights are 200 px
+WORK15_QA_OK: two_requirements: board inside viewport
+WORK15_QA_OK: two_requirements: 48 cells
+WORK15_QA_OK: two_requirements: cell 00 visible
+WORK15_QA_OK: two_requirements: cell 00 square
+WORK15_QA_OK: two_requirements: cell 01 visible
+WORK15_QA_OK: two_requirements: cell 01 square
+WORK15_QA_OK: two_requirements: cell 02 visible
+WORK15_QA_OK: two_requirements: cell 02 square
+WORK15_QA_OK: two_requirements: cell 03 visible
+WORK15_QA_OK: two_requirements: cell 03 square
+WORK15_QA_OK: two_requirements: cell 04 visible
+WORK15_QA_OK: two_requirements: cell 04 square
+WORK15_QA_OK: two_requirements: cell 05 visible
+WORK15_QA_OK: two_requirements: cell 05 square
+WORK15_QA_OK: two_requirements: cell 06 visible
+WORK15_QA_OK: two_requirements: cell 06 square
+WORK15_QA_OK: two_requirements: cell 07 visible
+WORK15_QA_OK: two_requirements: cell 07 square
+WORK15_QA_OK: two_requirements: cell 08 visible
+WORK15_QA_OK: two_requirements: cell 08 square
+WORK15_QA_OK: two_requirements: cell 09 visible
+WORK15_QA_OK: two_requirements: cell 09 square
+WORK15_QA_OK: two_requirements: cell 10 visible
+WORK15_QA_OK: two_requirements: cell 10 square
+WORK15_QA_OK: two_requirements: cell 11 visible
+WORK15_QA_OK: two_requirements: cell 11 square
+WORK15_QA_OK: two_requirements: cell 12 visible
+WORK15_QA_OK: two_requirements: cell 12 square
+WORK15_QA_OK: two_requirements: cell 13 visible
+WORK15_QA_OK: two_requirements: cell 13 square
+WORK15_QA_OK: two_requirements: cell 14 visible
+WORK15_QA_OK: two_requirements: cell 14 square
+WORK15_QA_OK: two_requirements: cell 15 visible
+WORK15_QA_OK: two_requirements: cell 15 square
+WORK15_QA_OK: two_requirements: cell 16 visible
+WORK15_QA_OK: two_requirements: cell 16 square
+WORK15_QA_OK: two_requirements: cell 17 visible
+WORK15_QA_OK: two_requirements: cell 17 square
+WORK15_QA_OK: two_requirements: cell 18 visible
+WORK15_QA_OK: two_requirements: cell 18 square
+WORK15_QA_OK: two_requirements: cell 19 visible
+WORK15_QA_OK: two_requirements: cell 19 square
+WORK15_QA_OK: two_requirements: cell 20 visible
+WORK15_QA_OK: two_requirements: cell 20 square
+WORK15_QA_OK: two_requirements: cell 21 visible
+WORK15_QA_OK: two_requirements: cell 21 square
+WORK15_QA_OK: two_requirements: cell 22 visible
+WORK15_QA_OK: two_requirements: cell 22 square
+WORK15_QA_OK: two_requirements: cell 23 visible
+WORK15_QA_OK: two_requirements: cell 23 square
+WORK15_QA_OK: two_requirements: cell 24 visible
+WORK15_QA_OK: two_requirements: cell 24 square
+WORK15_QA_OK: two_requirements: cell 25 visible
+WORK15_QA_OK: two_requirements: cell 25 square
+WORK15_QA_OK: two_requirements: cell 26 visible
+WORK15_QA_OK: two_requirements: cell 26 square
+WORK15_QA_OK: two_requirements: cell 27 visible
+WORK15_QA_OK: two_requirements: cell 27 square
+WORK15_QA_OK: two_requirements: cell 28 visible
+WORK15_QA_OK: two_requirements: cell 28 square
+WORK15_QA_OK: two_requirements: cell 29 visible
+WORK15_QA_OK: two_requirements: cell 29 square
+WORK15_QA_OK: two_requirements: cell 30 visible
+WORK15_QA_OK: two_requirements: cell 30 square
+WORK15_QA_OK: two_requirements: cell 31 visible
+WORK15_QA_OK: two_requirements: cell 31 square
+WORK15_QA_OK: two_requirements: cell 32 visible
+WORK15_QA_OK: two_requirements: cell 32 square
+WORK15_QA_OK: two_requirements: cell 33 visible
+WORK15_QA_OK: two_requirements: cell 33 square
+WORK15_QA_OK: two_requirements: cell 34 visible
+WORK15_QA_OK: two_requirements: cell 34 square
+WORK15_QA_OK: two_requirements: cell 35 visible
+WORK15_QA_OK: two_requirements: cell 35 square
+WORK15_QA_OK: two_requirements: cell 36 visible
+WORK15_QA_OK: two_requirements: cell 36 square
+WORK15_QA_OK: two_requirements: cell 37 visible
+WORK15_QA_OK: two_requirements: cell 37 square
+WORK15_QA_OK: two_requirements: cell 38 visible
+WORK15_QA_OK: two_requirements: cell 38 square
+WORK15_QA_OK: two_requirements: cell 39 visible
+WORK15_QA_OK: two_requirements: cell 39 square
+WORK15_QA_OK: two_requirements: cell 40 visible
+WORK15_QA_OK: two_requirements: cell 40 square
+WORK15_QA_OK: two_requirements: cell 41 visible
+WORK15_QA_OK: two_requirements: cell 41 square
+WORK15_QA_OK: two_requirements: cell 42 visible
+WORK15_QA_OK: two_requirements: cell 42 square
+WORK15_QA_OK: two_requirements: cell 43 visible
+WORK15_QA_OK: two_requirements: cell 43 square
+WORK15_QA_OK: two_requirements: cell 44 visible
+WORK15_QA_OK: two_requirements: cell 44 square
+WORK15_QA_OK: two_requirements: cell 45 visible
+WORK15_QA_OK: two_requirements: cell 45 square
+WORK15_QA_OK: two_requirements: cell 46 visible
+WORK15_QA_OK: two_requirements: cell 46 square
+WORK15_QA_OK: two_requirements: cell 47 visible
+WORK15_QA_OK: two_requirements: cell 47 square
+WORK15_QA_OK: two_requirements: board clear of orders_row
+WORK15_QA_OK: two_requirements: board clear of info_area
+WORK15_QA_OK: two_requirements: board clear of bottom_nav
+WORK15_QA_OK: two_requirements: board clear of hud
+WORK15_QA_OK: two_requirements: compact generator area
+WORK15_QA_OK: two_requirements: board width 590–620 px
+WORK15_QA_OK: two_requirements: no duplicate status text behind generator cards
+WORK15_QA_OK: screenshot 05_two_requirements
+WORK15_QA_OK: fragment source 05_two_requirements
+WORK15_QA_OK: fragment order_two_requirements_x3
+WORK15_QA_OK: filled board contains at least all 24 item definitions
+WORK15_QA_OK: screenshot 05b_filled_board
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: filled board visible item ratio 0.786
+WORK15_QA_OK: filled board item is not clipped
+WORK15_QA_OK: fragment source 05b_filled_board
+WORK15_QA_OK: fragment large_items_x4
+WORK15_QA_OK: compact_540x960: readable customer
+WORK15_QA_OK: compact_540x960: painted portrait replaces initials
+WORK15_QA_OK: compact_540x960: portrait clear of name and reward
+WORK15_QA_OK: compact_540x960: reward icons and values present
+WORK15_QA_OK: compact_540x960: requirement fits
+WORK15_QA_OK: compact_540x960: large requirement icon
+WORK15_QA_OK: compact_540x960: have/need visible
+WORK15_QA_OK: compact_540x960: readable customer
+WORK15_QA_OK: compact_540x960: painted portrait replaces initials
+WORK15_QA_OK: compact_540x960: portrait clear of name and reward
+WORK15_QA_OK: compact_540x960: reward icons and values present
+WORK15_QA_OK: compact_540x960: requirement fits
+WORK15_QA_OK: compact_540x960: large requirement icon
+WORK15_QA_OK: compact_540x960: have/need visible
+WORK15_QA_OK: compact_540x960: readable customer
+WORK15_QA_OK: compact_540x960: painted portrait replaces initials
+WORK15_QA_OK: compact_540x960: portrait clear of name and reward
+WORK15_QA_OK: compact_540x960: reward icons and values present
+WORK15_QA_OK: compact_540x960: requirement fits
+WORK15_QA_OK: compact_540x960: large requirement icon
+WORK15_QA_OK: compact_540x960: have/need visible
+WORK15_QA_OK: compact_540x960: requirement fits
+WORK15_QA_OK: compact_540x960: large requirement icon
+WORK15_QA_OK: compact_540x960: have/need visible
+WORK15_QA_OK: compact_540x960: three order cards
+WORK15_QA_OK: compact_540x960: all portrait card heights are 200 px
+WORK15_QA_OK: compact_540x960: board inside viewport
+WORK15_QA_OK: compact_540x960: 48 cells
+WORK15_QA_OK: compact_540x960: cell 00 visible
+WORK15_QA_OK: compact_540x960: cell 00 square
+WORK15_QA_OK: compact_540x960: cell 01 visible
+WORK15_QA_OK: compact_540x960: cell 01 square
+WORK15_QA_OK: compact_540x960: cell 02 visible
+WORK15_QA_OK: compact_540x960: cell 02 square
+WORK15_QA_OK: compact_540x960: cell 03 visible
+WORK15_QA_OK: compact_540x960: cell 03 square
+WORK15_QA_OK: compact_540x960: cell 04 visible
+WORK15_QA_OK: compact_540x960: cell 04 square
+WORK15_QA_OK: compact_540x960: cell 05 visible
+WORK15_QA_OK: compact_540x960: cell 05 square
+WORK15_QA_OK: compact_540x960: cell 06 visible
+WORK15_QA_OK: compact_540x960: cell 06 square
+WORK15_QA_OK: compact_540x960: cell 07 visible
+WORK15_QA_OK: compact_540x960: cell 07 square
+WORK15_QA_OK: compact_540x960: cell 08 visible
+WORK15_QA_OK: compact_540x960: cell 08 square
+WORK15_QA_OK: compact_540x960: cell 09 visible
+WORK15_QA_OK: compact_540x960: cell 09 square
+WORK15_QA_OK: compact_540x960: cell 10 visible
+WORK15_QA_OK: compact_540x960: cell 10 square
+WORK15_QA_OK: compact_540x960: cell 11 visible
+WORK15_QA_OK: compact_540x960: cell 11 square
+WORK15_QA_OK: compact_540x960: cell 12 visible
+WORK15_QA_OK: compact_540x960: cell 12 square
+WORK15_QA_OK: compact_540x960: cell 13 visible
+WORK15_QA_OK: compact_540x960: cell 13 square
+WORK15_QA_OK: compact_540x960: cell 14 visible
+WORK15_QA_OK: compact_540x960: cell 14 square
+WORK15_QA_OK: compact_540x960: cell 15 visible
+WORK15_QA_OK: compact_540x960: cell 15 square
+WORK15_QA_OK: compact_540x960: cell 16 visible
+WORK15_QA_OK: compact_540x960: cell 16 square
+WORK15_QA_OK: compact_540x960: cell 17 visible
+WORK15_QA_OK: compact_540x960: cell 17 square
+WORK15_QA_OK: compact_540x960: cell 18 visible
+WORK15_QA_OK: compact_540x960: cell 18 square
+WORK15_QA_OK: compact_540x960: cell 19 visible
+WORK15_QA_OK: compact_540x960: cell 19 square
+WORK15_QA_OK: compact_540x960: cell 20 visible
+WORK15_QA_OK: compact_540x960: cell 20 square
+WORK15_QA_OK: compact_540x960: cell 21 visible
+WORK15_QA_OK: compact_540x960: cell 21 square
+WORK15_QA_OK: compact_540x960: cell 22 visible
+WORK15_QA_OK: compact_540x960: cell 22 square
+WORK15_QA_OK: compact_540x960: cell 23 visible
+WORK15_QA_OK: compact_540x960: cell 23 square
+WORK15_QA_OK: compact_540x960: cell 24 visible
+WORK15_QA_OK: compact_540x960: cell 24 square
+WORK15_QA_OK: compact_540x960: cell 25 visible
+WORK15_QA_OK: compact_540x960: cell 25 square
+WORK15_QA_OK: compact_540x960: cell 26 visible
+WORK15_QA_OK: compact_540x960: cell 26 square
+WORK15_QA_OK: compact_540x960: cell 27 visible
+WORK15_QA_OK: compact_540x960: cell 27 square
+WORK15_QA_OK: compact_540x960: cell 28 visible
+WORK15_QA_OK: compact_540x960: cell 28 square
+WORK15_QA_OK: compact_540x960: cell 29 visible
+WORK15_QA_OK: compact_540x960: cell 29 square
+WORK15_QA_OK: compact_540x960: cell 30 visible
+WORK15_QA_OK: compact_540x960: cell 30 square
+WORK15_QA_OK: compact_540x960: cell 31 visible
+WORK15_QA_OK: compact_540x960: cell 31 square
+WORK15_QA_OK: compact_540x960: cell 32 visible
+WORK15_QA_OK: compact_540x960: cell 32 square
+WORK15_QA_OK: compact_540x960: cell 33 visible
+WORK15_QA_OK: compact_540x960: cell 33 square
+WORK15_QA_OK: compact_540x960: cell 34 visible
+WORK15_QA_OK: compact_540x960: cell 34 square
+WORK15_QA_OK: compact_540x960: cell 35 visible
+WORK15_QA_OK: compact_540x960: cell 35 square
+WORK15_QA_OK: compact_540x960: cell 36 visible
+WORK15_QA_OK: compact_540x960: cell 36 square
+WORK15_QA_OK: compact_540x960: cell 37 visible
+WORK15_QA_OK: compact_540x960: cell 37 square
+WORK15_QA_OK: compact_540x960: cell 38 visible
+WORK15_QA_OK: compact_540x960: cell 38 square
+WORK15_QA_OK: compact_540x960: cell 39 visible
+WORK15_QA_OK: compact_540x960: cell 39 square
+WORK15_QA_OK: compact_540x960: cell 40 visible
+WORK15_QA_OK: compact_540x960: cell 40 square
+WORK15_QA_OK: compact_540x960: cell 41 visible
+WORK15_QA_OK: compact_540x960: cell 41 square
+WORK15_QA_OK: compact_540x960: cell 42 visible
+WORK15_QA_OK: compact_540x960: cell 42 square
+WORK15_QA_OK: compact_540x960: cell 43 visible
+WORK15_QA_OK: compact_540x960: cell 43 square
+WORK15_QA_OK: compact_540x960: cell 44 visible
+WORK15_QA_OK: compact_540x960: cell 44 square
+WORK15_QA_OK: compact_540x960: cell 45 visible
+WORK15_QA_OK: compact_540x960: cell 45 square
+WORK15_QA_OK: compact_540x960: cell 46 visible
+WORK15_QA_OK: compact_540x960: cell 46 square
+WORK15_QA_OK: compact_540x960: cell 47 visible
+WORK15_QA_OK: compact_540x960: cell 47 square
+WORK15_QA_OK: compact_540x960: board clear of orders_row
+WORK15_QA_OK: compact_540x960: board clear of info_area
+WORK15_QA_OK: compact_540x960: board clear of bottom_nav
+WORK15_QA_OK: compact_540x960: board clear of hud
+WORK15_QA_OK: compact_540x960: compact generator area
+WORK15_QA_OK: compact_540x960: board width 590–620 px
+WORK15_QA_OK: compact_540x960: no duplicate status text behind generator cards
+WORK15_QA_OK: main 540x960 Мастерская normal: real frame captured
+WORK15_QA_OK: main 540x960 Мастерская normal: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Мастерская normal: visible icon/text gap 8.00 px
+WORK15_QA_OK: main 540x960 Мастерская normal: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Мастерская normal: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Мастерская pressed: real frame captured
+WORK15_QA_OK: main 540x960 Мастерская pressed: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Мастерская pressed: visible icon/text gap 8.00 px
+WORK15_QA_OK: main 540x960 Мастерская pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Мастерская pressed: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Мастерская disabled: real frame captured
+WORK15_QA_OK: main 540x960 Мастерская disabled: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Мастерская disabled: visible icon/text gap 8.00 px
+WORK15_QA_OK: main 540x960 Мастерская disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Мастерская disabled: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 normal: real frame captured
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 normal: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 normal: visible icon/text gap 8.50 px
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 normal: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 normal: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 pressed: real frame captured
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 pressed: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 pressed: visible icon/text gap 8.50 px
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 pressed: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 disabled: real frame captured
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 disabled: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 disabled: visible icon/text gap 8.50 px
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Инвентарь · 0/3 disabled: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Меню normal: real frame captured
+WORK15_QA_OK: main 540x960 Меню normal: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Меню normal: visible icon/text gap 14.50 px
+WORK15_QA_OK: main 540x960 Меню normal: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Меню normal: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Меню pressed: real frame captured
+WORK15_QA_OK: main 540x960 Меню pressed: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Меню pressed: visible icon/text gap 14.50 px
+WORK15_QA_OK: main 540x960 Меню pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Меню pressed: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Меню disabled: real frame captured
+WORK15_QA_OK: main 540x960 Меню disabled: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Меню disabled: visible icon/text gap 14.50 px
+WORK15_QA_OK: main 540x960 Меню disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Меню disabled: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать normal: real frame captured
+WORK15_QA_OK: main 540x960 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать normal: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 540x960 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать pressed: real frame captured
+WORK15_QA_OK: main 540x960 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать pressed: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 540x960 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать disabled: real frame captured
+WORK15_QA_OK: main 540x960 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать disabled: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 540x960 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать normal: real frame captured
+WORK15_QA_OK: main 540x960 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать normal: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 540x960 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать pressed: real frame captured
+WORK15_QA_OK: main 540x960 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать pressed: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 540x960 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать disabled: real frame captured
+WORK15_QA_OK: main 540x960 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать disabled: visible icon/text gap 54.00 px
+WORK15_QA_OK: main 540x960 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать normal: real frame captured
+WORK15_QA_OK: main 540x960 Выдать normal: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать normal: visible icon/text gap 54.50 px
+WORK15_QA_OK: main 540x960 Выдать normal: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать normal: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать pressed: real frame captured
+WORK15_QA_OK: main 540x960 Выдать pressed: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать pressed: visible icon/text gap 54.50 px
+WORK15_QA_OK: main 540x960 Выдать pressed: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать pressed: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 Выдать disabled: real frame captured
+WORK15_QA_OK: main 540x960 Выдать disabled: icon is not a centered overlay
+WORK15_QA_OK: main 540x960 Выдать disabled: visible icon/text gap 54.50 px
+WORK15_QA_OK: main 540x960 Выдать disabled: icon and complete text inside hit area
+WORK15_QA_OK: main 540x960 Выдать disabled: button size and hit area unchanged
+WORK15_QA_OK: main 540x960 nav 0: separate controls
+WORK15_QA_OK: main 540x960 nav 0: visible icon/text vertical gap
+WORK15_QA_OK: main 540x960 nav 0: content inside button
+WORK15_QA_OK: main 540x960 nav 1: separate controls
+WORK15_QA_OK: main 540x960 nav 1: visible icon/text vertical gap
+WORK15_QA_OK: main 540x960 nav 1: content inside button
+WORK15_QA_OK: main 540x960 nav 1: no icon/icon overlap
+WORK15_QA_OK: main 540x960 nav 2: separate controls
+WORK15_QA_OK: main 540x960 nav 2: visible icon/text vertical gap
+WORK15_QA_OK: main 540x960 nav 2: content inside button
+WORK15_QA_OK: main 540x960 nav 2: no icon/icon overlap
+WORK15_QA_OK: main 540x960 nav 2: no icon/icon overlap
+WORK15_QA_OK: main 540x960 nav 3: separate controls
+WORK15_QA_OK: main 540x960 nav 3: visible icon/text vertical gap
+WORK15_QA_OK: main 540x960 nav 3: content inside button
+WORK15_QA_OK: main 540x960 nav 3: no icon/icon overlap
+WORK15_QA_OK: main 540x960 nav 3: no icon/icon overlap
+WORK15_QA_OK: main 540x960 nav 3: no icon/icon overlap
+WORK15_QA_OK: screenshot 12_compact_540x960
+WORK15_QA_OK: inventory starts at 0/3
+WORK15_QA_OK: screenshot 13_inventory_empty
+WORK15_QA_OK: move to inventory 0
+WORK15_QA_OK: move to inventory 1
+WORK15_QA_OK: move to inventory 2
+WORK15_QA_OK: inventory full at 3/3
+WORK15_QA_OK: screenshot 06_inventory_close
+WORK15_QA_OK: inventory close 720x1280: shared close component
+WORK15_QA_OK: inventory close 720x1280: visible pixel center matches button (0.062 px)
+WORK15_QA_OK: inventory close 720x1280: pressed visible pixel center matches button
+WORK15_QA_OK: inventory close 720x1280: normal/pressed icon does not move
+WORK15_QA_OK: fragment source 06_inventory_close
+WORK15_QA_OK: fragment close_inventory_x4
+WORK15_QA_OK: settings dialog visible
+WORK15_QA_OK: screenshot 07_settings
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда normal: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда normal: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда normal: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда normal: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда normal: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда pressed: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда pressed: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда pressed: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда pressed: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда disabled: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда disabled: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда disabled: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Ежедневная награда disabled: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ normal: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ normal: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ normal: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ normal: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ normal: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ pressed: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ pressed: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ pressed: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ pressed: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ disabled: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ disabled: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ disabled: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Бесплатные монеты · ▶ disabled: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение normal: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение normal: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение normal: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение normal: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение normal: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение pressed: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение pressed: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение pressed: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение pressed: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение disabled: real frame captured
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение disabled: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение disabled: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 720x1280 Облачное сохранение disabled: button size and hit area unchanged
+WORK15_QA_OK: fragment source 07_settings
+WORK15_QA_OK: fragment settings_icon_buttons_x3
+WORK15_QA_OK: settings close 720x1280: shared close component
+WORK15_QA_OK: settings close 720x1280: visible pixel center matches button (0.062 px)
+WORK15_QA_OK: settings close 720x1280: pressed visible pixel center matches button
+WORK15_QA_OK: settings close 720x1280: normal/pressed icon does not move
+WORK15_QA_OK: fragment source 07_settings
+WORK15_QA_OK: fragment close_settings_x4
+WORK15_QA_OK: screenshot 07_settings_540x960
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда normal: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда normal: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда normal: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда normal: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда normal: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда pressed: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда pressed: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда pressed: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда pressed: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда disabled: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда disabled: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда disabled: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Ежедневная награда disabled: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ normal: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ normal: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ normal: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ normal: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ normal: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ pressed: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ pressed: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ pressed: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ pressed: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ disabled: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ disabled: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ disabled: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Бесплатные монеты · ▶ disabled: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение normal: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение normal: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение normal: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение normal: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение normal: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение pressed: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение pressed: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение pressed: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение pressed: button size and hit area unchanged
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение disabled: real frame captured
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение disabled: icon is not a centered overlay
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение disabled: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings unavailable 540x960 Облачное сохранение disabled: button size and hit area unchanged
+WORK15_QA_OK: settings with available mock ads visible
+WORK15_QA_OK: screenshot 07b_settings_ads_available
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда normal: real frame captured
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда normal: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда normal: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда normal: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда normal: button size and hit area unchanged
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда pressed: real frame captured
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда pressed: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда pressed: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда pressed: button size and hit area unchanged
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда disabled: real frame captured
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда disabled: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда disabled: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Ежедневная награда disabled: button size and hit area unchanged
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ normal: real frame captured
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ normal: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ normal: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ normal: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ normal: button size and hit area unchanged
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ pressed: real frame captured
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ pressed: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ pressed: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ pressed: button size and hit area unchanged
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ disabled: real frame captured
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ disabled: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ disabled: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Бесплатные монеты · ▶ disabled: button size and hit area unchanged
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение normal: real frame captured
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение normal: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение normal: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение normal: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение normal: button size and hit area unchanged
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение pressed: real frame captured
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение pressed: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение pressed: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение pressed: button size and hit area unchanged
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение disabled: real frame captured
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение disabled: icon is not a centered overlay
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение disabled: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings available 720x1280 Облачное сохранение disabled: button size and hit area unchanged
+WORK15_QA_OK: screenshot 07b_settings_ads_available_540x960
+WORK15_QA_OK: settings available 540x960 Ежедневная награда normal: real frame captured
+WORK15_QA_OK: settings available 540x960 Ежедневная награда normal: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Ежедневная награда normal: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings available 540x960 Ежедневная награда normal: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Ежедневная награда normal: button size and hit area unchanged
+WORK15_QA_OK: settings available 540x960 Ежедневная награда pressed: real frame captured
+WORK15_QA_OK: settings available 540x960 Ежедневная награда pressed: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Ежедневная награда pressed: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings available 540x960 Ежедневная награда pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Ежедневная награда pressed: button size and hit area unchanged
+WORK15_QA_OK: settings available 540x960 Ежедневная награда disabled: real frame captured
+WORK15_QA_OK: settings available 540x960 Ежедневная награда disabled: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Ежедневная награда disabled: visible icon/text gap 106.00 px
+WORK15_QA_OK: settings available 540x960 Ежедневная награда disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Ежедневная награда disabled: button size and hit area unchanged
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ normal: real frame captured
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ normal: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ normal: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ normal: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ normal: button size and hit area unchanged
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ pressed: real frame captured
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ pressed: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ pressed: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ pressed: button size and hit area unchanged
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ disabled: real frame captured
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ disabled: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ disabled: visible icon/text gap 90.50 px
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Бесплатные монеты · ▶ disabled: button size and hit area unchanged
+WORK15_QA_OK: settings available 540x960 Облачное сохранение normal: real frame captured
+WORK15_QA_OK: settings available 540x960 Облачное сохранение normal: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Облачное сохранение normal: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings available 540x960 Облачное сохранение normal: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Облачное сохранение normal: button size and hit area unchanged
+WORK15_QA_OK: settings available 540x960 Облачное сохранение pressed: real frame captured
+WORK15_QA_OK: settings available 540x960 Облачное сохранение pressed: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Облачное сохранение pressed: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings available 540x960 Облачное сохранение pressed: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Облачное сохранение pressed: button size and hit area unchanged
+WORK15_QA_OK: settings available 540x960 Облачное сохранение disabled: real frame captured
+WORK15_QA_OK: settings available 540x960 Облачное сохранение disabled: icon is not a centered overlay
+WORK15_QA_OK: settings available 540x960 Облачное сохранение disabled: visible icon/text gap 101.00 px
+WORK15_QA_OK: settings available 540x960 Облачное сохранение disabled: icon and complete text inside hit area
+WORK15_QA_OK: settings available 540x960 Облачное сохранение disabled: button size and hit area unchanged
+WORK15_QA_OK: screenshot 07c_cloud_panel
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако normal: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако normal: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако normal: visible icon/text gap 182.50 px
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако normal: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако normal: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако pressed: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако pressed: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако pressed: visible icon/text gap 182.50 px
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако pressed: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако pressed: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако disabled: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако disabled: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако disabled: visible icon/text gap 182.50 px
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако disabled: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Проверить облако disabled: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако normal: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако normal: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако normal: visible icon/text gap 171.00 px
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако normal: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако normal: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако pressed: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако pressed: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако pressed: visible icon/text gap 171.00 px
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако pressed: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако pressed: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако disabled: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако disabled: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако disabled: visible icon/text gap 171.00 px
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако disabled: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Сохранить в облако disabled: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака normal: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака normal: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака normal: visible icon/text gap 167.00 px
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака normal: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака normal: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака pressed: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака pressed: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака pressed: visible icon/text gap 167.00 px
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака pressed: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака pressed: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака disabled: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака disabled: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака disabled: visible icon/text gap 167.00 px
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака disabled: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Загрузить из облака disabled: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Назад normal: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Назад normal: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Назад normal: visible icon/text gap 266.50 px
+WORK15_QA_OK: cloud panel 720x1280 Назад normal: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Назад normal: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Назад pressed: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Назад pressed: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Назад pressed: visible icon/text gap 266.50 px
+WORK15_QA_OK: cloud panel 720x1280 Назад pressed: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Назад pressed: button size and hit area unchanged
+WORK15_QA_OK: cloud panel 720x1280 Назад disabled: real frame captured
+WORK15_QA_OK: cloud panel 720x1280 Назад disabled: icon is not a centered overlay
+WORK15_QA_OK: cloud panel 720x1280 Назад disabled: visible icon/text gap 266.50 px
+WORK15_QA_OK: cloud panel 720x1280 Назад disabled: icon and complete text inside hit area
+WORK15_QA_OK: cloud panel 720x1280 Назад disabled: button size and hit area unchanged
+WORK15_QA_OK: daily reward shows seven days
+WORK15_QA_OK: screenshot 08_daily_reward
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет normal: real frame captured
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет normal: icon is not a centered overlay
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет normal: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет normal: icon and complete text inside hit area
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет normal: button size and hit area unchanged
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет pressed: real frame captured
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет pressed: icon is not a centered overlay
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет pressed: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет pressed: icon and complete text inside hit area
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет pressed: button size and hit area unchanged
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет disabled: real frame captured
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет disabled: icon is not a centered overlay
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет disabled: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет disabled: icon and complete text inside hit area
+WORK15_QA_OK: daily available 720x1280 Забрать · 50 монет disabled: button size and hit area unchanged
+WORK15_QA_OK: daily available 720x1280 Назад normal: real frame captured
+WORK15_QA_OK: daily available 720x1280 Назад normal: icon is not a centered overlay
+WORK15_QA_OK: daily available 720x1280 Назад normal: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily available 720x1280 Назад normal: icon and complete text inside hit area
+WORK15_QA_OK: daily available 720x1280 Назад normal: button size and hit area unchanged
+WORK15_QA_OK: daily available 720x1280 Назад pressed: real frame captured
+WORK15_QA_OK: daily available 720x1280 Назад pressed: icon is not a centered overlay
+WORK15_QA_OK: daily available 720x1280 Назад pressed: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily available 720x1280 Назад pressed: icon and complete text inside hit area
+WORK15_QA_OK: daily available 720x1280 Назад pressed: button size and hit area unchanged
+WORK15_QA_OK: daily available 720x1280 Назад disabled: real frame captured
+WORK15_QA_OK: daily available 720x1280 Назад disabled: icon is not a centered overlay
+WORK15_QA_OK: daily available 720x1280 Назад disabled: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily available 720x1280 Назад disabled: icon and complete text inside hit area
+WORK15_QA_OK: daily available 720x1280 Назад disabled: button size and hit area unchanged
+WORK15_QA_OK: fragment source 08_daily_reward
+WORK15_QA_OK: fragment daily_claim_x3
+WORK15_QA_OK: fragment source 08_daily_reward
+WORK15_QA_OK: fragment daily_back_x3
+WORK15_QA_OK: daily close 720x1280: shared close component
+WORK15_QA_OK: daily close 720x1280: visible pixel center matches button (0.062 px)
+WORK15_QA_OK: daily close 720x1280: pressed visible pixel center matches button
+WORK15_QA_OK: daily close 720x1280: normal/pressed icon does not move
+WORK15_QA_OK: fragment source 08_daily_reward
+WORK15_QA_OK: fragment close_daily_x4
+WORK15_QA_OK: screenshot 08_daily_reward_540x960
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет normal: real frame captured
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет normal: icon is not a centered overlay
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет normal: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет normal: icon and complete text inside hit area
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет normal: button size and hit area unchanged
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет pressed: real frame captured
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет pressed: icon is not a centered overlay
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет pressed: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет pressed: icon and complete text inside hit area
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет pressed: button size and hit area unchanged
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет disabled: real frame captured
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет disabled: icon is not a centered overlay
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет disabled: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет disabled: icon and complete text inside hit area
+WORK15_QA_OK: daily available 540x960 Забрать · 50 монет disabled: button size and hit area unchanged
+WORK15_QA_OK: daily available 540x960 Назад normal: real frame captured
+WORK15_QA_OK: daily available 540x960 Назад normal: icon is not a centered overlay
+WORK15_QA_OK: daily available 540x960 Назад normal: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily available 540x960 Назад normal: icon and complete text inside hit area
+WORK15_QA_OK: daily available 540x960 Назад normal: button size and hit area unchanged
+WORK15_QA_OK: daily available 540x960 Назад pressed: real frame captured
+WORK15_QA_OK: daily available 540x960 Назад pressed: icon is not a centered overlay
+WORK15_QA_OK: daily available 540x960 Назад pressed: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily available 540x960 Назад pressed: icon and complete text inside hit area
+WORK15_QA_OK: daily available 540x960 Назад pressed: button size and hit area unchanged
+WORK15_QA_OK: daily available 540x960 Назад disabled: real frame captured
+WORK15_QA_OK: daily available 540x960 Назад disabled: icon is not a centered overlay
+WORK15_QA_OK: daily available 540x960 Назад disabled: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily available 540x960 Назад disabled: icon and complete text inside hit area
+WORK15_QA_OK: daily available 540x960 Назад disabled: button size and hit area unchanged
+WORK15_QA_OK: daily reward claimed once for disabled render
+WORK15_QA_OK: daily claim disabled after claim
+WORK15_QA_OK: screenshot 08b_daily_reward_claimed
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет normal: real frame captured
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет normal: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет normal: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет normal: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет normal: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет pressed: real frame captured
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет pressed: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет pressed: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет pressed: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет pressed: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет disabled: real frame captured
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет disabled: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет disabled: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет disabled: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 720x1280 Забрать · 50 монет disabled: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 720x1280 Назад normal: real frame captured
+WORK15_QA_OK: daily claimed 720x1280 Назад normal: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 720x1280 Назад normal: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily claimed 720x1280 Назад normal: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 720x1280 Назад normal: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 720x1280 Назад pressed: real frame captured
+WORK15_QA_OK: daily claimed 720x1280 Назад pressed: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 720x1280 Назад pressed: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily claimed 720x1280 Назад pressed: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 720x1280 Назад pressed: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 720x1280 Назад disabled: real frame captured
+WORK15_QA_OK: daily claimed 720x1280 Назад disabled: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 720x1280 Назад disabled: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily claimed 720x1280 Назад disabled: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 720x1280 Назад disabled: button size and hit area unchanged
+WORK15_QA_OK: fragment source 08b_daily_reward_claimed
+WORK15_QA_OK: fragment daily_claimed_x3
+WORK15_QA_OK: screenshot 08b_daily_reward_claimed_540x960
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет normal: real frame captured
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет normal: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет normal: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет normal: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет normal: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет pressed: real frame captured
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет pressed: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет pressed: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет pressed: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет pressed: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет disabled: real frame captured
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет disabled: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет disabled: visible icon/text gap 173.50 px
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет disabled: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 540x960 Забрать · 50 монет disabled: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 540x960 Назад normal: real frame captured
+WORK15_QA_OK: daily claimed 540x960 Назад normal: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 540x960 Назад normal: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily claimed 540x960 Назад normal: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 540x960 Назад normal: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 540x960 Назад pressed: real frame captured
+WORK15_QA_OK: daily claimed 540x960 Назад pressed: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 540x960 Назад pressed: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily claimed 540x960 Назад pressed: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 540x960 Назад pressed: button size and hit area unchanged
+WORK15_QA_OK: daily claimed 540x960 Назад disabled: real frame captured
+WORK15_QA_OK: daily claimed 540x960 Назад disabled: icon is not a centered overlay
+WORK15_QA_OK: daily claimed 540x960 Назад disabled: visible icon/text gap 252.50 px
+WORK15_QA_OK: daily claimed 540x960 Назад disabled: icon and complete text inside hit area
+WORK15_QA_OK: daily claimed 540x960 Назад disabled: button size and hit area unchanged
+WORK15_QA_OK: workshop repair card visible
+WORK15_QA_OK: screenshot 11_workshop_repair
+WORK15_QA_OK: repair available 720x1280 К полю normal: real frame captured
+WORK15_QA_OK: repair available 720x1280 К полю normal: icon is not a centered overlay
+WORK15_QA_OK: repair available 720x1280 К полю normal: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair available 720x1280 К полю normal: icon and complete text inside hit area
+WORK15_QA_OK: repair available 720x1280 К полю normal: button size and hit area unchanged
+WORK15_QA_OK: repair available 720x1280 К полю pressed: real frame captured
+WORK15_QA_OK: repair available 720x1280 К полю pressed: icon is not a centered overlay
+WORK15_QA_OK: repair available 720x1280 К полю pressed: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair available 720x1280 К полю pressed: icon and complete text inside hit area
+WORK15_QA_OK: repair available 720x1280 К полю pressed: button size and hit area unchanged
+WORK15_QA_OK: repair available 720x1280 К полю disabled: real frame captured
+WORK15_QA_OK: repair available 720x1280 К полю disabled: icon is not a centered overlay
+WORK15_QA_OK: repair available 720x1280 К полю disabled: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair available 720x1280 К полю disabled: icon and complete text inside hit area
+WORK15_QA_OK: repair available 720x1280 К полю disabled: button size and hit area unchanged
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 normal: real frame captured
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 normal: icon is not a centered overlay
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 normal: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 normal: icon and complete text inside hit area
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 normal: button size and hit area unchanged
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 pressed: real frame captured
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 pressed: icon is not a centered overlay
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 pressed: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 pressed: icon and complete text inside hit area
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 pressed: button size and hit area unchanged
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 disabled: real frame captured
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 disabled: icon is not a centered overlay
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 disabled: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 disabled: icon and complete text inside hit area
+WORK15_QA_OK: repair available 720x1280 Отремонтировать · 1 disabled: button size and hit area unchanged
+WORK15_QA_OK: repair available 720x1280 nav 0: separate controls
+WORK15_QA_OK: repair available 720x1280 nav 0: visible icon/text vertical gap
+WORK15_QA_OK: repair available 720x1280 nav 0: content inside button
+WORK15_QA_OK: repair available 720x1280 nav 1: separate controls
+WORK15_QA_OK: repair available 720x1280 nav 1: visible icon/text vertical gap
+WORK15_QA_OK: repair available 720x1280 nav 1: content inside button
+WORK15_QA_OK: repair available 720x1280 nav 1: no icon/icon overlap
+WORK15_QA_OK: repair available 720x1280 nav 2: separate controls
+WORK15_QA_OK: repair available 720x1280 nav 2: visible icon/text vertical gap
+WORK15_QA_OK: repair available 720x1280 nav 2: content inside button
+WORK15_QA_OK: repair available 720x1280 nav 2: no icon/icon overlap
+WORK15_QA_OK: repair available 720x1280 nav 2: no icon/icon overlap
+WORK15_QA_OK: repair available 720x1280 nav 3: separate controls
+WORK15_QA_OK: repair available 720x1280 nav 3: visible icon/text vertical gap
+WORK15_QA_OK: repair available 720x1280 nav 3: content inside button
+WORK15_QA_OK: repair available 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: repair available 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: repair available 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: repair normal/pressed preserve button, card and navigation geometry
+WORK15_QA_OK: fragment source 11_workshop_repair
+WORK15_QA_OK: fragment repair_available_x4
+WORK15_QA_OK: fragment source 11_workshop_repair
+WORK15_QA_OK: fragment repair_back_x4
+WORK15_QA_OK: repair 540x960 keeps logical button size
+WORK15_QA_OK: screenshot 14_repair_540x960
+WORK15_QA_OK: repair available 540x960 К полю normal: real frame captured
+WORK15_QA_OK: repair available 540x960 К полю normal: icon is not a centered overlay
+WORK15_QA_OK: repair available 540x960 К полю normal: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair available 540x960 К полю normal: icon and complete text inside hit area
+WORK15_QA_OK: repair available 540x960 К полю normal: button size and hit area unchanged
+WORK15_QA_OK: repair available 540x960 К полю pressed: real frame captured
+WORK15_QA_OK: repair available 540x960 К полю pressed: icon is not a centered overlay
+WORK15_QA_OK: repair available 540x960 К полю pressed: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair available 540x960 К полю pressed: icon and complete text inside hit area
+WORK15_QA_OK: repair available 540x960 К полю pressed: button size and hit area unchanged
+WORK15_QA_OK: repair available 540x960 К полю disabled: real frame captured
+WORK15_QA_OK: repair available 540x960 К полю disabled: icon is not a centered overlay
+WORK15_QA_OK: repair available 540x960 К полю disabled: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair available 540x960 К полю disabled: icon and complete text inside hit area
+WORK15_QA_OK: repair available 540x960 К полю disabled: button size and hit area unchanged
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 normal: real frame captured
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 normal: icon is not a centered overlay
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 normal: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 normal: icon and complete text inside hit area
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 normal: button size and hit area unchanged
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 pressed: real frame captured
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 pressed: icon is not a centered overlay
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 pressed: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 pressed: icon and complete text inside hit area
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 pressed: button size and hit area unchanged
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 disabled: real frame captured
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 disabled: icon is not a centered overlay
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 disabled: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 disabled: icon and complete text inside hit area
+WORK15_QA_OK: repair available 540x960 Отремонтировать · 1 disabled: button size and hit area unchanged
+WORK15_QA_OK: repair available 540x960 nav 0: separate controls
+WORK15_QA_OK: repair available 540x960 nav 0: visible icon/text vertical gap
+WORK15_QA_OK: repair available 540x960 nav 0: content inside button
+WORK15_QA_OK: repair available 540x960 nav 1: separate controls
+WORK15_QA_OK: repair available 540x960 nav 1: visible icon/text vertical gap
+WORK15_QA_OK: repair available 540x960 nav 1: content inside button
+WORK15_QA_OK: repair available 540x960 nav 1: no icon/icon overlap
+WORK15_QA_OK: repair available 540x960 nav 2: separate controls
+WORK15_QA_OK: repair available 540x960 nav 2: visible icon/text vertical gap
+WORK15_QA_OK: repair available 540x960 nav 2: content inside button
+WORK15_QA_OK: repair available 540x960 nav 2: no icon/icon overlap
+WORK15_QA_OK: repair available 540x960 nav 2: no icon/icon overlap
+WORK15_QA_OK: repair available 540x960 nav 3: separate controls
+WORK15_QA_OK: repair available 540x960 nav 3: visible icon/text vertical gap
+WORK15_QA_OK: repair available 540x960 nav 3: content inside button
+WORK15_QA_OK: repair available 540x960 nav 3: no icon/icon overlap
+WORK15_QA_OK: repair available 540x960 nav 3: no icon/icon overlap
+WORK15_QA_OK: repair available 540x960 nav 3: no icon/icon overlap
+WORK15_QA_OK: fragment source 14_repair_540x960
+WORK15_QA_OK: fragment repair_540x960_x5
+WORK15_QA_OK: repair disabled state rendered
+WORK15_QA_OK: screenshot 14_repair_disabled
+WORK15_QA_OK: repair disabled 720x1280 К полю normal: real frame captured
+WORK15_QA_OK: repair disabled 720x1280 К полю normal: icon is not a centered overlay
+WORK15_QA_OK: repair disabled 720x1280 К полю normal: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair disabled 720x1280 К полю normal: icon and complete text inside hit area
+WORK15_QA_OK: repair disabled 720x1280 К полю normal: button size and hit area unchanged
+WORK15_QA_OK: repair disabled 720x1280 К полю pressed: real frame captured
+WORK15_QA_OK: repair disabled 720x1280 К полю pressed: icon is not a centered overlay
+WORK15_QA_OK: repair disabled 720x1280 К полю pressed: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair disabled 720x1280 К полю pressed: icon and complete text inside hit area
+WORK15_QA_OK: repair disabled 720x1280 К полю pressed: button size and hit area unchanged
+WORK15_QA_OK: repair disabled 720x1280 К полю disabled: real frame captured
+WORK15_QA_OK: repair disabled 720x1280 К полю disabled: icon is not a centered overlay
+WORK15_QA_OK: repair disabled 720x1280 К полю disabled: visible icon/text gap 24.00 px
+WORK15_QA_OK: repair disabled 720x1280 К полю disabled: icon and complete text inside hit area
+WORK15_QA_OK: repair disabled 720x1280 К полю disabled: button size and hit area unchanged
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 normal: real frame captured
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 normal: icon is not a centered overlay
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 normal: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 normal: icon and complete text inside hit area
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 normal: button size and hit area unchanged
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 pressed: real frame captured
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 pressed: icon is not a centered overlay
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 pressed: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 pressed: icon and complete text inside hit area
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 pressed: button size and hit area unchanged
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 disabled: real frame captured
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 disabled: icon is not a centered overlay
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 disabled: visible icon/text gap 173.50 px
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 disabled: icon and complete text inside hit area
+WORK15_QA_OK: repair disabled 720x1280 Отремонтировать · 1 disabled: button size and hit area unchanged
+WORK15_QA_OK: fragment source 14_repair_disabled
+WORK15_QA_OK: fragment repair_disabled_x4
+WORK15_QA_OK: repair disabled keeps available button size and hit area
+WORK15_QA_OK: repair disabled states preserve surrounding panel geometry
+WORK15_QA_OK: all existing repairs completed for decor preview
+WORK15_QA_OK: room preview width unchanged after repairs
+WORK15_QA_OK: decor screen shows existing variants
+WORK15_QA_OK: screenshot 12_decor
+WORK15_QA_OK: decor 720x1280 К комнате normal: real frame captured
+WORK15_QA_OK: decor 720x1280 К комнате normal: icon is not a centered overlay
+WORK15_QA_OK: decor 720x1280 К комнате normal: visible icon/text gap 8.00 px
+WORK15_QA_OK: decor 720x1280 К комнате normal: icon and complete text inside hit area
+WORK15_QA_OK: decor 720x1280 К комнате normal: button size and hit area unchanged
+WORK15_QA_OK: decor 720x1280 К комнате pressed: real frame captured
+WORK15_QA_OK: decor 720x1280 К комнате pressed: icon is not a centered overlay
+WORK15_QA_OK: decor 720x1280 К комнате pressed: visible icon/text gap 8.00 px
+WORK15_QA_OK: decor 720x1280 К комнате pressed: icon and complete text inside hit area
+WORK15_QA_OK: decor 720x1280 К комнате pressed: button size and hit area unchanged
+WORK15_QA_OK: decor 720x1280 К комнате disabled: real frame captured
+WORK15_QA_OK: decor 720x1280 К комнате disabled: icon is not a centered overlay
+WORK15_QA_OK: decor 720x1280 К комнате disabled: visible icon/text gap 8.00 px
+WORK15_QA_OK: decor 720x1280 К комнате disabled: icon and complete text inside hit area
+WORK15_QA_OK: decor 720x1280 К комнате disabled: button size and hit area unchanged
+WORK15_QA_OK: decor 720x1280 nav 0: separate controls
+WORK15_QA_OK: decor 720x1280 nav 0: visible icon/text vertical gap
+WORK15_QA_OK: decor 720x1280 nav 0: content inside button
+WORK15_QA_OK: decor 720x1280 nav 1: separate controls
+WORK15_QA_OK: decor 720x1280 nav 1: visible icon/text vertical gap
+WORK15_QA_OK: decor 720x1280 nav 1: content inside button
+WORK15_QA_OK: decor 720x1280 nav 1: no icon/icon overlap
+WORK15_QA_OK: decor 720x1280 nav 2: separate controls
+WORK15_QA_OK: decor 720x1280 nav 2: visible icon/text vertical gap
+WORK15_QA_OK: decor 720x1280 nav 2: content inside button
+WORK15_QA_OK: decor 720x1280 nav 2: no icon/icon overlap
+WORK15_QA_OK: decor 720x1280 nav 2: no icon/icon overlap
+WORK15_QA_OK: decor 720x1280 nav 3: separate controls
+WORK15_QA_OK: decor 720x1280 nav 3: visible icon/text vertical gap
+WORK15_QA_OK: decor 720x1280 nav 3: content inside button
+WORK15_QA_OK: decor 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: decor 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: decor 720x1280 nav 3: no icon/icon overlap
+WORK15_QA_OK: fragment source 12_decor
+WORK15_QA_OK: fragment decor_back_x4
+WORK15_QA_OK: screenshot 12_decor_540x960
+WORK15_QA_OK: decor 540x960 К комнате normal: real frame captured
+WORK15_QA_OK: decor 540x960 К комнате normal: icon is not a centered overlay
+WORK15_QA_OK: decor 540x960 К комнате normal: visible icon/text gap 8.00 px
+WORK15_QA_OK: decor 540x960 К комнате normal: icon and complete text inside hit area
+WORK15_QA_OK: decor 540x960 К комнате normal: button size and hit area unchanged
+WORK15_QA_OK: decor 540x960 К комнате pressed: real frame captured
+WORK15_QA_OK: decor 540x960 К комнате pressed: icon is not a centered overlay
+WORK15_QA_OK: decor 540x960 К комнате pressed: visible icon/text gap 8.00 px
+WORK15_QA_OK: decor 540x960 К комнате pressed: icon and complete text inside hit area
+WORK15_QA_OK: decor 540x960 К комнате pressed: button size and hit area unchanged
+WORK15_QA_OK: decor 540x960 К комнате disabled: real frame captured
+WORK15_QA_OK: decor 540x960 К комнате disabled: icon is not a centered overlay
+WORK15_QA_OK: decor 540x960 К комнате disabled: visible icon/text gap 8.00 px
+WORK15_QA_OK: decor 540x960 К комнате disabled: icon and complete text inside hit area
+WORK15_QA_OK: decor 540x960 К комнате disabled: button size and hit area unchanged
+WORK15_QA_OK: decor 540x960 nav 0: separate controls
+WORK15_QA_OK: decor 540x960 nav 0: visible icon/text vertical gap
+WORK15_QA_OK: decor 540x960 nav 0: content inside button
+WORK15_QA_OK: decor 540x960 nav 1: separate controls
+WORK15_QA_OK: decor 540x960 nav 1: visible icon/text vertical gap
+WORK15_QA_OK: decor 540x960 nav 1: content inside button
+WORK15_QA_OK: decor 540x960 nav 1: no icon/icon overlap
+WORK15_QA_OK: decor 540x960 nav 2: separate controls
+WORK15_QA_OK: decor 540x960 nav 2: visible icon/text vertical gap
+WORK15_QA_OK: decor 540x960 nav 2: content inside button
+WORK15_QA_OK: decor 540x960 nav 2: no icon/icon overlap
+WORK15_QA_OK: decor 540x960 nav 2: no icon/icon overlap
+WORK15_QA_OK: decor 540x960 nav 3: separate controls
+WORK15_QA_OK: decor 540x960 nav 3: visible icon/text vertical gap
+WORK15_QA_OK: decor 540x960 nav 3: content inside button
+WORK15_QA_OK: decor 540x960 nav 3: no icon/icon overlap
+WORK15_QA_OK: decor 540x960 nav 3: no icon/icon overlap
+WORK15_QA_OK: decor 540x960 nav 3: no icon/icon overlap
+WORK15_QA_FIRST: 2234 checks, 0 failures

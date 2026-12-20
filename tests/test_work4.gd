@@ -97,8 +97,9 @@ func _test_work4_portrait_and_interactions() -> void:
                 _check_snapshot(initial, _snapshot(ui), "open %d" % iteration)
                 var panel: Control = ui.get("item_info_panel")
                 check(panel.is_visible_in_tree(), "open %d: подсказка видима" % iteration)
-                check(_rect_same(panel.get_global_rect(), (ui.get("info_area") as Control).get_global_rect()),
-                        "open %d: панель занимает только зарезервированную область" % iteration)
+                check(_rect_inside(panel.get_global_rect(), (ui.get("safe_area") as Control).get_global_rect()) \
+                                and not panel.get_global_rect().intersects((ui.get("bottom_nav") as Control).get_global_rect()),
+                        "open %d: всплывающая панель выше навигации и не меняет поле" % iteration)
                 ui.call("close_item_info")
                 await _frames(3)
                 _check_snapshot(initial, _snapshot(ui), "close %d" % iteration)

@@ -1,0 +1,1115 @@
+{
+	"checks": [
+		{
+			"check": "story complete with pointer 31",
+			"ok": true
+		},
+		{
+			"check": "story rewards remain 6555/1529",
+			"ok": true
+		},
+		{
+			"check": "repeat window appears immediately after story_30",
+			"ok": true
+		},
+		{
+			"check": "story completion message does not block repeats",
+			"ok": true
+		},
+		{
+			"check": "after_story: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "after_story: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "after_story: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "after_story: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "after_story: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "after_story: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "after_story: three repeat cards",
+			"ok": true
+		},
+		{
+			"check": "after_story: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "after_story: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "after_story: board clear of orders_row",
+			"ok": true
+		},
+		{
+			"check": "after_story: board clear of info_area",
+			"ok": true
+		},
+		{
+			"check": "after_story: board clear of bottom_nav",
+			"ok": true
+		},
+		{
+			"check": "screenshot 01_after_story_720x1280",
+			"ok": true
+		},
+		{
+			"check": "screenshot 02_three_repeat_orders",
+			"ok": true
+		},
+		{
+			"check": "first repeat order is ready",
+			"ok": true
+		},
+		{
+			"check": "screenshot 03_ready_repeat_order",
+			"ok": true
+		},
+		{
+			"check": "ready repeat fulfilled",
+			"ok": true
+		},
+		{
+			"check": "repeat grants saved coins/xp and no stars",
+			"ok": true
+		},
+		{
+			"check": "screenshot 05_after_fulfill",
+			"ok": true
+		},
+		{
+			"check": "two-requirement repeat card found",
+			"ok": true
+		},
+		{
+			"check": "screenshot 04_two_requirements",
+			"ok": true
+		},
+		{
+			"check": "repeat_000002: ready button enabled",
+			"ok": true
+		},
+		{
+			"check": "repeat_000002: fulfilled through GameState",
+			"ok": true
+		},
+		{
+			"check": "repeat_000002: zero stars",
+			"ok": true
+		},
+		{
+			"check": "repeat_000002: exactly one replacement in three-card window",
+			"ok": true
+		},
+		{
+			"check": "repeat_000003: ready button enabled",
+			"ok": true
+		},
+		{
+			"check": "repeat_000003: fulfilled through GameState",
+			"ok": true
+		},
+		{
+			"check": "repeat_000003: zero stars",
+			"ok": true
+		},
+		{
+			"check": "repeat_000003: exactly one replacement in three-card window",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: three repeat cards",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board clear of orders_row",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board clear of info_area",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board clear of bottom_nav",
+			"ok": true
+		},
+		{
+			"check": "screenshot 07_main_720x1280",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: three repeat cards",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board clear of orders_row",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board clear of info_area",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board clear of bottom_nav",
+			"ok": true
+		},
+		{
+			"check": "screenshot 08_compact_540x960",
+			"ok": true
+		},
+		{
+			"check": "isolated profile loaded after actual project restart",
+			"ok": true
+		},
+		{
+			"check": "active repeat records are identical after restart",
+			"ok": true
+		},
+		{
+			"check": "seed and next generation number survive restart",
+			"ok": true
+		},
+		{
+			"check": "completed repeat counter survives restart",
+			"ok": true
+		},
+		{
+			"check": "currencies survive restart without duplicate rewards",
+			"ok": true
+		},
+		{
+			"check": "story progress is unchanged after repeats and restart",
+			"ok": true
+		},
+		{
+			"check": "after_restart: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "after_restart: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "after_restart: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "after_restart: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "after_restart: repeat card has no stars",
+			"ok": true
+		},
+		{
+			"check": "after_restart: customer name is human-readable",
+			"ok": true
+		},
+		{
+			"check": "after_restart: three repeat cards",
+			"ok": true
+		},
+		{
+			"check": "after_restart: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "after_restart: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "after_restart: board clear of orders_row",
+			"ok": true
+		},
+		{
+			"check": "after_restart: board clear of info_area",
+			"ok": true
+		},
+		{
+			"check": "after_restart: board clear of bottom_nav",
+			"ok": true
+		},
+		{
+			"check": "screenshot 06_same_profile_after_restart",
+			"ok": true
+		}
+	],
+	"count": 270,
+	"failures": 0,
+	"measurements": {
+		"after_restart": {
+			"board": "[P: (103.457, 290.0), S: (513.086, 686.0)]",
+			"cards": [
+				{
+					"id": "repeat_000004",
+					"rect": "[P: (30.0, 126.0), S: (213.0, 160.0)]",
+					"requirements": 1,
+					"stars": false
+				},
+				{
+					"id": "repeat_000005",
+					"rect": "[P: (253.0, 126.0), S: (213.0, 160.0)]",
+					"requirements": 1,
+					"stars": false
+				},
+				{
+					"id": "repeat_000006",
+					"rect": "[P: (476.0, 126.0), S: (214.0, 160.0)]",
+					"requirements": 1,
+					"stars": false
+				}
+			],
+			"info": "[P: (30.0, 980.0), S: (660.0, 208.0)]",
+			"navigation": "[P: (30.0, 1192.0), S: (660.0, 84.0)]",
+			"viewport": "[P: (0.0, 0.0), S: (720.0, 1280.0)]"
+		}
+	},
+	"restart_verified": true
+}

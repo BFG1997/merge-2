@@ -1,0 +1,24 @@
+{
+  "source": {
+    "file": "deliverables/cozy_workshop_work11_repeat_orders_source.zip",
+    "bytes": 35243236,
+    "sha256": "98bf4bfcd214b7a2a9c652dc2fdf9823d62dc9055985f7183557a0788ea32a05",
+    "entries": 479,
+    "integrity_error": null,
+    "banned_entries": [],
+    "missing_required": [],
+    "worktree_differences": []
+  },
+  "verification_file": "deliverables/cozy_workshop_work11_repeat_orders_verification.zip",
+  "tests": {
+    "project_checks": 25059,
+    "project_failures": 0,
+    "zip_checks": 25059,
+    "zip_failures": 0,
+    "visual_checks": 270,
+    "visual_failures": 0,
+    "long_generation": 1000,
+    "restart_verified": true
+  },
+  "screenshots": 8
+}

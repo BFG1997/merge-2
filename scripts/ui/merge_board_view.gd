@@ -34,11 +34,14 @@ var floating: ItemView = null
 var selection_mode := false
 ## Клетка с выбранным предметом (-1 — выбора нет).
 var selected_cell := -1
+var selection_overlay: Panel
+var _selection_tween: Tween
 ## Клетка — текущая цель обучения (этап 7), зелёная рамка; -1 — нет.
 var tutorial_cell := -1
 ## Подсказка свободных клеток при выбранном предмете инвентаря.
 var free_hint := false
 var chain_hint_item_id := ""
+var details_open := false
 
 var _drag_origin_id := ""
 var _return_tween: Tween
@@ -54,6 +57,15 @@ func _ready() -> void:
         mouse_filter = MOUSE_FILTER_STOP
         drag = DragController.new(GameState.board, GameState.registry)
         _build_cells()
+        selection_overlay = Panel.new()
+        selection_overlay.name = "SelectionOverlay"
+        selection_overlay.size = Vector2(BoardModel.CELL_SIZE - 12.0, BoardModel.CELL_SIZE - 12.0)
+        selection_overlay.mouse_filter = MOUSE_FILTER_IGNORE
+        selection_overlay.z_index = 4
+        selection_overlay.visible = false
+        selection_overlay.add_theme_stylebox_override("panel",
+                AppTheme.flat_box(Color(AppTheme.COLOR_SAGE_LIGHT, 0.28), AppTheme.COLOR_GREEN, 5, 12))
+        add_child(selection_overlay)
         _load_generator_textures()
         _connect_signals()
         _sync_from_model()
@@ -70,7 +82,7 @@ func _notification(what: int) -> void:
 func _draw() -> void:
         # фон поля
         draw_style_box(
-                AppTheme.flat_box(Color("#E9DCC7"), Color("#D8C6A9"), 2, 18),
+                AppTheme.soft_box(AppTheme.COLOR_BOARD, AppTheme.COLOR_BOARD_BORDER, 2, 18, 5, 3),
                 Rect2(Vector2.ZERO, Vector2(BOARD_W, BOARD_H))
         )
 
@@ -207,6 +219,8 @@ func _on_game_reset() -> void:
 func _create_item_view(index: int, item: ItemInstance) -> ItemView:
         var v := ItemView.new()
         v.setup(item, GameState.registry.get_item(item.item_id))
+        v.trim_transparent = true
+        v.fill_ratio = 0.82
         v.size = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE)
         v.position = cell_position(index)
         v.pivot_offset = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE) * 0.5
@@ -290,8 +304,10 @@ func _handle_press(idx: int) -> void:
                 return
         # Нажатие одновременно открывает краткую справку; перетаскивание
         # по-прежнему начинается и завершается штатным жестом.
+        var was_details_open := details_open
         cell_tapped.emit(idx)
-        drag.begin(idx)
+        if not was_details_open:
+                drag.begin(idx)
 
 
 func _update_drag_position(local: Vector2) -> void:
@@ -336,11 +352,21 @@ func set_selection_mode(enabled: bool) -> void:
                 set_free_hint(false)
 
 
-## Выделить предмет в клетке золотой рамкой (-1 — снять выбор).
+## Выделить предмет в клетке шалфейной рамкой (-1 — снять выбор).
 func set_selected_cell(cell_index: int) -> void:
         selected_cell = cell_index
         for i in range(cell_views.size()):
                 cell_views[i].set_selected(i == cell_index)
+        if selection_overlay == null:
+                return
+        if _selection_tween != null and _selection_tween.is_valid():
+                _selection_tween.kill()
+        selection_overlay.visible = cell_index >= 0
+        if cell_index >= 0:
+                selection_overlay.position = cell_position(cell_index) + Vector2(6.0, 6.0)
+                selection_overlay.modulate.a = 0.0
+                _selection_tween = selection_overlay.create_tween()
+                _selection_tween.tween_property(selection_overlay, "modulate:a", 1.0, 0.18)
 
 
 ## Указатель цели обучения (этап 7): зелёная рамка на клетке генератора.
@@ -440,6 +466,8 @@ func _on_drag_started(cell_index: int, item: ItemInstance) -> void:
         # летающая копия
         floating = ItemView.new()
         floating.setup(item, GameState.registry.get_item(item.item_id))
+        floating.trim_transparent = true
+        floating.fill_ratio = 0.82
         floating.size = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE)
         floating.pivot_offset = Vector2(BoardModel.CELL_SIZE, BoardModel.CELL_SIZE) * 0.5
         floating.scale = Vector2(DRAG_SCALE, DRAG_SCALE)

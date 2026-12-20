@@ -1,0 +1,28 @@
+{
+  "source": {
+    "file": "deliverables/cozy_workshop_work10_ui_polish2_1_source.zip",
+    "bytes": 35223063,
+    "sha256": "c58ee4f30679fa9aac62c13a64408c3359ba98394b8341ca04be6394f43ef17d",
+    "entries": 474,
+    "integrity_error": null,
+    "banned_entries": [],
+    "missing_required": []
+  },
+  "regression_before_fix": {
+    "checks": 12233,
+    "failures": 34
+  },
+  "tests": {
+    "checks": 12233,
+    "failures": 0
+  },
+  "visual_qa": {
+    "checks": 1225,
+    "failures": 0
+  },
+  "zip_tests": {
+    "checks": 12233,
+    "failures": 0
+  },
+  "screenshots": 14
+}

@@ -61,6 +61,7 @@ func _build_ui() -> void:
         col.add_child(top)
         back_button = Button.new()
         AppTheme.configure_button(back_button, "icon_back", Loc.t("room.back_to_field"))
+        AppTheme.apply_button(back_button, "secondary")
         back_button.custom_minimum_size = Vector2(190.0, 56.0)
         back_button.pressed.connect(func() -> void: back_requested.emit())
         top.add_child(back_button)
@@ -105,6 +106,7 @@ func _build_ui() -> void:
         # карточка следующего ремонта
         card = PanelContainer.new()
         card.mouse_filter = MOUSE_FILTER_IGNORE
+        AppTheme.apply_panel(card, "order")
         col.add_child(card)
         var card_col := VBoxContainer.new()
         card_col.add_theme_constant_override("separation", 6)
@@ -128,8 +130,9 @@ func _build_ui() -> void:
         reason_label.add_theme_color_override("font_color", AppTheme.COLOR_ACCENT_DARK)
         card_col.add_child(reason_label)
         repair_button = Button.new()
-        AppTheme.configure_button(repair_button, "icon_star", "", 36)
-        repair_button.add_theme_constant_override("icon_max_width", 36)
+        AppTheme.configure_button(repair_button, "icon_star", "", 32)
+        AppTheme.apply_button(repair_button, "gold")
+        repair_button.add_theme_constant_override("icon_max_width", 32)
         repair_button.custom_minimum_size = Vector2(0.0, 60.0)
         repair_button.pressed.connect(_on_repair_pressed)
         card_col.add_child(repair_button)
@@ -147,6 +150,7 @@ func _build_ui() -> void:
         # кнопка «Декор»: только после финального ремонта (finish_workshop)
         decor_button = Button.new()
         AppTheme.configure_button(decor_button, "icon_decor", Loc.t("room.decor_button"))
+        AppTheme.apply_button(decor_button, "secondary")
         decor_button.custom_minimum_size = Vector2(0.0, 56.0)
         decor_button.visible = false
         decor_button.pressed.connect(func() -> void: decor_requested.emit())
@@ -263,9 +267,9 @@ func set_tutorial_mark(marked: bool) -> void:
         tutorial_marked = marked
         if marked:
                 repair_button.add_theme_stylebox_override("normal",
-                                AppTheme.flat_box(AppTheme.COLOR_ACCENT, AppTheme.COLOR_GREEN, 3, 14))
+                                AppTheme.flat_box(AppTheme.COLOR_PRIMARY, AppTheme.COLOR_GREEN, 3, 14))
                 repair_button.add_theme_stylebox_override("hover",
-                                AppTheme.flat_box(Color("#D28A69"), AppTheme.COLOR_GREEN, 3, 14))
+                                AppTheme.flat_box(AppTheme.COLOR_PRIMARY_HOVER, AppTheme.COLOR_GREEN, 3, 14))
                 repair_button.add_theme_stylebox_override("pressed",
                                 AppTheme.flat_box(AppTheme.COLOR_ACCENT_DARK, AppTheme.COLOR_GREEN, 3, 14))
         else:

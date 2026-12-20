@@ -1,0 +1,33 @@
+{
+  "source": {
+    "file": "deliverables\\cozy_workshop_work14_buttons_source.zip",
+    "bytes": 35297317,
+    "sha256": "a22b37f4740728fd31a0df28dc324d390f45722957caf971b2e16820046522e2",
+    "entries": 496,
+    "integrity_error": null,
+    "banned_entries": [],
+    "missing_required": [],
+    "worktree_differences": []
+  },
+  "verification_file": "deliverables/cozy_workshop_work14_buttons_verification.zip",
+  "tests": {
+    "baseline_checks": 27917,
+    "baseline_failures": 0,
+    "regression_before_fix_checks": 28793,
+    "regression_before_fix_expected_failures": 32,
+    "project_checks": 28793,
+    "project_failures": 0,
+    "visual_checks": 1934,
+    "visual_failures": 0,
+    "restart_verified": true,
+    "zip_checks": 28805,
+    "zip_failures": 0
+  },
+  "screenshots": 46,
+  "required_screenshots": 10,
+  "technical_fragments": 21,
+  "optical_close_center_max_deviation_px": 0.137,
+  "minimum_icon_text_gap_px": 8.0,
+  "audited_button_groups": 44,
+  "audited_button_states": 150
+}

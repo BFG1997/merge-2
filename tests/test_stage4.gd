@@ -8,7 +8,7 @@ extends "res://tests/test_stage3_ui.gd"
 ##    награды, бюджет ровно 10 звёзд, отсутствие устаревших полей);
 ##  - сюжетное окно: старт с story_01..03, скрытие заказов на закрытую
 ##    выпечку, открытие после repair_window, завершение только после
-##    story_30 (указатель 31, окно пусто), внеочередное выполнение;
+##    story_30 (указатель 31, три повторяющихся заказа), внеочередное выполнение;
 ##  - атомарность составных заказов, включая story_30;
 ##  - полный игровой путь: новый изолированный профиль → все 30 заказов
 ##    через штатный fulfill → все 10 ремонтов через штатный try_repair →
@@ -16,9 +16,8 @@ extends "res://tests/test_stage3_ui.gd"
 ##    повторных наград;
 ##  - сохранения старых профилей: схема 3 со story_01..12 не получает
 ##    автозавершений и повторных наград, миграции v2 остаются рабочими;
-##  - UI завершения истории: подсказка «загляните в мастерскую» до
-##    финального ремонта и сообщение о завершении после него (без
-##    обещаний несуществующих глав), адаптивность сообщений.
+##  - UI после истории: повторяющиеся заказы показываются и до, и после
+##    финального ремонта; прежние сообщения не перекрывают карточки.
 ##
 ## Никаких «or true»: только фактические проверки состояния.
 
@@ -313,7 +312,12 @@ func _test_window_finished_only_after_30() -> void:
         check(gs.orders.completed_count() == 30, "все 30 заказов выполнены штатно")
         check(gs.orders.story_finished(), "после story_30 story_finished() == true")
         check(int(gs.orders.next_story_number()) == 31, "next_story_number() после истории: 31")
-        check(gs.orders.active_window().is_empty(), "active_window() пуст после истории")
+        var repeat_window: Array = gs.orders.active_window()
+        check(repeat_window.size() == 3, "active_window() после истории содержит три повторяющихся заказа")
+        for oid in repeat_window:
+                var order: OrderDefinition = gs.orders.get_order(oid)
+                check(order != null and not order.is_story and oid.begins_with("repeat_"),
+                        "%s — динамический повторяющийся заказ" % oid)
         check(gs.orders.is_available("story_30") == false, "story_30 больше не доступен")
         _drop_state(gs)
 
@@ -463,7 +467,9 @@ func _test_full_playthrough() -> void:
         check(gs.room.completed_count() == 10, "выполненных ремонтов: 10")
         check(gs.orders.story_finished(), "история завершена")
         check(int(gs.orders.next_story_number()) == 31, "указатель после истории: 31")
-        check(gs.orders.active_window().is_empty(), "окно заказов пусто")
+        var repeat_window: Array = gs.orders.active_window()
+        check(repeat_window.size() == 3, "окно после истории содержит три повторяющихся заказа")
+        check(gs.orders.repeat_completed_count() == 0, "сюжет не засчитан как повторяющиеся заказы")
         check(int(gs.player.stars) == 0, "после 10 ремонтов звёзд осталось ровно 0")
         # награды: монеты и опыт равны сумме наград всех 30 заказов
         var coins_sum := 0
@@ -609,11 +615,10 @@ func _test_old_profile_migration_v2() -> void:
 # ---------------------------------------------------------------- UI завершения истории
 
 ## Три состояния главного экрана:
-##  1) после story_12 — карточки заказов, никаких «все заказы выполнены»;
-##  2) после story_30 и до финального ремонта — подсказка
-##     «загляните в мастерскую» (кнопка открывает мастерскую);
-##  3) после finish_workshop — сообщение о завершении истории
-##     (переносится, не расширяет колонку, не обещает новых глав).
+##  1) после story_12 — сюжетные карточки;
+##  2) после story_30 — три повторяющихся заказа, финальный ремонт доступен
+##     в комнате;
+##  3) после finish_workshop — те же повторяющиеся заказы без звёзд.
 func _test_ui_story_finish_states() -> void:
         _current = "ui_story_finish"
         var gs: Node = _tree.root.get_node("GameState")
@@ -644,22 +649,25 @@ func _test_ui_story_finish_states() -> void:
         await _frames(3)
         check(gs.orders.story_finished(), "состояние 2: все 30 заказов выполнены")
         check(gs.room.completed_count() == 9, "состояние 2: 9 из 10 ремонтов")
-        check(hint.is_visible_in_tree(), "состояние 2: подсказка показана (остался финальный ремонт)")
-        check(all_done.is_visible_in_tree() == false, "состояние 2: сообщение о завершении ещё НЕ показано")
+        check(hint.is_visible_in_tree() == false, "состояние 2: повторяющиеся заказы заменяют подсказку о финальном ремонте")
+        check(all_done.is_visible_in_tree() == false, "состояние 2: сообщение о завершении не перекрывает заказы")
+        check(String(first_card.get("order_id")).begins_with("repeat_"),
+                "состояние 2: первая карточка — повторяющийся заказ")
+        check(gs.orders.active_window().size() == 3, "состояние 2: доступны три повторяющихся заказа")
         var hint_text: Label = ui.get("repair_hint_text")
         check(hint_text != null and hint_text.text.find("мастерскую") != -1,
-                "состояние 2: текст предлагает заглянуть в мастерскую: '%s'" % hint_text.text)
-        check(hint_text.text.find("Новые заказы") == -1, "состояние 2: не обещает новых заказов")
-        check(hint_text.autowrap_mode != TextServer.AUTOWRAP_OFF, "состояние 2: текст подсказки переносится")
+                "состояние 2: прежний текст подсказки сохранён для совместимости")
+        check(hint_text.text.find("Новые заказы") == -1, "состояние 2: технический текст не обещает новых глав")
+        check(hint_text.autowrap_mode != TextServer.AUTOWRAP_OFF, "состояние 2: перенос прежнего текста сохранён")
         check(hint.get_combined_minimum_size().x <= COLUMN_WIDTH + 0.5,
-                "состояние 2: подсказка не расширяет колонку (%.0f <= %.0f)"
+                "состояние 2: скрытая подсказка не расширяет колонку (%.0f <= %.0f)"
                         % [hint.get_combined_minimum_size().x, COLUMN_WIDTH])
         var hint_btn: Button = (hint.get_child(0) as HBoxContainer).get_child(1) as Button
-        check(hint_btn != null and hint_btn.is_visible_in_tree() and hint_btn.size.y >= MIN_TOUCH_HEIGHT,
-                "состояние 2: кнопка «В мастерскую» видна и нажимаемая")
-        hint_btn.pressed.emit()
+        check(hint_btn != null and not hint_btn.is_visible_in_tree() and hint_btn.size.y >= MIN_TOUCH_HEIGHT,
+                "состояние 2: прежняя кнопка скрыта вместе с подсказкой")
+        ui.call("show_room", true)
         await _frames(2)
-        check(bool(ui.get("in_room")), "состояние 2: кнопка подсказки открывает мастерскую")
+        check(bool(ui.get("in_room")), "состояние 2: финальный ремонт остаётся доступен из комнаты")
         var rs: Control = ui.get("room_screen")
         var fin: Label = rs.get("finished_label")
         check(fin.is_visible_in_tree() == false, "состояние 2: в комнате ещё НЕ финальное состояние")
@@ -674,8 +682,13 @@ func _test_ui_story_finish_states() -> void:
         await _frames(3)
         check(gs.room.is_finished(), "состояние 3: мастерская полностью восстановлена")
         check(int(gs.player.stars) == 0, "состояние 3: все 10 звёзд потрачены (0 осталось)")
-        check(all_done.is_visible_in_tree(), "состояние 3: сообщение о завершении истории показано")
+        check(all_done.is_visible_in_tree() == false, "состояние 3: сообщение не заменяет повторяющиеся заказы")
         check(hint.is_visible_in_tree() == false, "состояние 3: подсказка о ремонте скрыта")
+        check(first_card.is_visible_in_tree() and String(first_card.get("order_id")).begins_with("repeat_"),
+                "состояние 3: повторяющийся заказ остаётся видимым после финального ремонта")
+        check(first_card.reward_star_label.is_visible_in_tree() == false \
+                        and first_card.reward_star_icon.is_visible_in_tree() == false,
+                "состояние 3: в карточке повторяющегося заказа нет звезды")
         check(all_done.autowrap_mode != TextServer.AUTOWRAP_OFF, "состояние 3: сообщение переносится")
         check(all_done.text.find("История завершена") != -1, "состояние 3: текст сообщает о завершении истории")
         check(all_done.text.find("новые истории") == -1 and all_done.text.find("Скоро") == -1,

@@ -1,0 +1,1012 @@
+{
+	"checks": [
+		{
+			"check": "720x1280: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "720x1280: board does not intersect other regions",
+			"ok": true
+		},
+		{
+			"check": "720x1280: navigation inside viewport",
+			"ok": true
+		},
+		{
+			"check": "720x1280: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "720x1280 target board width",
+			"ok": true
+		},
+		{
+			"check": "neutral status occupies reserved info area",
+			"ok": true
+		},
+		{
+			"check": "screenshot 01_main_neutral_720x1280",
+			"ok": true
+		},
+		{
+			"check": "normal hint preserves board",
+			"ok": true
+		},
+		{
+			"check": "item hint replaces neutral status",
+			"ok": true
+		},
+		{
+			"check": "screenshot 02_main_normal_hint",
+			"ok": true
+		},
+		{
+			"check": "final hint preserves board",
+			"ok": true
+		},
+		{
+			"check": "final chain inside fixed info area",
+			"ok": true
+		},
+		{
+			"check": "screenshot 03_main_final_hint",
+			"ok": true
+		},
+		{
+			"check": "neutral status restores without board resize",
+			"ok": true
+		},
+		{
+			"check": "neutral status restored",
+			"ok": true
+		},
+		{
+			"check": "three orders include ready order",
+			"ok": true
+		},
+		{
+			"check": "screenshot 04_three_orders_ready",
+			"ok": true
+		},
+		{
+			"check": "multi-order setup repair remove_boxes",
+			"ok": true
+		},
+		{
+			"check": "multi-order setup repair clean_floor",
+			"ok": true
+		},
+		{
+			"check": "multi-order setup repair repair_walls",
+			"ok": true
+		},
+		{
+			"check": "multi-order setup repair repair_window",
+			"ok": true
+		},
+		{
+			"check": "multi-requirement order has compact fixed group",
+			"ok": true
+		},
+		{
+			"check": "screenshot 05_multi_requirement_order",
+			"ok": true
+		},
+		{
+			"check": "tutorial visible",
+			"ok": true
+		},
+		{
+			"check": "tutorial replaces neutral status",
+			"ok": true
+		},
+		{
+			"check": "tutorial preserves board",
+			"ok": true
+		},
+		{
+			"check": "screenshot 06_tutorial",
+			"ok": true
+		},
+		{
+			"check": "screenshot 07_inventory",
+			"ok": true
+		},
+		{
+			"check": "screenshot 08_main_720x1280",
+			"ok": true
+		},
+		{
+			"check": "600x1000: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "600x1000: board does not intersect other regions",
+			"ok": true
+		},
+		{
+			"check": "600x1000: navigation inside viewport",
+			"ok": true
+		},
+		{
+			"check": "600x1000: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "600x1000: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "screenshot 08_main_600x1000",
+			"ok": true
+		},
+		{
+			"check": "540x960: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "540x960: board does not intersect other regions",
+			"ok": true
+		},
+		{
+			"check": "540x960: navigation inside viewport",
+			"ok": true
+		},
+		{
+			"check": "540x960: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "540x960: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "screenshot 08_main_540x960",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: board does not intersect other regions",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: navigation inside viewport",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "1920x1080: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "screenshot 08_main_1920x1080",
+			"ok": true
+		},
+		{
+			"check": "screenshot 09_hint_resized_600x1000",
+			"ok": true
+		}
+	],
+	"count": 237,
+	"failures": 0,
+	"measurements": {
+		"1920x1080": {
+			"board": "[P: (871.4818, 290.0), S: (531.0365, 710.0)]",
+			"buttons": [
+				"[P: (807.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (974.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (1141.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (1308.0, 1192.0), S: (159.0, 84.0)]"
+			],
+			"cell": "(83.62779, 83.62779)",
+			"info": "[P: (807.0, 1004.0), S: (660.0, 184.0)]",
+			"navigation": "[P: (807.0, 1192.0), S: (660.0, 84.0)]",
+			"orders": "[P: (807.0, 126.0), S: (660.0, 160.0)]",
+			"viewport": "[P: (0.0, 0.0), S: (2275.0, 1280.0)]"
+		},
+		"540x960": {
+			"board": "[P: (94.48175, 290.0), S: (531.0365, 710.0)]",
+			"buttons": [
+				"[P: (30.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (197.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (364.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (531.0, 1192.0), S: (159.0, 84.0)]"
+			],
+			"cell": "(83.62779, 83.62779)",
+			"info": "[P: (30.0, 1004.0), S: (660.0, 184.0)]",
+			"navigation": "[P: (30.0, 1192.0), S: (660.0, 84.0)]",
+			"orders": "[P: (30.0, 126.0), S: (660.0, 160.0)]",
+			"viewport": "[P: (0.0, 0.0), S: (720.0, 1280.0)]"
+		},
+		"600x1000": {
+			"board": "[P: (118.4818, 290.0), S: (531.0365, 710.0)]",
+			"buttons": [
+				"[P: (54.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (221.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (388.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (555.0, 1192.0), S: (159.0, 84.0)]"
+			],
+			"cell": "(83.62779, 83.62779)",
+			"info": "[P: (54.0, 1004.0), S: (660.0, 184.0)]",
+			"navigation": "[P: (54.0, 1192.0), S: (660.0, 84.0)]",
+			"orders": "[P: (54.0, 126.0), S: (660.0, 160.0)]",
+			"viewport": "[P: (0.0, 0.0), S: (768.0, 1280.0)]"
+		},
+		"720x1280": {
+			"board": "[P: (94.48175, 290.0), S: (531.0365, 710.0)]",
+			"buttons": [
+				"[P: (30.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (197.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (364.0, 1192.0), S: (159.0, 84.0)]",
+				"[P: (531.0, 1192.0), S: (159.0, 84.0)]"
+			],
+			"cell": "(83.62779, 83.62779)",
+			"info": "[P: (30.0, 1004.0), S: (660.0, 184.0)]",
+			"navigation": "[P: (30.0, 1192.0), S: (660.0, 84.0)]",
+			"orders": "[P: (30.0, 126.0), S: (660.0, 160.0)]",
+			"viewport": "[P: (0.0, 0.0), S: (720.0, 1280.0)]"
+		}
+	}
+}

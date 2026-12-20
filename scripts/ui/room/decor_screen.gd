@@ -70,6 +70,7 @@ func _build_ui() -> void:
         col.add_child(top)
         back_button = Button.new()
         AppTheme.configure_button(back_button, "icon_back", Loc.t("decor.back_to_room"))
+        AppTheme.apply_button(back_button, "secondary")
         back_button.custom_minimum_size = Vector2(190.0, 56.0)
         back_button.pressed.connect(func() -> void: back_requested.emit())
         top.add_child(back_button)
@@ -103,6 +104,7 @@ func _build_ui() -> void:
         for slot in DecorDefinition.SLOTS:
                 var tab := Button.new()
                 tab.text = Loc.t(String(SLOT_TAB_KEYS.get(slot, slot)))
+                AppTheme.apply_button(tab, "secondary")
                 tab.toggle_mode = true
                 tab.button_group = _tab_group
                 tab.custom_minimum_size = Vector2(0.0, 52.0)
@@ -143,7 +145,9 @@ func refresh() -> void:
         preview.setup(GameState.room.visible_layers(), GameState.get_decor_visible_layers())
         # вкладка активного слота
         for i in range(tab_buttons.size()):
-                tab_buttons[i].button_pressed = tab_slots[i] == current_slot
+                var selected := tab_slots[i] == current_slot
+                tab_buttons[i].button_pressed = selected
+                AppTheme.set_button_selected(tab_buttons[i], selected)
         _rebuild_variants()
 
 
@@ -159,6 +163,7 @@ func _rebuild_variants() -> void:
                 var ddef: DecorDefinition = def
                 var btn := Button.new()
                 btn.text = ddef.display_name
+                AppTheme.apply_button(btn, "secondary")
                 btn.toggle_mode = true
                 btn.button_group = _variant_group
                 btn.custom_minimum_size = Vector2(0.0, 60.0)

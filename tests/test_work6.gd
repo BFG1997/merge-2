@@ -21,8 +21,9 @@ func _check_item_info_geometry(ui: Control, tag: String) -> Rect2:
         var panel_rect := panel.get_global_rect()
         var chain_rect := chain.get_global_rect()
         var nav_rect := nav.get_global_rect()
-        check(absf(info.size.y - 224.0) <= 1.0, tag + ": InfoArea остаётся 224 px")
-        check(_rect_inside(panel_rect, info.get_global_rect(), 1.0), tag + ": панель внутри InfoArea")
+        check(absf(info.size.y - 68.0) <= 1.0, tag + ": компактная InfoArea 68 px")
+        check(_rect_inside(panel_rect, (ui.get("safe_area") as Control).get_global_rect(), 1.0),
+                tag + ": всплывающая панель внутри safe area")
         check(chain.is_visible_in_tree(), tag + ": цепочка видима")
         check(_rect_inside(chain_rect, panel_rect, 1.0), tag + ": цепочка полностью внутри панели")
         check(not chain_rect.intersects(nav_rect), tag + ": цепочка не пересекает нижнюю навигацию")

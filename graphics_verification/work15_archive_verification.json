@@ -1,0 +1,31 @@
+{
+  "source_zip": "cozy_workshop_work15_large_scale_source.zip",
+  "sha256": "2c16c3f18a711d6ef7adec776e49e29329b03d607e65afaa6faa352cda5f63fa",
+  "bytes": 35501217,
+  "file_count": 505,
+  "clean_editor_import": true,
+  "archive_tests": {
+    "checks": 32303,
+    "errors": 0
+  },
+  "main_tests": {
+    "checks": 32294,
+    "errors": 0
+  },
+  "visual_checks": 2659,
+  "visual_failures": 0,
+  "restart_verified": true,
+  "excluded": [
+    ".godot/",
+    ".git/",
+    "build/",
+    "builds/",
+    "exports/",
+    "APK",
+    "AAB",
+    "EXE",
+    "Web builds",
+    "keystore",
+    "secrets"
+  ]
+}

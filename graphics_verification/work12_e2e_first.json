@@ -1,0 +1,2422 @@
+{
+	"checks": [
+		{
+			"check": "story complete and three repeat orders active",
+			"ok": true
+		},
+		{
+			"check": "story balance unchanged before repeats",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: readable customer",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: readable customer",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: readable customer",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: three order cards",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: all card heights remain 160 px",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 00 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 01 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 02 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 03 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 04 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 05 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 06 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 07 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 08 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 09 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 10 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 11 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 12 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 13 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 14 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 15 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 16 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 17 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 18 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 19 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 20 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 21 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 22 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 23 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 24 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 25 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 26 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 27 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 28 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 29 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 30 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 31 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 32 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 33 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 34 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 35 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 36 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 37 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 38 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 39 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 40 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 41 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 42 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 43 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 44 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 45 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 46 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: cell 47 square",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board clear of orders_row",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board clear of info_area",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board clear of bottom_nav",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: board clear of hud",
+			"ok": true
+		},
+		{
+			"check": "main_720x1280: fixed InfoArea",
+			"ok": true
+		},
+		{
+			"check": "screenshot 01_main_720x1280",
+			"ok": true
+		},
+		{
+			"check": "selected chain preserves board",
+			"ok": true
+		},
+		{
+			"check": "selected cell index retained",
+			"ok": true
+		},
+		{
+			"check": "selection overlay visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: InfoArea remains 208 px",
+			"ok": true
+		},
+		{
+			"check": "selected chain: hint inside InfoArea",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_title: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_title: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_title: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_title: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_title: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_title: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_description: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_description: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_description: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_description: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_description: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_description: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_source: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_source: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_source: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_source: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_source: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: item_info_source: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 1: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 1: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 1: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 1: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 1: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 1: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 2: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 2: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 2: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 2: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 2: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 2: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 3: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 3: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 3: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 3: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 3: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 3: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 4: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 4: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 4: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 4: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 4: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 4: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 5: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 5: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 5: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 5: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 5: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 5: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 6: text visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 6: combined minimum fits",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 6: all font lines fit",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 6: all lines visible",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 6: max_lines_visible does not truncate",
+			"ok": true
+		},
+		{
+			"check": "selected chain: level 6: ancestor clipping preserves text",
+			"ok": true
+		},
+		{
+			"check": "selected chain: chain child inside panel",
+			"ok": true
+		},
+		{
+			"check": "selected chain: full six-item chain",
+			"ok": true
+		},
+		{
+			"check": "selection overlay alpha settled after delay: 1.000",
+			"ok": true
+		},
+		{
+			"check": "screenshot 02_selected_item_chain",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 0 open",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 0 close",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 1 open",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 1 close",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 2 open",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 2 close",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 3 open",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 3 close",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 4 open",
+			"ok": true
+		},
+		{
+			"check": "hint cycle 4 close",
+			"ok": true
+		},
+		{
+			"check": "first repeat ready",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: readable customer",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: readable customer",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: readable customer",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: three order cards",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: all card heights remain 160 px",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 00 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 01 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 02 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 03 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 04 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 05 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 06 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 07 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 08 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 09 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 10 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 11 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 12 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 13 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 14 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 15 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 16 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 17 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 18 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 19 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 20 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 21 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 22 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 23 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 24 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 25 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 26 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 27 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 28 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 29 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 30 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 31 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 32 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 33 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 34 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 35 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 36 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 37 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 38 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 39 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 40 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 41 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 42 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 43 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 44 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 45 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 46 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: cell 47 square",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: board clear of orders_row",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: board clear of info_area",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: board clear of bottom_nav",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: board clear of hud",
+			"ok": true
+		},
+		{
+			"check": "ready_repeat: fixed InfoArea",
+			"ok": true
+		},
+		{
+			"check": "screenshot 03_ready_repeat_order",
+			"ok": true
+		},
+		{
+			"check": "fulfill grants exact reward and no stars",
+			"ok": true
+		},
+		{
+			"check": "screenshot 05_after_fulfill",
+			"ok": true
+		},
+		{
+			"check": "repeat_000002: ready before fulfill",
+			"ok": true
+		},
+		{
+			"check": "repeat_000002: exactly one replacement",
+			"ok": true
+		},
+		{
+			"check": "two-requirement repeat found",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: readable customer",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: readable customer",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: readable customer",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: three order cards",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: all card heights remain 160 px",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 00 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 01 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 02 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 03 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 04 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 05 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 06 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 07 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 08 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 09 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 10 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 11 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 12 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 13 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 14 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 15 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 16 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 17 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 18 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 19 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 20 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 21 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 22 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 23 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 24 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 25 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 26 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 27 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 28 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 29 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 30 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 31 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 32 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 33 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 34 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 35 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 36 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 37 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 38 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 39 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 40 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 41 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 42 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 43 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 44 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 45 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 46 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: cell 47 square",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: board clear of orders_row",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: board clear of info_area",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: board clear of bottom_nav",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: board clear of hud",
+			"ok": true
+		},
+		{
+			"check": "two_requirements: fixed InfoArea",
+			"ok": true
+		},
+		{
+			"check": "screenshot 04_two_requirements",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: readable customer",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: readable customer",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: readable customer",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: reward icons and values present",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: requirement fits",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: have/need visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: three order cards",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: all card heights remain 160 px",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board inside viewport",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: 48 cells",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 00 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 00 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 01 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 01 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 02 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 02 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 03 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 03 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 04 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 04 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 05 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 05 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 06 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 06 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 07 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 07 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 08 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 08 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 09 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 09 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 10 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 10 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 11 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 11 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 12 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 12 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 13 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 13 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 14 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 14 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 15 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 15 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 16 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 16 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 17 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 17 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 18 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 18 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 19 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 19 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 20 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 20 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 21 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 21 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 22 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 22 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 23 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 23 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 24 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 24 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 25 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 25 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 26 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 26 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 27 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 27 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 28 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 28 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 29 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 29 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 30 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 30 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 31 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 31 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 32 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 32 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 33 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 33 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 34 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 34 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 35 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 35 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 36 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 36 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 37 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 37 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 38 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 38 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 39 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 39 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 40 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 40 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 41 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 41 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 42 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 42 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 43 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 43 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 44 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 44 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 45 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 45 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 46 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 46 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 47 visible",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: cell 47 square",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board clear of orders_row",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board clear of info_area",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board clear of bottom_nav",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: board clear of hud",
+			"ok": true
+		},
+		{
+			"check": "compact_540x960: fixed InfoArea",
+			"ok": true
+		},
+		{
+			"check": "screenshot 06_compact_540x960",
+			"ok": true
+		},
+		{
+			"check": "inventory starts at 0/3",
+			"ok": true
+		},
+		{
+			"check": "screenshot 07_inventory_empty",
+			"ok": true
+		},
+		{
+			"check": "move to inventory 0",
+			"ok": true
+		},
+		{
+			"check": "move to inventory 1",
+			"ok": true
+		},
+		{
+			"check": "move to inventory 2",
+			"ok": true
+		},
+		{
+			"check": "inventory full at 3/3",
+			"ok": true
+		},
+		{
+			"check": "screenshot 08_inventory_full",
+			"ok": true
+		},
+		{
+			"check": "settings dialog visible",
+			"ok": true
+		},
+		{
+			"check": "screenshot 09_settings",
+			"ok": true
+		},
+		{
+			"check": "daily reward shows seven days",
+			"ok": true
+		},
+		{
+			"check": "screenshot 10_daily_reward",
+			"ok": true
+		},
+		{
+			"check": "workshop repair card visible",
+			"ok": true
+		},
+		{
+			"check": "screenshot 11_workshop_repair",
+			"ok": true
+		},
+		{
+			"check": "all existing repairs completed for decor preview",
+			"ok": true
+		},
+		{
+			"check": "room preview width unchanged after repairs",
+			"ok": true
+		},
+		{
+			"check": "decor screen shows existing variants",
+			"ok": true
+		},
+		{
+			"check": "screenshot 12_decor",
+			"ok": true
+		}
+	],
+	"count": 585,
+	"expected": {
+		"active": [
+			{
+				"character_avatar_path": "",
+				"character_id": "marta",
+				"character_name": "Марта",
+				"generation": 3,
+				"id": "repeat_000003",
+				"is_story": false,
+				"quote": "Для мастерской снова понадобилась аккуратная работа",
+				"required_items": [
+					{
+						"count": 1,
+						"item_id": "sewing_04"
+					}
+				],
+				"reward_coins": 160,
+				"reward_stars": 0,
+				"reward_xp": 38,
+				"signature": "sewing_04:1",
+				"status": "active"
+			},
+			{
+				"character_avatar_path": "",
+				"character_id": "tikhon",
+				"character_name": "Тихон",
+				"generation": 4,
+				"id": "repeat_000004",
+				"is_story": false,
+				"quote": "Подготовь материалы для очередного заказа мастерской",
+				"required_items": [
+					{
+						"count": 2,
+						"item_id": "baking_02"
+					}
+				],
+				"reward_coins": 50,
+				"reward_stars": 0,
+				"reward_xp": 12,
+				"signature": "baking_02:2",
+				"status": "active"
+			},
+			{
+				"character_avatar_path": "",
+				"character_id": "tikhon",
+				"character_name": "Тихон",
+				"generation": 5,
+				"id": "repeat_000005",
+				"is_story": false,
+				"quote": "Подготовь материалы для очередного заказа мастерской",
+				"required_items": [
+					{
+						"count": 1,
+						"item_id": "packing_02"
+					},
+					{
+						"count": 1,
+						"item_id": "sewing_04"
+					}
+				],
+				"reward_coins": 150,
+				"reward_stars": 0,
+				"reward_xp": 35,
+				"signature": "packing_02:1|sewing_04:1",
+				"status": "active"
+			}
+		],
+		"coins": 6655,
+		"completed_count": 2,
+		"next_number": 6,
+		"room_finished": true,
+		"schema": 8,
+		"seed": 153620272994835085,
+		"stars": 0,
+		"xp": 1553
+	},
+	"failures": 0
+}

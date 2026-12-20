@@ -9,6 +9,8 @@ extends Control
 var item: ItemInstance
 var def: ItemDefinition
 var texture: Texture2D
+var trim_transparent := false
+var fill_ratio := 1.0
 
 
 func setup(p_item: ItemInstance, p_def: ItemDefinition) -> void:
@@ -45,13 +47,16 @@ func pop_merge() -> void:
 
 
 func _draw() -> void:
-        var box := Rect2(Vector2(2.0, 2.0), size - Vector2(4.0, 4.0))
+        var available := size - Vector2(4.0, 4.0)
+        var content_size := available * clampf(fill_ratio, 0.1, 1.0)
+        var box := Rect2((size - content_size) * 0.5, content_size)
         if texture != null:
-                var ts := texture.get_size()
+                var display_texture := AppTheme.trimmed_texture(texture) if trim_transparent else texture
+                var ts := display_texture.get_size()
                 if ts.x > 0.5 and ts.y > 0.5:
                         var sc: float = minf(box.size.x / ts.x, box.size.y / ts.y)
                         var dsize := ts * sc
-                        draw_texture_rect(texture, Rect2(box.get_center() - dsize * 0.5, dsize), false)
+                        draw_texture_rect(display_texture, Rect2(box.get_center() - dsize * 0.5, dsize), false)
                         return
         _draw_placeholder(box)
 

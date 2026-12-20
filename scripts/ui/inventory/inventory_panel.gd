@@ -46,6 +46,7 @@ var drop_hint := false
 
 func _ready() -> void:
         mouse_filter = MOUSE_FILTER_STOP
+        AppTheme.apply_panel(self, "info")
 
         var margin := MarginContainer.new()
         margin.add_theme_constant_override("margin_left", PANEL_MARGIN)
@@ -73,10 +74,9 @@ func _ready() -> void:
         title_label.mouse_filter = MOUSE_FILTER_IGNORE
         header.add_child(title_label)
 
-        close_button = Button.new()
-        AppTheme.configure_button(close_button, "icon_close", "")
-        close_button.add_theme_font_size_override("font_size", 34)
-        close_button.custom_minimum_size = Vector2(64.0, MIN_TOUCH_HEIGHT)
+        close_button = UiCloseButton.new()
+        close_button.name = "CloseButton"
+        close_button.tooltip_text = Loc.t("info.close")
         close_button.pressed.connect(func() -> void: close_requested.emit())
         header.add_child(close_button)
 
@@ -102,6 +102,7 @@ func _ready() -> void:
 
         to_field_button = Button.new()
         to_field_button.text = Loc.t("inventory.to_field")
+        AppTheme.apply_button(to_field_button, "success")
         to_field_button.custom_minimum_size = Vector2(170.0, 56.0)
         to_field_button.add_theme_font_size_override("font_size", 22)
         to_field_button.disabled = true
@@ -225,6 +226,6 @@ func _apply_styles() -> void:
                         btn.add_theme_color_override("font_hover_color", AppTheme.COLOR_TEXT_SOFT)
                         btn.add_theme_color_override("font_pressed_color", AppTheme.COLOR_TEXT_SOFT)
                 else:
-                        btn.add_theme_color_override("font_color", AppTheme.COLOR_TEXT_ON_ACCENT)
-                        btn.add_theme_color_override("font_hover_color", AppTheme.COLOR_TEXT_ON_ACCENT)
-                        btn.add_theme_color_override("font_pressed_color", AppTheme.COLOR_TEXT_ON_ACCENT)
+                        btn.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
+                        btn.add_theme_color_override("font_hover_color", AppTheme.COLOR_TEXT)
+                        btn.add_theme_color_override("font_pressed_color", AppTheme.COLOR_TEXT)

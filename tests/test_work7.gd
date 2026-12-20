@@ -122,8 +122,8 @@ func _test_work7_ui_contract() -> void:
         var star_icon := counter.find_children("*", "TextureRect", true, false)[0] as TextureRect
         check(star_icon.texture != null and star_icon.texture.get_size() == Vector2(36, 36),
                 "счётчик мастерской использует игровую иконку звезды")
-        check(repair.icon != null and repair.icon.get_size() == Vector2(36, 36),
-                "кнопка ремонта использует игровую иконку звезды")
+        check(repair.icon != null and repair.icon.get_size() == Vector2(32, 32),
+                "кнопка ремонта использует игровую иконку звезды размером 32 px")
         ui.show_room(false)
         await _frames(3)
         ui.toggle_inventory(true)

@@ -120,6 +120,8 @@ extends Node
 ##
 ## Модели создаются один раз и сбрасываются на месте (reset/apply_dict),
 ## поэтому подписки UI на сигналы моделей живут всю сессию.
+## Work 11: orders.repeat хранит seed, номера и полные повторяющиеся заказы
+## в прежней схеме 8; облачный снимок использует тот же _build_save_payload.
 
 signal game_loaded(is_new_game: bool)
 signal game_reset
@@ -513,7 +515,7 @@ func new_game() -> void:
         player.reset()
         stats.reset()
         board.reset()
-        orders.reset()
+        orders.reset(profile_id)
         progression.reset()
         room.reset()
         decor.reset()
@@ -603,7 +605,7 @@ func apply_save(data: Dictionary) -> bool:
                 _attach_generators_default()
         # заказы (выполняются до комнаты и прогрессии: открытия выводятся
         # из completed и completed_repairs)
-        orders.reset()
+        orders.reset(profile_id)
         if ok and data.get("orders") is Dictionary:
                 orders.apply_dict(data["orders"])
         # комната — ДО финального пересчёта ProgressionService: комбинированные
@@ -2271,10 +2273,10 @@ func _on_order_completed(_order_id: String, reward: Dictionary) -> void:
         # финальное сообщение о пройденном шаге (после toast заказа)
         if tutorial_advanced:
                 _tutorial_maybe_finish_toast()
-        # редкий interstitial (этап 9): награда заказа уже выдана и
-        # сохранена; попытка показа — только в безопасный момент,
-        # без очередей и повторов (см. _maybe_show_interstitial)
-        _maybe_show_interstitial()
+        # interstitial сохраняет прежние сюжетные порядковые номера;
+        # повторяющиеся заказы не создают дополнительных показов
+        if not _order_id.begins_with("repeat_"):
+                _maybe_show_interstitial()
 
 
 func _on_player_changed() -> void:

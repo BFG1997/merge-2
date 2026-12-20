@@ -1,0 +1,1229 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+WORK10_QA_OK: 720x1280: board inside viewport
+WORK10_QA_OK: 720x1280: board does not intersect other regions
+WORK10_QA_OK: 720x1280: navigation inside viewport
+WORK10_QA_OK: 720x1280: 48 cells
+WORK10_QA_OK: 720x1280: square board scale
+WORK10_QA_OK: 720x1280: cell 00 visible
+WORK10_QA_OK: 720x1280: cell 00 square
+WORK10_QA_OK: 720x1280: cell 01 visible
+WORK10_QA_OK: 720x1280: cell 01 square
+WORK10_QA_OK: 720x1280: cell 02 visible
+WORK10_QA_OK: 720x1280: cell 02 square
+WORK10_QA_OK: 720x1280: cell 03 visible
+WORK10_QA_OK: 720x1280: cell 03 square
+WORK10_QA_OK: 720x1280: cell 04 visible
+WORK10_QA_OK: 720x1280: cell 04 square
+WORK10_QA_OK: 720x1280: cell 05 visible
+WORK10_QA_OK: 720x1280: cell 05 square
+WORK10_QA_OK: 720x1280: cell 06 visible
+WORK10_QA_OK: 720x1280: cell 06 square
+WORK10_QA_OK: 720x1280: cell 07 visible
+WORK10_QA_OK: 720x1280: cell 07 square
+WORK10_QA_OK: 720x1280: cell 08 visible
+WORK10_QA_OK: 720x1280: cell 08 square
+WORK10_QA_OK: 720x1280: cell 09 visible
+WORK10_QA_OK: 720x1280: cell 09 square
+WORK10_QA_OK: 720x1280: cell 10 visible
+WORK10_QA_OK: 720x1280: cell 10 square
+WORK10_QA_OK: 720x1280: cell 11 visible
+WORK10_QA_OK: 720x1280: cell 11 square
+WORK10_QA_OK: 720x1280: cell 12 visible
+WORK10_QA_OK: 720x1280: cell 12 square
+WORK10_QA_OK: 720x1280: cell 13 visible
+WORK10_QA_OK: 720x1280: cell 13 square
+WORK10_QA_OK: 720x1280: cell 14 visible
+WORK10_QA_OK: 720x1280: cell 14 square
+WORK10_QA_OK: 720x1280: cell 15 visible
+WORK10_QA_OK: 720x1280: cell 15 square
+WORK10_QA_OK: 720x1280: cell 16 visible
+WORK10_QA_OK: 720x1280: cell 16 square
+WORK10_QA_OK: 720x1280: cell 17 visible
+WORK10_QA_OK: 720x1280: cell 17 square
+WORK10_QA_OK: 720x1280: cell 18 visible
+WORK10_QA_OK: 720x1280: cell 18 square
+WORK10_QA_OK: 720x1280: cell 19 visible
+WORK10_QA_OK: 720x1280: cell 19 square
+WORK10_QA_OK: 720x1280: cell 20 visible
+WORK10_QA_OK: 720x1280: cell 20 square
+WORK10_QA_OK: 720x1280: cell 21 visible
+WORK10_QA_OK: 720x1280: cell 21 square
+WORK10_QA_OK: 720x1280: cell 22 visible
+WORK10_QA_OK: 720x1280: cell 22 square
+WORK10_QA_OK: 720x1280: cell 23 visible
+WORK10_QA_OK: 720x1280: cell 23 square
+WORK10_QA_OK: 720x1280: cell 24 visible
+WORK10_QA_OK: 720x1280: cell 24 square
+WORK10_QA_OK: 720x1280: cell 25 visible
+WORK10_QA_OK: 720x1280: cell 25 square
+WORK10_QA_OK: 720x1280: cell 26 visible
+WORK10_QA_OK: 720x1280: cell 26 square
+WORK10_QA_OK: 720x1280: cell 27 visible
+WORK10_QA_OK: 720x1280: cell 27 square
+WORK10_QA_OK: 720x1280: cell 28 visible
+WORK10_QA_OK: 720x1280: cell 28 square
+WORK10_QA_OK: 720x1280: cell 29 visible
+WORK10_QA_OK: 720x1280: cell 29 square
+WORK10_QA_OK: 720x1280: cell 30 visible
+WORK10_QA_OK: 720x1280: cell 30 square
+WORK10_QA_OK: 720x1280: cell 31 visible
+WORK10_QA_OK: 720x1280: cell 31 square
+WORK10_QA_OK: 720x1280: cell 32 visible
+WORK10_QA_OK: 720x1280: cell 32 square
+WORK10_QA_OK: 720x1280: cell 33 visible
+WORK10_QA_OK: 720x1280: cell 33 square
+WORK10_QA_OK: 720x1280: cell 34 visible
+WORK10_QA_OK: 720x1280: cell 34 square
+WORK10_QA_OK: 720x1280: cell 35 visible
+WORK10_QA_OK: 720x1280: cell 35 square
+WORK10_QA_OK: 720x1280: cell 36 visible
+WORK10_QA_OK: 720x1280: cell 36 square
+WORK10_QA_OK: 720x1280: cell 37 visible
+WORK10_QA_OK: 720x1280: cell 37 square
+WORK10_QA_OK: 720x1280: cell 38 visible
+WORK10_QA_OK: 720x1280: cell 38 square
+WORK10_QA_OK: 720x1280: cell 39 visible
+WORK10_QA_OK: 720x1280: cell 39 square
+WORK10_QA_OK: 720x1280: cell 40 visible
+WORK10_QA_OK: 720x1280: cell 40 square
+WORK10_QA_OK: 720x1280: cell 41 visible
+WORK10_QA_OK: 720x1280: cell 41 square
+WORK10_QA_OK: 720x1280: cell 42 visible
+WORK10_QA_OK: 720x1280: cell 42 square
+WORK10_QA_OK: 720x1280: cell 43 visible
+WORK10_QA_OK: 720x1280: cell 43 square
+WORK10_QA_OK: 720x1280: cell 44 visible
+WORK10_QA_OK: 720x1280: cell 44 square
+WORK10_QA_OK: 720x1280: cell 45 visible
+WORK10_QA_OK: 720x1280: cell 45 square
+WORK10_QA_OK: 720x1280: cell 46 visible
+WORK10_QA_OK: 720x1280: cell 46 square
+WORK10_QA_OK: 720x1280: cell 47 visible
+WORK10_QA_OK: 720x1280: cell 47 square
+WORK10_QA_OK: 720x1280 readable board width after InfoArea fix
+WORK10_QA_OK: neutral status occupies reserved info area
+WORK10_QA_OK: neutral 720x1280: neutral panel visible
+WORK10_QA_OK: neutral 720x1280: neutral panel: combined minimum fits control
+WORK10_QA_OK: neutral 720x1280: neutral panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: neutral 720x1280: neutral hint: visible
+WORK10_QA_OK: neutral 720x1280: neutral hint: combined minimum fits Label
+WORK10_QA_OK: neutral 720x1280: neutral hint: font and all lines fit height
+WORK10_QA_OK: neutral 720x1280: neutral hint: no hidden lines
+WORK10_QA_OK: neutral 720x1280: neutral hint: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 720x1280: neutral hint: no clipping by ancestors
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: visible
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: combined minimum fits Label
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: font and all lines fit height
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: no hidden lines
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: no clipping by ancestors
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: visible
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: combined minimum fits Label
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: font and all lines fit height
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: no hidden lines
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: no clipping by ancestors
+WORK10_QA_OK: screenshot 01_main_neutral_720x1280
+WORK10_QA_OK: normal hint preserves board
+WORK10_QA_OK: item hint replaces neutral status
+WORK10_QA_OK: normal 720x1280: InfoArea constant 204–216 px
+WORK10_QA_OK: normal 720x1280: panel inside InfoArea
+WORK10_QA_OK: normal 720x1280: panel: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: chain: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: chain: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: item_info_title: visible
+WORK10_QA_OK: normal 720x1280: item_info_title: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: item_info_title: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: item_info_title: no hidden lines
+WORK10_QA_OK: normal 720x1280: item_info_title: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: item_info_title: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: item_info_description: visible
+WORK10_QA_OK: normal 720x1280: item_info_description: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: item_info_description: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: item_info_description: no hidden lines
+WORK10_QA_OK: normal 720x1280: item_info_description: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: item_info_description: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: item_info_source: visible
+WORK10_QA_OK: normal 720x1280: item_info_source: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: item_info_source: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: item_info_source: no hidden lines
+WORK10_QA_OK: normal 720x1280: item_info_source: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: item_info_source: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: level slot 1: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level slot 1: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level 1 label: visible
+WORK10_QA_OK: normal 720x1280: level 1 label: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: level 1 label: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: level 1 label: no hidden lines
+WORK10_QA_OK: normal 720x1280: level 1 label: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: level 1 label: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: level 1 font not reduced
+WORK10_QA_OK: normal 720x1280: level 1 label above navigation with margin
+WORK10_QA_OK: normal 720x1280: level slot 2: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level slot 2: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level 2 label: visible
+WORK10_QA_OK: normal 720x1280: level 2 label: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: level 2 label: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: level 2 label: no hidden lines
+WORK10_QA_OK: normal 720x1280: level 2 label: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: level 2 label: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: level 2 font not reduced
+WORK10_QA_OK: normal 720x1280: level 2 label above navigation with margin
+WORK10_QA_OK: normal 720x1280: level slot 3: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level slot 3: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level 3 label: visible
+WORK10_QA_OK: normal 720x1280: level 3 label: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: level 3 label: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: level 3 label: no hidden lines
+WORK10_QA_OK: normal 720x1280: level 3 label: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: level 3 label: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: level 3 font not reduced
+WORK10_QA_OK: normal 720x1280: level 3 label above navigation with margin
+WORK10_QA_OK: normal 720x1280: level slot 4: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level slot 4: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level 4 label: visible
+WORK10_QA_OK: normal 720x1280: level 4 label: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: level 4 label: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: level 4 label: no hidden lines
+WORK10_QA_OK: normal 720x1280: level 4 label: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: level 4 label: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: level 4 font not reduced
+WORK10_QA_OK: normal 720x1280: level 4 label above navigation with margin
+WORK10_QA_OK: normal 720x1280: level slot 5: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level slot 5: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level 5 label: visible
+WORK10_QA_OK: normal 720x1280: level 5 label: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: level 5 label: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: level 5 label: no hidden lines
+WORK10_QA_OK: normal 720x1280: level 5 label: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: level 5 label: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: level 5 font not reduced
+WORK10_QA_OK: normal 720x1280: level 5 label above navigation with margin
+WORK10_QA_OK: normal 720x1280: level slot 6: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level slot 6: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: normal 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: normal 720x1280: level content unclipped
+WORK10_QA_OK: normal 720x1280: level 6 label: visible
+WORK10_QA_OK: normal 720x1280: level 6 label: combined minimum fits Label
+WORK10_QA_OK: normal 720x1280: level 6 label: font and all lines fit height
+WORK10_QA_OK: normal 720x1280: level 6 label: no hidden lines
+WORK10_QA_OK: normal 720x1280: level 6 label: max_lines_visible does not truncate
+WORK10_QA_OK: normal 720x1280: level 6 label: no clipping by ancestors
+WORK10_QA_OK: normal 720x1280: level 6 font not reduced
+WORK10_QA_OK: normal 720x1280: level 6 label above navigation with margin
+WORK10_QA_OK: normal 720x1280: all six level labels checked
+WORK10_QA_OK: normal 720x1280: chain does not intersect navigation
+WORK10_QA_OK: screenshot 02_main_normal_hint
+WORK10_QA_OK: final hint preserves board
+WORK10_QA_OK: bunny 720x1280: InfoArea constant 204–216 px
+WORK10_QA_OK: bunny 720x1280: panel inside InfoArea
+WORK10_QA_OK: bunny 720x1280: panel: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: chain: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: chain: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: item_info_title: visible
+WORK10_QA_OK: bunny 720x1280: item_info_title: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: item_info_title: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: item_info_title: no hidden lines
+WORK10_QA_OK: bunny 720x1280: item_info_title: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: item_info_title: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: item_info_description: visible
+WORK10_QA_OK: bunny 720x1280: item_info_description: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: item_info_description: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: item_info_description: no hidden lines
+WORK10_QA_OK: bunny 720x1280: item_info_description: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: item_info_description: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: item_info_source: visible
+WORK10_QA_OK: bunny 720x1280: item_info_source: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: item_info_source: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: item_info_source: no hidden lines
+WORK10_QA_OK: bunny 720x1280: item_info_source: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: item_info_source: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: maximum level: visible
+WORK10_QA_OK: bunny 720x1280: maximum level: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: maximum level: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: maximum level: no hidden lines
+WORK10_QA_OK: bunny 720x1280: maximum level: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: maximum level: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: level slot 1: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level slot 1: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level 1 label: visible
+WORK10_QA_OK: bunny 720x1280: level 1 label: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: level 1 label: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: level 1 label: no hidden lines
+WORK10_QA_OK: bunny 720x1280: level 1 label: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: level 1 label: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: level 1 font not reduced
+WORK10_QA_OK: bunny 720x1280: level 1 label above navigation with margin
+WORK10_QA_OK: bunny 720x1280: level slot 2: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level slot 2: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level 2 label: visible
+WORK10_QA_OK: bunny 720x1280: level 2 label: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: level 2 label: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: level 2 label: no hidden lines
+WORK10_QA_OK: bunny 720x1280: level 2 label: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: level 2 label: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: level 2 font not reduced
+WORK10_QA_OK: bunny 720x1280: level 2 label above navigation with margin
+WORK10_QA_OK: bunny 720x1280: level slot 3: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level slot 3: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level 3 label: visible
+WORK10_QA_OK: bunny 720x1280: level 3 label: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: level 3 label: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: level 3 label: no hidden lines
+WORK10_QA_OK: bunny 720x1280: level 3 label: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: level 3 label: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: level 3 font not reduced
+WORK10_QA_OK: bunny 720x1280: level 3 label above navigation with margin
+WORK10_QA_OK: bunny 720x1280: level slot 4: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level slot 4: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level 4 label: visible
+WORK10_QA_OK: bunny 720x1280: level 4 label: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: level 4 label: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: level 4 label: no hidden lines
+WORK10_QA_OK: bunny 720x1280: level 4 label: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: level 4 label: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: level 4 font not reduced
+WORK10_QA_OK: bunny 720x1280: level 4 label above navigation with margin
+WORK10_QA_OK: bunny 720x1280: level slot 5: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level slot 5: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level 5 label: visible
+WORK10_QA_OK: bunny 720x1280: level 5 label: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: level 5 label: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: level 5 label: no hidden lines
+WORK10_QA_OK: bunny 720x1280: level 5 label: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: level 5 label: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: level 5 font not reduced
+WORK10_QA_OK: bunny 720x1280: level 5 label above navigation with margin
+WORK10_QA_OK: bunny 720x1280: level slot 6: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level slot 6: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: bunny 720x1280: level content unclipped
+WORK10_QA_OK: bunny 720x1280: level 6 label: visible
+WORK10_QA_OK: bunny 720x1280: level 6 label: combined minimum fits Label
+WORK10_QA_OK: bunny 720x1280: level 6 label: font and all lines fit height
+WORK10_QA_OK: bunny 720x1280: level 6 label: no hidden lines
+WORK10_QA_OK: bunny 720x1280: level 6 label: max_lines_visible does not truncate
+WORK10_QA_OK: bunny 720x1280: level 6 label: no clipping by ancestors
+WORK10_QA_OK: bunny 720x1280: level 6 font not reduced
+WORK10_QA_OK: bunny 720x1280: level 6 label above navigation with margin
+WORK10_QA_OK: bunny 720x1280: all six level labels checked
+WORK10_QA_OK: bunny 720x1280: chain does not intersect navigation
+WORK10_QA_OK: screenshot 03_main_final_hint
+WORK10_QA_OK: long two-line hint preserves board
+WORK10_QA_OK: long quote occupies two lines
+WORK10_QA_OK: long name and two lines 720x1280: InfoArea constant 204–216 px
+WORK10_QA_OK: long name and two lines 720x1280: panel inside InfoArea
+WORK10_QA_OK: long name and two lines 720x1280: panel: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: chain: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: chain: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: item_info_title: visible
+WORK10_QA_OK: long name and two lines 720x1280: item_info_title: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: item_info_title: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: item_info_title: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: item_info_title: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: item_info_title: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: item_info_description: visible
+WORK10_QA_OK: long name and two lines 720x1280: item_info_description: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: item_info_description: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: item_info_description: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: item_info_description: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: item_info_description: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: item_info_source: visible
+WORK10_QA_OK: long name and two lines 720x1280: item_info_source: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: item_info_source: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: item_info_source: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: item_info_source: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: item_info_source: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: level slot 1: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level slot 1: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level 1 label: visible
+WORK10_QA_OK: long name and two lines 720x1280: level 1 label: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: level 1 label: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: level 1 label: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: level 1 label: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: level 1 label: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: level 1 font not reduced
+WORK10_QA_OK: long name and two lines 720x1280: level 1 label above navigation with margin
+WORK10_QA_OK: long name and two lines 720x1280: level slot 2: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level slot 2: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level 2 label: visible
+WORK10_QA_OK: long name and two lines 720x1280: level 2 label: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: level 2 label: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: level 2 label: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: level 2 label: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: level 2 label: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: level 2 font not reduced
+WORK10_QA_OK: long name and two lines 720x1280: level 2 label above navigation with margin
+WORK10_QA_OK: long name and two lines 720x1280: level slot 3: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level slot 3: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level 3 label: visible
+WORK10_QA_OK: long name and two lines 720x1280: level 3 label: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: level 3 label: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: level 3 label: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: level 3 label: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: level 3 label: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: level 3 font not reduced
+WORK10_QA_OK: long name and two lines 720x1280: level 3 label above navigation with margin
+WORK10_QA_OK: long name and two lines 720x1280: level slot 4: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level slot 4: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level 4 label: visible
+WORK10_QA_OK: long name and two lines 720x1280: level 4 label: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: level 4 label: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: level 4 label: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: level 4 label: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: level 4 label: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: level 4 font not reduced
+WORK10_QA_OK: long name and two lines 720x1280: level 4 label above navigation with margin
+WORK10_QA_OK: long name and two lines 720x1280: level slot 5: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level slot 5: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level 5 label: visible
+WORK10_QA_OK: long name and two lines 720x1280: level 5 label: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: level 5 label: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: level 5 label: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: level 5 label: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: level 5 label: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: level 5 font not reduced
+WORK10_QA_OK: long name and two lines 720x1280: level 5 label above navigation with margin
+WORK10_QA_OK: long name and two lines 720x1280: level slot 6: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level slot 6: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: long name and two lines 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: long name and two lines 720x1280: level content unclipped
+WORK10_QA_OK: long name and two lines 720x1280: level 6 label: visible
+WORK10_QA_OK: long name and two lines 720x1280: level 6 label: combined minimum fits Label
+WORK10_QA_OK: long name and two lines 720x1280: level 6 label: font and all lines fit height
+WORK10_QA_OK: long name and two lines 720x1280: level 6 label: no hidden lines
+WORK10_QA_OK: long name and two lines 720x1280: level 6 label: max_lines_visible does not truncate
+WORK10_QA_OK: long name and two lines 720x1280: level 6 label: no clipping by ancestors
+WORK10_QA_OK: long name and two lines 720x1280: level 6 font not reduced
+WORK10_QA_OK: long name and two lines 720x1280: level 6 label above navigation with margin
+WORK10_QA_OK: long name and two lines 720x1280: all six level labels checked
+WORK10_QA_OK: long name and two lines 720x1280: chain does not intersect navigation
+WORK10_QA_OK: screenshot 10_long_name_two_lines
+WORK10_QA_OK: neutral status restores without board resize
+WORK10_QA_OK: neutral status restored
+WORK10_QA_OK: three orders include ready order
+WORK10_QA_OK: screenshot 04_three_orders_ready
+WORK10_QA_OK: multi-order setup repair remove_boxes
+WORK10_QA_OK: multi-order setup repair clean_floor
+WORK10_QA_OK: multi-order setup repair repair_walls
+WORK10_QA_OK: multi-order setup repair repair_window
+WORK10_QA_OK: multi-requirement order has compact fixed group
+WORK10_QA_OK: screenshot 05_multi_requirement_order
+WORK10_QA_OK: tutorial visible
+WORK10_QA_OK: tutorial replaces neutral status
+WORK10_QA_OK: tutorial preserves board
+WORK10_QA_OK: screenshot 06_tutorial
+WORK10_QA_OK: screenshot 07_inventory
+WORK10_QA_OK: neutral 720x1280: neutral panel visible
+WORK10_QA_OK: neutral 720x1280: neutral panel: combined minimum fits control
+WORK10_QA_OK: neutral 720x1280: neutral panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: neutral 720x1280: neutral hint: visible
+WORK10_QA_OK: neutral 720x1280: neutral hint: combined minimum fits Label
+WORK10_QA_OK: neutral 720x1280: neutral hint: font and all lines fit height
+WORK10_QA_OK: neutral 720x1280: neutral hint: no hidden lines
+WORK10_QA_OK: neutral 720x1280: neutral hint: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 720x1280: neutral hint: no clipping by ancestors
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: visible
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: combined minimum fits Label
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: font and all lines fit height
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: no hidden lines
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 720x1280: neutral generator workshop_box: no clipping by ancestors
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: visible
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: combined minimum fits Label
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: font and all lines fit height
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: no hidden lines
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 720x1280: neutral generator pantry: no clipping by ancestors
+WORK10_QA_OK: screenshot 08_main_720x1280
+WORK10_QA_OK: 600x1000: board inside viewport
+WORK10_QA_OK: 600x1000: board does not intersect other regions
+WORK10_QA_OK: 600x1000: navigation inside viewport
+WORK10_QA_OK: 600x1000: 48 cells
+WORK10_QA_OK: 600x1000: square board scale
+WORK10_QA_OK: 600x1000: cell 00 visible
+WORK10_QA_OK: 600x1000: cell 00 square
+WORK10_QA_OK: 600x1000: cell 01 visible
+WORK10_QA_OK: 600x1000: cell 01 square
+WORK10_QA_OK: 600x1000: cell 02 visible
+WORK10_QA_OK: 600x1000: cell 02 square
+WORK10_QA_OK: 600x1000: cell 03 visible
+WORK10_QA_OK: 600x1000: cell 03 square
+WORK10_QA_OK: 600x1000: cell 04 visible
+WORK10_QA_OK: 600x1000: cell 04 square
+WORK10_QA_OK: 600x1000: cell 05 visible
+WORK10_QA_OK: 600x1000: cell 05 square
+WORK10_QA_OK: 600x1000: cell 06 visible
+WORK10_QA_OK: 600x1000: cell 06 square
+WORK10_QA_OK: 600x1000: cell 07 visible
+WORK10_QA_OK: 600x1000: cell 07 square
+WORK10_QA_OK: 600x1000: cell 08 visible
+WORK10_QA_OK: 600x1000: cell 08 square
+WORK10_QA_OK: 600x1000: cell 09 visible
+WORK10_QA_OK: 600x1000: cell 09 square
+WORK10_QA_OK: 600x1000: cell 10 visible
+WORK10_QA_OK: 600x1000: cell 10 square
+WORK10_QA_OK: 600x1000: cell 11 visible
+WORK10_QA_OK: 600x1000: cell 11 square
+WORK10_QA_OK: 600x1000: cell 12 visible
+WORK10_QA_OK: 600x1000: cell 12 square
+WORK10_QA_OK: 600x1000: cell 13 visible
+WORK10_QA_OK: 600x1000: cell 13 square
+WORK10_QA_OK: 600x1000: cell 14 visible
+WORK10_QA_OK: 600x1000: cell 14 square
+WORK10_QA_OK: 600x1000: cell 15 visible
+WORK10_QA_OK: 600x1000: cell 15 square
+WORK10_QA_OK: 600x1000: cell 16 visible
+WORK10_QA_OK: 600x1000: cell 16 square
+WORK10_QA_OK: 600x1000: cell 17 visible
+WORK10_QA_OK: 600x1000: cell 17 square
+WORK10_QA_OK: 600x1000: cell 18 visible
+WORK10_QA_OK: 600x1000: cell 18 square
+WORK10_QA_OK: 600x1000: cell 19 visible
+WORK10_QA_OK: 600x1000: cell 19 square
+WORK10_QA_OK: 600x1000: cell 20 visible
+WORK10_QA_OK: 600x1000: cell 20 square
+WORK10_QA_OK: 600x1000: cell 21 visible
+WORK10_QA_OK: 600x1000: cell 21 square
+WORK10_QA_OK: 600x1000: cell 22 visible
+WORK10_QA_OK: 600x1000: cell 22 square
+WORK10_QA_OK: 600x1000: cell 23 visible
+WORK10_QA_OK: 600x1000: cell 23 square
+WORK10_QA_OK: 600x1000: cell 24 visible
+WORK10_QA_OK: 600x1000: cell 24 square
+WORK10_QA_OK: 600x1000: cell 25 visible
+WORK10_QA_OK: 600x1000: cell 25 square
+WORK10_QA_OK: 600x1000: cell 26 visible
+WORK10_QA_OK: 600x1000: cell 26 square
+WORK10_QA_OK: 600x1000: cell 27 visible
+WORK10_QA_OK: 600x1000: cell 27 square
+WORK10_QA_OK: 600x1000: cell 28 visible
+WORK10_QA_OK: 600x1000: cell 28 square
+WORK10_QA_OK: 600x1000: cell 29 visible
+WORK10_QA_OK: 600x1000: cell 29 square
+WORK10_QA_OK: 600x1000: cell 30 visible
+WORK10_QA_OK: 600x1000: cell 30 square
+WORK10_QA_OK: 600x1000: cell 31 visible
+WORK10_QA_OK: 600x1000: cell 31 square
+WORK10_QA_OK: 600x1000: cell 32 visible
+WORK10_QA_OK: 600x1000: cell 32 square
+WORK10_QA_OK: 600x1000: cell 33 visible
+WORK10_QA_OK: 600x1000: cell 33 square
+WORK10_QA_OK: 600x1000: cell 34 visible
+WORK10_QA_OK: 600x1000: cell 34 square
+WORK10_QA_OK: 600x1000: cell 35 visible
+WORK10_QA_OK: 600x1000: cell 35 square
+WORK10_QA_OK: 600x1000: cell 36 visible
+WORK10_QA_OK: 600x1000: cell 36 square
+WORK10_QA_OK: 600x1000: cell 37 visible
+WORK10_QA_OK: 600x1000: cell 37 square
+WORK10_QA_OK: 600x1000: cell 38 visible
+WORK10_QA_OK: 600x1000: cell 38 square
+WORK10_QA_OK: 600x1000: cell 39 visible
+WORK10_QA_OK: 600x1000: cell 39 square
+WORK10_QA_OK: 600x1000: cell 40 visible
+WORK10_QA_OK: 600x1000: cell 40 square
+WORK10_QA_OK: 600x1000: cell 41 visible
+WORK10_QA_OK: 600x1000: cell 41 square
+WORK10_QA_OK: 600x1000: cell 42 visible
+WORK10_QA_OK: 600x1000: cell 42 square
+WORK10_QA_OK: 600x1000: cell 43 visible
+WORK10_QA_OK: 600x1000: cell 43 square
+WORK10_QA_OK: 600x1000: cell 44 visible
+WORK10_QA_OK: 600x1000: cell 44 square
+WORK10_QA_OK: 600x1000: cell 45 visible
+WORK10_QA_OK: 600x1000: cell 45 square
+WORK10_QA_OK: 600x1000: cell 46 visible
+WORK10_QA_OK: 600x1000: cell 46 square
+WORK10_QA_OK: 600x1000: cell 47 visible
+WORK10_QA_OK: 600x1000: cell 47 square
+WORK10_QA_OK: neutral 600x1000: neutral panel visible
+WORK10_QA_OK: neutral 600x1000: neutral panel: combined minimum fits control
+WORK10_QA_OK: neutral 600x1000: neutral panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: neutral 600x1000: neutral hint: visible
+WORK10_QA_OK: neutral 600x1000: neutral hint: combined minimum fits Label
+WORK10_QA_OK: neutral 600x1000: neutral hint: font and all lines fit height
+WORK10_QA_OK: neutral 600x1000: neutral hint: no hidden lines
+WORK10_QA_OK: neutral 600x1000: neutral hint: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 600x1000: neutral hint: no clipping by ancestors
+WORK10_QA_OK: neutral 600x1000: neutral generator workshop_box: visible
+WORK10_QA_OK: neutral 600x1000: neutral generator workshop_box: combined minimum fits Label
+WORK10_QA_OK: neutral 600x1000: neutral generator workshop_box: font and all lines fit height
+WORK10_QA_OK: neutral 600x1000: neutral generator workshop_box: no hidden lines
+WORK10_QA_OK: neutral 600x1000: neutral generator workshop_box: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 600x1000: neutral generator workshop_box: no clipping by ancestors
+WORK10_QA_OK: neutral 600x1000: neutral generator pantry: visible
+WORK10_QA_OK: neutral 600x1000: neutral generator pantry: combined minimum fits Label
+WORK10_QA_OK: neutral 600x1000: neutral generator pantry: font and all lines fit height
+WORK10_QA_OK: neutral 600x1000: neutral generator pantry: no hidden lines
+WORK10_QA_OK: neutral 600x1000: neutral generator pantry: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 600x1000: neutral generator pantry: no clipping by ancestors
+WORK10_QA_OK: screenshot 08_main_600x1000
+WORK10_QA_OK: 540x960: board inside viewport
+WORK10_QA_OK: 540x960: board does not intersect other regions
+WORK10_QA_OK: 540x960: navigation inside viewport
+WORK10_QA_OK: 540x960: 48 cells
+WORK10_QA_OK: 540x960: square board scale
+WORK10_QA_OK: 540x960: cell 00 visible
+WORK10_QA_OK: 540x960: cell 00 square
+WORK10_QA_OK: 540x960: cell 01 visible
+WORK10_QA_OK: 540x960: cell 01 square
+WORK10_QA_OK: 540x960: cell 02 visible
+WORK10_QA_OK: 540x960: cell 02 square
+WORK10_QA_OK: 540x960: cell 03 visible
+WORK10_QA_OK: 540x960: cell 03 square
+WORK10_QA_OK: 540x960: cell 04 visible
+WORK10_QA_OK: 540x960: cell 04 square
+WORK10_QA_OK: 540x960: cell 05 visible
+WORK10_QA_OK: 540x960: cell 05 square
+WORK10_QA_OK: 540x960: cell 06 visible
+WORK10_QA_OK: 540x960: cell 06 square
+WORK10_QA_OK: 540x960: cell 07 visible
+WORK10_QA_OK: 540x960: cell 07 square
+WORK10_QA_OK: 540x960: cell 08 visible
+WORK10_QA_OK: 540x960: cell 08 square
+WORK10_QA_OK: 540x960: cell 09 visible
+WORK10_QA_OK: 540x960: cell 09 square
+WORK10_QA_OK: 540x960: cell 10 visible
+WORK10_QA_OK: 540x960: cell 10 square
+WORK10_QA_OK: 540x960: cell 11 visible
+WORK10_QA_OK: 540x960: cell 11 square
+WORK10_QA_OK: 540x960: cell 12 visible
+WORK10_QA_OK: 540x960: cell 12 square
+WORK10_QA_OK: 540x960: cell 13 visible
+WORK10_QA_OK: 540x960: cell 13 square
+WORK10_QA_OK: 540x960: cell 14 visible
+WORK10_QA_OK: 540x960: cell 14 square
+WORK10_QA_OK: 540x960: cell 15 visible
+WORK10_QA_OK: 540x960: cell 15 square
+WORK10_QA_OK: 540x960: cell 16 visible
+WORK10_QA_OK: 540x960: cell 16 square
+WORK10_QA_OK: 540x960: cell 17 visible
+WORK10_QA_OK: 540x960: cell 17 square
+WORK10_QA_OK: 540x960: cell 18 visible
+WORK10_QA_OK: 540x960: cell 18 square
+WORK10_QA_OK: 540x960: cell 19 visible
+WORK10_QA_OK: 540x960: cell 19 square
+WORK10_QA_OK: 540x960: cell 20 visible
+WORK10_QA_OK: 540x960: cell 20 square
+WORK10_QA_OK: 540x960: cell 21 visible
+WORK10_QA_OK: 540x960: cell 21 square
+WORK10_QA_OK: 540x960: cell 22 visible
+WORK10_QA_OK: 540x960: cell 22 square
+WORK10_QA_OK: 540x960: cell 23 visible
+WORK10_QA_OK: 540x960: cell 23 square
+WORK10_QA_OK: 540x960: cell 24 visible
+WORK10_QA_OK: 540x960: cell 24 square
+WORK10_QA_OK: 540x960: cell 25 visible
+WORK10_QA_OK: 540x960: cell 25 square
+WORK10_QA_OK: 540x960: cell 26 visible
+WORK10_QA_OK: 540x960: cell 26 square
+WORK10_QA_OK: 540x960: cell 27 visible
+WORK10_QA_OK: 540x960: cell 27 square
+WORK10_QA_OK: 540x960: cell 28 visible
+WORK10_QA_OK: 540x960: cell 28 square
+WORK10_QA_OK: 540x960: cell 29 visible
+WORK10_QA_OK: 540x960: cell 29 square
+WORK10_QA_OK: 540x960: cell 30 visible
+WORK10_QA_OK: 540x960: cell 30 square
+WORK10_QA_OK: 540x960: cell 31 visible
+WORK10_QA_OK: 540x960: cell 31 square
+WORK10_QA_OK: 540x960: cell 32 visible
+WORK10_QA_OK: 540x960: cell 32 square
+WORK10_QA_OK: 540x960: cell 33 visible
+WORK10_QA_OK: 540x960: cell 33 square
+WORK10_QA_OK: 540x960: cell 34 visible
+WORK10_QA_OK: 540x960: cell 34 square
+WORK10_QA_OK: 540x960: cell 35 visible
+WORK10_QA_OK: 540x960: cell 35 square
+WORK10_QA_OK: 540x960: cell 36 visible
+WORK10_QA_OK: 540x960: cell 36 square
+WORK10_QA_OK: 540x960: cell 37 visible
+WORK10_QA_OK: 540x960: cell 37 square
+WORK10_QA_OK: 540x960: cell 38 visible
+WORK10_QA_OK: 540x960: cell 38 square
+WORK10_QA_OK: 540x960: cell 39 visible
+WORK10_QA_OK: 540x960: cell 39 square
+WORK10_QA_OK: 540x960: cell 40 visible
+WORK10_QA_OK: 540x960: cell 40 square
+WORK10_QA_OK: 540x960: cell 41 visible
+WORK10_QA_OK: 540x960: cell 41 square
+WORK10_QA_OK: 540x960: cell 42 visible
+WORK10_QA_OK: 540x960: cell 42 square
+WORK10_QA_OK: 540x960: cell 43 visible
+WORK10_QA_OK: 540x960: cell 43 square
+WORK10_QA_OK: 540x960: cell 44 visible
+WORK10_QA_OK: 540x960: cell 44 square
+WORK10_QA_OK: 540x960: cell 45 visible
+WORK10_QA_OK: 540x960: cell 45 square
+WORK10_QA_OK: 540x960: cell 46 visible
+WORK10_QA_OK: 540x960: cell 46 square
+WORK10_QA_OK: 540x960: cell 47 visible
+WORK10_QA_OK: 540x960: cell 47 square
+WORK10_QA_OK: neutral 540x960: neutral panel visible
+WORK10_QA_OK: neutral 540x960: neutral panel: combined minimum fits control
+WORK10_QA_OK: neutral 540x960: neutral panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: neutral 540x960: neutral hint: visible
+WORK10_QA_OK: neutral 540x960: neutral hint: combined minimum fits Label
+WORK10_QA_OK: neutral 540x960: neutral hint: font and all lines fit height
+WORK10_QA_OK: neutral 540x960: neutral hint: no hidden lines
+WORK10_QA_OK: neutral 540x960: neutral hint: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 540x960: neutral hint: no clipping by ancestors
+WORK10_QA_OK: neutral 540x960: neutral generator workshop_box: visible
+WORK10_QA_OK: neutral 540x960: neutral generator workshop_box: combined minimum fits Label
+WORK10_QA_OK: neutral 540x960: neutral generator workshop_box: font and all lines fit height
+WORK10_QA_OK: neutral 540x960: neutral generator workshop_box: no hidden lines
+WORK10_QA_OK: neutral 540x960: neutral generator workshop_box: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 540x960: neutral generator workshop_box: no clipping by ancestors
+WORK10_QA_OK: neutral 540x960: neutral generator pantry: visible
+WORK10_QA_OK: neutral 540x960: neutral generator pantry: combined minimum fits Label
+WORK10_QA_OK: neutral 540x960: neutral generator pantry: font and all lines fit height
+WORK10_QA_OK: neutral 540x960: neutral generator pantry: no hidden lines
+WORK10_QA_OK: neutral 540x960: neutral generator pantry: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 540x960: neutral generator pantry: no clipping by ancestors
+WORK10_QA_OK: screenshot 08_main_540x960
+WORK10_QA_OK: 1920x1080: board inside viewport
+WORK10_QA_OK: 1920x1080: board does not intersect other regions
+WORK10_QA_OK: 1920x1080: navigation inside viewport
+WORK10_QA_OK: 1920x1080: 48 cells
+WORK10_QA_OK: 1920x1080: square board scale
+WORK10_QA_OK: 1920x1080: cell 00 visible
+WORK10_QA_OK: 1920x1080: cell 00 square
+WORK10_QA_OK: 1920x1080: cell 01 visible
+WORK10_QA_OK: 1920x1080: cell 01 square
+WORK10_QA_OK: 1920x1080: cell 02 visible
+WORK10_QA_OK: 1920x1080: cell 02 square
+WORK10_QA_OK: 1920x1080: cell 03 visible
+WORK10_QA_OK: 1920x1080: cell 03 square
+WORK10_QA_OK: 1920x1080: cell 04 visible
+WORK10_QA_OK: 1920x1080: cell 04 square
+WORK10_QA_OK: 1920x1080: cell 05 visible
+WORK10_QA_OK: 1920x1080: cell 05 square
+WORK10_QA_OK: 1920x1080: cell 06 visible
+WORK10_QA_OK: 1920x1080: cell 06 square
+WORK10_QA_OK: 1920x1080: cell 07 visible
+WORK10_QA_OK: 1920x1080: cell 07 square
+WORK10_QA_OK: 1920x1080: cell 08 visible
+WORK10_QA_OK: 1920x1080: cell 08 square
+WORK10_QA_OK: 1920x1080: cell 09 visible
+WORK10_QA_OK: 1920x1080: cell 09 square
+WORK10_QA_OK: 1920x1080: cell 10 visible
+WORK10_QA_OK: 1920x1080: cell 10 square
+WORK10_QA_OK: 1920x1080: cell 11 visible
+WORK10_QA_OK: 1920x1080: cell 11 square
+WORK10_QA_OK: 1920x1080: cell 12 visible
+WORK10_QA_OK: 1920x1080: cell 12 square
+WORK10_QA_OK: 1920x1080: cell 13 visible
+WORK10_QA_OK: 1920x1080: cell 13 square
+WORK10_QA_OK: 1920x1080: cell 14 visible
+WORK10_QA_OK: 1920x1080: cell 14 square
+WORK10_QA_OK: 1920x1080: cell 15 visible
+WORK10_QA_OK: 1920x1080: cell 15 square
+WORK10_QA_OK: 1920x1080: cell 16 visible
+WORK10_QA_OK: 1920x1080: cell 16 square
+WORK10_QA_OK: 1920x1080: cell 17 visible
+WORK10_QA_OK: 1920x1080: cell 17 square
+WORK10_QA_OK: 1920x1080: cell 18 visible
+WORK10_QA_OK: 1920x1080: cell 18 square
+WORK10_QA_OK: 1920x1080: cell 19 visible
+WORK10_QA_OK: 1920x1080: cell 19 square
+WORK10_QA_OK: 1920x1080: cell 20 visible
+WORK10_QA_OK: 1920x1080: cell 20 square
+WORK10_QA_OK: 1920x1080: cell 21 visible
+WORK10_QA_OK: 1920x1080: cell 21 square
+WORK10_QA_OK: 1920x1080: cell 22 visible
+WORK10_QA_OK: 1920x1080: cell 22 square
+WORK10_QA_OK: 1920x1080: cell 23 visible
+WORK10_QA_OK: 1920x1080: cell 23 square
+WORK10_QA_OK: 1920x1080: cell 24 visible
+WORK10_QA_OK: 1920x1080: cell 24 square
+WORK10_QA_OK: 1920x1080: cell 25 visible
+WORK10_QA_OK: 1920x1080: cell 25 square
+WORK10_QA_OK: 1920x1080: cell 26 visible
+WORK10_QA_OK: 1920x1080: cell 26 square
+WORK10_QA_OK: 1920x1080: cell 27 visible
+WORK10_QA_OK: 1920x1080: cell 27 square
+WORK10_QA_OK: 1920x1080: cell 28 visible
+WORK10_QA_OK: 1920x1080: cell 28 square
+WORK10_QA_OK: 1920x1080: cell 29 visible
+WORK10_QA_OK: 1920x1080: cell 29 square
+WORK10_QA_OK: 1920x1080: cell 30 visible
+WORK10_QA_OK: 1920x1080: cell 30 square
+WORK10_QA_OK: 1920x1080: cell 31 visible
+WORK10_QA_OK: 1920x1080: cell 31 square
+WORK10_QA_OK: 1920x1080: cell 32 visible
+WORK10_QA_OK: 1920x1080: cell 32 square
+WORK10_QA_OK: 1920x1080: cell 33 visible
+WORK10_QA_OK: 1920x1080: cell 33 square
+WORK10_QA_OK: 1920x1080: cell 34 visible
+WORK10_QA_OK: 1920x1080: cell 34 square
+WORK10_QA_OK: 1920x1080: cell 35 visible
+WORK10_QA_OK: 1920x1080: cell 35 square
+WORK10_QA_OK: 1920x1080: cell 36 visible
+WORK10_QA_OK: 1920x1080: cell 36 square
+WORK10_QA_OK: 1920x1080: cell 37 visible
+WORK10_QA_OK: 1920x1080: cell 37 square
+WORK10_QA_OK: 1920x1080: cell 38 visible
+WORK10_QA_OK: 1920x1080: cell 38 square
+WORK10_QA_OK: 1920x1080: cell 39 visible
+WORK10_QA_OK: 1920x1080: cell 39 square
+WORK10_QA_OK: 1920x1080: cell 40 visible
+WORK10_QA_OK: 1920x1080: cell 40 square
+WORK10_QA_OK: 1920x1080: cell 41 visible
+WORK10_QA_OK: 1920x1080: cell 41 square
+WORK10_QA_OK: 1920x1080: cell 42 visible
+WORK10_QA_OK: 1920x1080: cell 42 square
+WORK10_QA_OK: 1920x1080: cell 43 visible
+WORK10_QA_OK: 1920x1080: cell 43 square
+WORK10_QA_OK: 1920x1080: cell 44 visible
+WORK10_QA_OK: 1920x1080: cell 44 square
+WORK10_QA_OK: 1920x1080: cell 45 visible
+WORK10_QA_OK: 1920x1080: cell 45 square
+WORK10_QA_OK: 1920x1080: cell 46 visible
+WORK10_QA_OK: 1920x1080: cell 46 square
+WORK10_QA_OK: 1920x1080: cell 47 visible
+WORK10_QA_OK: 1920x1080: cell 47 square
+WORK10_QA_OK: neutral 1920x1080: neutral panel visible
+WORK10_QA_OK: neutral 1920x1080: neutral panel: combined minimum fits control
+WORK10_QA_OK: neutral 1920x1080: neutral panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: neutral 1920x1080: neutral hint: visible
+WORK10_QA_OK: neutral 1920x1080: neutral hint: combined minimum fits Label
+WORK10_QA_OK: neutral 1920x1080: neutral hint: font and all lines fit height
+WORK10_QA_OK: neutral 1920x1080: neutral hint: no hidden lines
+WORK10_QA_OK: neutral 1920x1080: neutral hint: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 1920x1080: neutral hint: no clipping by ancestors
+WORK10_QA_OK: neutral 1920x1080: neutral generator workshop_box: visible
+WORK10_QA_OK: neutral 1920x1080: neutral generator workshop_box: combined minimum fits Label
+WORK10_QA_OK: neutral 1920x1080: neutral generator workshop_box: font and all lines fit height
+WORK10_QA_OK: neutral 1920x1080: neutral generator workshop_box: no hidden lines
+WORK10_QA_OK: neutral 1920x1080: neutral generator workshop_box: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 1920x1080: neutral generator workshop_box: no clipping by ancestors
+WORK10_QA_OK: neutral 1920x1080: neutral generator pantry: visible
+WORK10_QA_OK: neutral 1920x1080: neutral generator pantry: combined minimum fits Label
+WORK10_QA_OK: neutral 1920x1080: neutral generator pantry: font and all lines fit height
+WORK10_QA_OK: neutral 1920x1080: neutral generator pantry: no hidden lines
+WORK10_QA_OK: neutral 1920x1080: neutral generator pantry: max_lines_visible does not truncate
+WORK10_QA_OK: neutral 1920x1080: neutral generator pantry: no clipping by ancestors
+WORK10_QA_OK: screenshot 08_main_1920x1080
+WORK10_QA_OK: resized bunny 600x1000: InfoArea constant 204–216 px
+WORK10_QA_OK: resized bunny 600x1000: panel inside InfoArea
+WORK10_QA_OK: resized bunny 600x1000: panel: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: chain: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: chain: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: item_info_title: visible
+WORK10_QA_OK: resized bunny 600x1000: item_info_title: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: item_info_title: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: item_info_title: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: item_info_title: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: item_info_title: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: item_info_description: visible
+WORK10_QA_OK: resized bunny 600x1000: item_info_description: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: item_info_description: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: item_info_description: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: item_info_description: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: item_info_description: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: item_info_source: visible
+WORK10_QA_OK: resized bunny 600x1000: item_info_source: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: item_info_source: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: item_info_source: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: item_info_source: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: item_info_source: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: maximum level: visible
+WORK10_QA_OK: resized bunny 600x1000: maximum level: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: maximum level: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: maximum level: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: maximum level: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: maximum level: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: level slot 1: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level slot 1: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level 1 label: visible
+WORK10_QA_OK: resized bunny 600x1000: level 1 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: level 1 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: level 1 label: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: level 1 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: level 1 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: level 1 font not reduced
+WORK10_QA_OK: resized bunny 600x1000: level 1 label above navigation with margin
+WORK10_QA_OK: resized bunny 600x1000: level slot 2: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level slot 2: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level 2 label: visible
+WORK10_QA_OK: resized bunny 600x1000: level 2 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: level 2 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: level 2 label: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: level 2 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: level 2 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: level 2 font not reduced
+WORK10_QA_OK: resized bunny 600x1000: level 2 label above navigation with margin
+WORK10_QA_OK: resized bunny 600x1000: level slot 3: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level slot 3: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level 3 label: visible
+WORK10_QA_OK: resized bunny 600x1000: level 3 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: level 3 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: level 3 label: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: level 3 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: level 3 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: level 3 font not reduced
+WORK10_QA_OK: resized bunny 600x1000: level 3 label above navigation with margin
+WORK10_QA_OK: resized bunny 600x1000: level slot 4: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level slot 4: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level 4 label: visible
+WORK10_QA_OK: resized bunny 600x1000: level 4 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: level 4 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: level 4 label: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: level 4 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: level 4 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: level 4 font not reduced
+WORK10_QA_OK: resized bunny 600x1000: level 4 label above navigation with margin
+WORK10_QA_OK: resized bunny 600x1000: level slot 5: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level slot 5: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level 5 label: visible
+WORK10_QA_OK: resized bunny 600x1000: level 5 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: level 5 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: level 5 label: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: level 5 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: level 5 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: level 5 font not reduced
+WORK10_QA_OK: resized bunny 600x1000: level 5 label above navigation with margin
+WORK10_QA_OK: resized bunny 600x1000: level slot 6: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level slot 6: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 600x1000: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 600x1000: level content unclipped
+WORK10_QA_OK: resized bunny 600x1000: level 6 label: visible
+WORK10_QA_OK: resized bunny 600x1000: level 6 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 600x1000: level 6 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 600x1000: level 6 label: no hidden lines
+WORK10_QA_OK: resized bunny 600x1000: level 6 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 600x1000: level 6 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 600x1000: level 6 font not reduced
+WORK10_QA_OK: resized bunny 600x1000: level 6 label above navigation with margin
+WORK10_QA_OK: resized bunny 600x1000: all six level labels checked
+WORK10_QA_OK: resized bunny 600x1000: chain does not intersect navigation
+WORK10_QA_OK: screenshot 09_hint_resized_600x1000
+WORK10_QA_OK: resized bunny 540x960: InfoArea constant 204–216 px
+WORK10_QA_OK: resized bunny 540x960: panel inside InfoArea
+WORK10_QA_OK: resized bunny 540x960: panel: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: chain: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: chain: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: item_info_title: visible
+WORK10_QA_OK: resized bunny 540x960: item_info_title: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: item_info_title: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: item_info_title: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: item_info_title: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: item_info_title: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: item_info_description: visible
+WORK10_QA_OK: resized bunny 540x960: item_info_description: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: item_info_description: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: item_info_description: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: item_info_description: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: item_info_description: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: item_info_source: visible
+WORK10_QA_OK: resized bunny 540x960: item_info_source: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: item_info_source: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: item_info_source: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: item_info_source: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: item_info_source: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: maximum level: visible
+WORK10_QA_OK: resized bunny 540x960: maximum level: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: maximum level: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: maximum level: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: maximum level: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: maximum level: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: level slot 1: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level slot 1: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level 1 label: visible
+WORK10_QA_OK: resized bunny 540x960: level 1 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: level 1 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: level 1 label: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: level 1 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: level 1 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: level 1 font not reduced
+WORK10_QA_OK: resized bunny 540x960: level 1 label above navigation with margin
+WORK10_QA_OK: resized bunny 540x960: level slot 2: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level slot 2: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level 2 label: visible
+WORK10_QA_OK: resized bunny 540x960: level 2 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: level 2 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: level 2 label: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: level 2 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: level 2 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: level 2 font not reduced
+WORK10_QA_OK: resized bunny 540x960: level 2 label above navigation with margin
+WORK10_QA_OK: resized bunny 540x960: level slot 3: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level slot 3: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level 3 label: visible
+WORK10_QA_OK: resized bunny 540x960: level 3 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: level 3 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: level 3 label: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: level 3 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: level 3 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: level 3 font not reduced
+WORK10_QA_OK: resized bunny 540x960: level 3 label above navigation with margin
+WORK10_QA_OK: resized bunny 540x960: level slot 4: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level slot 4: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level 4 label: visible
+WORK10_QA_OK: resized bunny 540x960: level 4 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: level 4 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: level 4 label: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: level 4 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: level 4 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: level 4 font not reduced
+WORK10_QA_OK: resized bunny 540x960: level 4 label above navigation with margin
+WORK10_QA_OK: resized bunny 540x960: level slot 5: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level slot 5: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level 5 label: visible
+WORK10_QA_OK: resized bunny 540x960: level 5 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: level 5 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: level 5 label: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: level 5 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: level 5 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: level 5 font not reduced
+WORK10_QA_OK: resized bunny 540x960: level 5 label above navigation with margin
+WORK10_QA_OK: resized bunny 540x960: level slot 6: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level slot 6: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level icon: combined minimum fits control
+WORK10_QA_OK: resized bunny 540x960: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: resized bunny 540x960: level content unclipped
+WORK10_QA_OK: resized bunny 540x960: level 6 label: visible
+WORK10_QA_OK: resized bunny 540x960: level 6 label: combined minimum fits Label
+WORK10_QA_OK: resized bunny 540x960: level 6 label: font and all lines fit height
+WORK10_QA_OK: resized bunny 540x960: level 6 label: no hidden lines
+WORK10_QA_OK: resized bunny 540x960: level 6 label: max_lines_visible does not truncate
+WORK10_QA_OK: resized bunny 540x960: level 6 label: no clipping by ancestors
+WORK10_QA_OK: resized bunny 540x960: level 6 font not reduced
+WORK10_QA_OK: resized bunny 540x960: level 6 label above navigation with margin
+WORK10_QA_OK: resized bunny 540x960: all six level labels checked
+WORK10_QA_OK: resized bunny 540x960: chain does not intersect navigation
+WORK10_QA_OK: screenshot 11_hint_540x960
+WORK10_QA_OK: restored bunny 720x1280: InfoArea constant 204–216 px
+WORK10_QA_OK: restored bunny 720x1280: panel inside InfoArea
+WORK10_QA_OK: restored bunny 720x1280: panel: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: panel: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: chain: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: chain: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: item_info_title: visible
+WORK10_QA_OK: restored bunny 720x1280: item_info_title: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: item_info_title: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: item_info_title: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: item_info_title: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: item_info_title: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: item_info_description: visible
+WORK10_QA_OK: restored bunny 720x1280: item_info_description: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: item_info_description: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: item_info_description: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: item_info_description: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: item_info_description: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: item_info_source: visible
+WORK10_QA_OK: restored bunny 720x1280: item_info_source: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: item_info_source: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: item_info_source: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: item_info_source: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: item_info_source: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: maximum level: visible
+WORK10_QA_OK: restored bunny 720x1280: maximum level: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: maximum level: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: maximum level: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: maximum level: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: maximum level: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: level slot 1: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level slot 1: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level 1 label: visible
+WORK10_QA_OK: restored bunny 720x1280: level 1 label: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: level 1 label: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: level 1 label: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: level 1 label: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: level 1 label: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: level 1 font not reduced
+WORK10_QA_OK: restored bunny 720x1280: level 1 label above navigation with margin
+WORK10_QA_OK: restored bunny 720x1280: level slot 2: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level slot 2: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level 2 label: visible
+WORK10_QA_OK: restored bunny 720x1280: level 2 label: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: level 2 label: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: level 2 label: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: level 2 label: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: level 2 label: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: level 2 font not reduced
+WORK10_QA_OK: restored bunny 720x1280: level 2 label above navigation with margin
+WORK10_QA_OK: restored bunny 720x1280: level slot 3: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level slot 3: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level 3 label: visible
+WORK10_QA_OK: restored bunny 720x1280: level 3 label: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: level 3 label: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: level 3 label: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: level 3 label: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: level 3 label: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: level 3 font not reduced
+WORK10_QA_OK: restored bunny 720x1280: level 3 label above navigation with margin
+WORK10_QA_OK: restored bunny 720x1280: level slot 4: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level slot 4: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level 4 label: visible
+WORK10_QA_OK: restored bunny 720x1280: level 4 label: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: level 4 label: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: level 4 label: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: level 4 label: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: level 4 label: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: level 4 font not reduced
+WORK10_QA_OK: restored bunny 720x1280: level 4 label above navigation with margin
+WORK10_QA_OK: restored bunny 720x1280: level slot 5: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level slot 5: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level 5 label: visible
+WORK10_QA_OK: restored bunny 720x1280: level 5 label: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: level 5 label: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: level 5 label: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: level 5 label: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: level 5 label: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: level 5 font not reduced
+WORK10_QA_OK: restored bunny 720x1280: level 5 label above navigation with margin
+WORK10_QA_OK: restored bunny 720x1280: level slot 6: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level slot 6: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level icon: combined minimum fits control
+WORK10_QA_OK: restored bunny 720x1280: level icon: ancestor clipping preserves content minimum
+WORK10_QA_OK: restored bunny 720x1280: level content unclipped
+WORK10_QA_OK: restored bunny 720x1280: level 6 label: visible
+WORK10_QA_OK: restored bunny 720x1280: level 6 label: combined minimum fits Label
+WORK10_QA_OK: restored bunny 720x1280: level 6 label: font and all lines fit height
+WORK10_QA_OK: restored bunny 720x1280: level 6 label: no hidden lines
+WORK10_QA_OK: restored bunny 720x1280: level 6 label: max_lines_visible does not truncate
+WORK10_QA_OK: restored bunny 720x1280: level 6 label: no clipping by ancestors
+WORK10_QA_OK: restored bunny 720x1280: level 6 font not reduced
+WORK10_QA_OK: restored bunny 720x1280: level 6 label above navigation with margin
+WORK10_QA_OK: restored bunny 720x1280: all six level labels checked
+WORK10_QA_OK: restored bunny 720x1280: chain does not intersect navigation
+WORK10_QA_TOTAL: 1225 checks, 0 failures

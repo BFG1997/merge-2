@@ -1,0 +1,429 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 582.28 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce GTX 1050 Ti
+
+WORK15_QA_OK: isolated profile loaded after actual restart
+WORK15_QA_OK: active repeat records identical after restart
+WORK15_QA_OK: repeat seed, next number and completed count survive
+WORK15_QA_OK: currencies survive without duplicate rewards
+WORK15_QA_OK: SCHEMA_VERSION remains 8
+WORK15_QA_OK: workshop and decor progress survive
+WORK15_QA_OK: after_restart: readable customer
+WORK15_QA_OK: after_restart: painted portrait replaces initials
+WORK15_QA_OK: after_restart: portrait clear of name and reward
+WORK15_QA_OK: after_restart: reward icons and values present
+WORK15_QA_OK: after_restart: requirement fits
+WORK15_QA_OK: after_restart: large requirement icon
+WORK15_QA_OK: after_restart: have/need visible
+WORK15_QA_OK: after_restart: readable customer
+WORK15_QA_OK: after_restart: painted portrait replaces initials
+WORK15_QA_OK: after_restart: portrait clear of name and reward
+WORK15_QA_OK: after_restart: reward icons and values present
+WORK15_QA_OK: after_restart: requirement fits
+WORK15_QA_OK: after_restart: large requirement icon
+WORK15_QA_OK: after_restart: have/need visible
+WORK15_QA_OK: after_restart: readable customer
+WORK15_QA_OK: after_restart: painted portrait replaces initials
+WORK15_QA_OK: after_restart: portrait clear of name and reward
+WORK15_QA_OK: after_restart: reward icons and values present
+WORK15_QA_OK: after_restart: requirement fits
+WORK15_QA_OK: after_restart: large requirement icon
+WORK15_QA_OK: after_restart: have/need visible
+WORK15_QA_OK: after_restart: requirement fits
+WORK15_QA_OK: after_restart: large requirement icon
+WORK15_QA_OK: after_restart: have/need visible
+WORK15_QA_OK: after_restart: three order cards
+WORK15_QA_OK: after_restart: all portrait card heights are 200 px
+WORK15_QA_OK: after_restart: board inside viewport
+WORK15_QA_OK: after_restart: 48 cells
+WORK15_QA_OK: after_restart: cell 00 visible
+WORK15_QA_OK: after_restart: cell 00 square
+WORK15_QA_OK: after_restart: cell 01 visible
+WORK15_QA_OK: after_restart: cell 01 square
+WORK15_QA_OK: after_restart: cell 02 visible
+WORK15_QA_OK: after_restart: cell 02 square
+WORK15_QA_OK: after_restart: cell 03 visible
+WORK15_QA_OK: after_restart: cell 03 square
+WORK15_QA_OK: after_restart: cell 04 visible
+WORK15_QA_OK: after_restart: cell 04 square
+WORK15_QA_OK: after_restart: cell 05 visible
+WORK15_QA_OK: after_restart: cell 05 square
+WORK15_QA_OK: after_restart: cell 06 visible
+WORK15_QA_OK: after_restart: cell 06 square
+WORK15_QA_OK: after_restart: cell 07 visible
+WORK15_QA_OK: after_restart: cell 07 square
+WORK15_QA_OK: after_restart: cell 08 visible
+WORK15_QA_OK: after_restart: cell 08 square
+WORK15_QA_OK: after_restart: cell 09 visible
+WORK15_QA_OK: after_restart: cell 09 square
+WORK15_QA_OK: after_restart: cell 10 visible
+WORK15_QA_OK: after_restart: cell 10 square
+WORK15_QA_OK: after_restart: cell 11 visible
+WORK15_QA_OK: after_restart: cell 11 square
+WORK15_QA_OK: after_restart: cell 12 visible
+WORK15_QA_OK: after_restart: cell 12 square
+WORK15_QA_OK: after_restart: cell 13 visible
+WORK15_QA_OK: after_restart: cell 13 square
+WORK15_QA_OK: after_restart: cell 14 visible
+WORK15_QA_OK: after_restart: cell 14 square
+WORK15_QA_OK: after_restart: cell 15 visible
+WORK15_QA_OK: after_restart: cell 15 square
+WORK15_QA_OK: after_restart: cell 16 visible
+WORK15_QA_OK: after_restart: cell 16 square
+WORK15_QA_OK: after_restart: cell 17 visible
+WORK15_QA_OK: after_restart: cell 17 square
+WORK15_QA_OK: after_restart: cell 18 visible
+WORK15_QA_OK: after_restart: cell 18 square
+WORK15_QA_OK: after_restart: cell 19 visible
+WORK15_QA_OK: after_restart: cell 19 square
+WORK15_QA_OK: after_restart: cell 20 visible
+WORK15_QA_OK: after_restart: cell 20 square
+WORK15_QA_OK: after_restart: cell 21 visible
+WORK15_QA_OK: after_restart: cell 21 square
+WORK15_QA_OK: after_restart: cell 22 visible
+WORK15_QA_OK: after_restart: cell 22 square
+WORK15_QA_OK: after_restart: cell 23 visible
+WORK15_QA_OK: after_restart: cell 23 square
+WORK15_QA_OK: after_restart: cell 24 visible
+WORK15_QA_OK: after_restart: cell 24 square
+WORK15_QA_OK: after_restart: cell 25 visible
+WORK15_QA_OK: after_restart: cell 25 square
+WORK15_QA_OK: after_restart: cell 26 visible
+WORK15_QA_OK: after_restart: cell 26 square
+WORK15_QA_OK: after_restart: cell 27 visible
+WORK15_QA_OK: after_restart: cell 27 square
+WORK15_QA_OK: after_restart: cell 28 visible
+WORK15_QA_OK: after_restart: cell 28 square
+WORK15_QA_OK: after_restart: cell 29 visible
+WORK15_QA_OK: after_restart: cell 29 square
+WORK15_QA_OK: after_restart: cell 30 visible
+WORK15_QA_OK: after_restart: cell 30 square
+WORK15_QA_OK: after_restart: cell 31 visible
+WORK15_QA_OK: after_restart: cell 31 square
+WORK15_QA_OK: after_restart: cell 32 visible
+WORK15_QA_OK: after_restart: cell 32 square
+WORK15_QA_OK: after_restart: cell 33 visible
+WORK15_QA_OK: after_restart: cell 33 square
+WORK15_QA_OK: after_restart: cell 34 visible
+WORK15_QA_OK: after_restart: cell 34 square
+WORK15_QA_OK: after_restart: cell 35 visible
+WORK15_QA_OK: after_restart: cell 35 square
+WORK15_QA_OK: after_restart: cell 36 visible
+WORK15_QA_OK: after_restart: cell 36 square
+WORK15_QA_OK: after_restart: cell 37 visible
+WORK15_QA_OK: after_restart: cell 37 square
+WORK15_QA_OK: after_restart: cell 38 visible
+WORK15_QA_OK: after_restart: cell 38 square
+WORK15_QA_OK: after_restart: cell 39 visible
+WORK15_QA_OK: after_restart: cell 39 square
+WORK15_QA_OK: after_restart: cell 40 visible
+WORK15_QA_OK: after_restart: cell 40 square
+WORK15_QA_OK: after_restart: cell 41 visible
+WORK15_QA_OK: after_restart: cell 41 square
+WORK15_QA_OK: after_restart: cell 42 visible
+WORK15_QA_OK: after_restart: cell 42 square
+WORK15_QA_OK: after_restart: cell 43 visible
+WORK15_QA_OK: after_restart: cell 43 square
+WORK15_QA_OK: after_restart: cell 44 visible
+WORK15_QA_OK: after_restart: cell 44 square
+WORK15_QA_OK: after_restart: cell 45 visible
+WORK15_QA_OK: after_restart: cell 45 square
+WORK15_QA_OK: after_restart: cell 46 visible
+WORK15_QA_OK: after_restart: cell 46 square
+WORK15_QA_OK: after_restart: cell 47 visible
+WORK15_QA_OK: after_restart: cell 47 square
+WORK15_QA_OK: after_restart: board clear of orders_row
+WORK15_QA_OK: after_restart: board clear of info_area
+WORK15_QA_OK: after_restart: board clear of bottom_nav
+WORK15_QA_OK: after_restart: board clear of hud
+WORK15_QA_OK: after_restart: compact generator area
+WORK15_QA_OK: after_restart: board width 590–620 px
+WORK15_QA_OK: after_restart: no duplicate status text behind generator cards
+WORK15_QA_OK: screenshot 10_after_restart
+WORK15_QA_OK: large_hud_720x1280: readable customer
+WORK15_QA_OK: large_hud_720x1280: painted portrait replaces initials
+WORK15_QA_OK: large_hud_720x1280: portrait clear of name and reward
+WORK15_QA_OK: large_hud_720x1280: reward icons and values present
+WORK15_QA_OK: large_hud_720x1280: requirement fits
+WORK15_QA_OK: large_hud_720x1280: large requirement icon
+WORK15_QA_OK: large_hud_720x1280: have/need visible
+WORK15_QA_OK: large_hud_720x1280: readable customer
+WORK15_QA_OK: large_hud_720x1280: painted portrait replaces initials
+WORK15_QA_OK: large_hud_720x1280: portrait clear of name and reward
+WORK15_QA_OK: large_hud_720x1280: reward icons and values present
+WORK15_QA_OK: large_hud_720x1280: requirement fits
+WORK15_QA_OK: large_hud_720x1280: large requirement icon
+WORK15_QA_OK: large_hud_720x1280: have/need visible
+WORK15_QA_OK: large_hud_720x1280: readable customer
+WORK15_QA_OK: large_hud_720x1280: painted portrait replaces initials
+WORK15_QA_OK: large_hud_720x1280: portrait clear of name and reward
+WORK15_QA_OK: large_hud_720x1280: reward icons and values present
+WORK15_QA_OK: large_hud_720x1280: requirement fits
+WORK15_QA_OK: large_hud_720x1280: large requirement icon
+WORK15_QA_OK: large_hud_720x1280: have/need visible
+WORK15_QA_OK: large_hud_720x1280: requirement fits
+WORK15_QA_OK: large_hud_720x1280: large requirement icon
+WORK15_QA_OK: large_hud_720x1280: have/need visible
+WORK15_QA_OK: large_hud_720x1280: three order cards
+WORK15_QA_OK: large_hud_720x1280: all portrait card heights are 200 px
+WORK15_QA_OK: large_hud_720x1280: board inside viewport
+WORK15_QA_OK: large_hud_720x1280: 48 cells
+WORK15_QA_OK: large_hud_720x1280: cell 00 visible
+WORK15_QA_OK: large_hud_720x1280: cell 00 square
+WORK15_QA_OK: large_hud_720x1280: cell 01 visible
+WORK15_QA_OK: large_hud_720x1280: cell 01 square
+WORK15_QA_OK: large_hud_720x1280: cell 02 visible
+WORK15_QA_OK: large_hud_720x1280: cell 02 square
+WORK15_QA_OK: large_hud_720x1280: cell 03 visible
+WORK15_QA_OK: large_hud_720x1280: cell 03 square
+WORK15_QA_OK: large_hud_720x1280: cell 04 visible
+WORK15_QA_OK: large_hud_720x1280: cell 04 square
+WORK15_QA_OK: large_hud_720x1280: cell 05 visible
+WORK15_QA_OK: large_hud_720x1280: cell 05 square
+WORK15_QA_OK: large_hud_720x1280: cell 06 visible
+WORK15_QA_OK: large_hud_720x1280: cell 06 square
+WORK15_QA_OK: large_hud_720x1280: cell 07 visible
+WORK15_QA_OK: large_hud_720x1280: cell 07 square
+WORK15_QA_OK: large_hud_720x1280: cell 08 visible
+WORK15_QA_OK: large_hud_720x1280: cell 08 square
+WORK15_QA_OK: large_hud_720x1280: cell 09 visible
+WORK15_QA_OK: large_hud_720x1280: cell 09 square
+WORK15_QA_OK: large_hud_720x1280: cell 10 visible
+WORK15_QA_OK: large_hud_720x1280: cell 10 square
+WORK15_QA_OK: large_hud_720x1280: cell 11 visible
+WORK15_QA_OK: large_hud_720x1280: cell 11 square
+WORK15_QA_OK: large_hud_720x1280: cell 12 visible
+WORK15_QA_OK: large_hud_720x1280: cell 12 square
+WORK15_QA_OK: large_hud_720x1280: cell 13 visible
+WORK15_QA_OK: large_hud_720x1280: cell 13 square
+WORK15_QA_OK: large_hud_720x1280: cell 14 visible
+WORK15_QA_OK: large_hud_720x1280: cell 14 square
+WORK15_QA_OK: large_hud_720x1280: cell 15 visible
+WORK15_QA_OK: large_hud_720x1280: cell 15 square
+WORK15_QA_OK: large_hud_720x1280: cell 16 visible
+WORK15_QA_OK: large_hud_720x1280: cell 16 square
+WORK15_QA_OK: large_hud_720x1280: cell 17 visible
+WORK15_QA_OK: large_hud_720x1280: cell 17 square
+WORK15_QA_OK: large_hud_720x1280: cell 18 visible
+WORK15_QA_OK: large_hud_720x1280: cell 18 square
+WORK15_QA_OK: large_hud_720x1280: cell 19 visible
+WORK15_QA_OK: large_hud_720x1280: cell 19 square
+WORK15_QA_OK: large_hud_720x1280: cell 20 visible
+WORK15_QA_OK: large_hud_720x1280: cell 20 square
+WORK15_QA_OK: large_hud_720x1280: cell 21 visible
+WORK15_QA_OK: large_hud_720x1280: cell 21 square
+WORK15_QA_OK: large_hud_720x1280: cell 22 visible
+WORK15_QA_OK: large_hud_720x1280: cell 22 square
+WORK15_QA_OK: large_hud_720x1280: cell 23 visible
+WORK15_QA_OK: large_hud_720x1280: cell 23 square
+WORK15_QA_OK: large_hud_720x1280: cell 24 visible
+WORK15_QA_OK: large_hud_720x1280: cell 24 square
+WORK15_QA_OK: large_hud_720x1280: cell 25 visible
+WORK15_QA_OK: large_hud_720x1280: cell 25 square
+WORK15_QA_OK: large_hud_720x1280: cell 26 visible
+WORK15_QA_OK: large_hud_720x1280: cell 26 square
+WORK15_QA_OK: large_hud_720x1280: cell 27 visible
+WORK15_QA_OK: large_hud_720x1280: cell 27 square
+WORK15_QA_OK: large_hud_720x1280: cell 28 visible
+WORK15_QA_OK: large_hud_720x1280: cell 28 square
+WORK15_QA_OK: large_hud_720x1280: cell 29 visible
+WORK15_QA_OK: large_hud_720x1280: cell 29 square
+WORK15_QA_OK: large_hud_720x1280: cell 30 visible
+WORK15_QA_OK: large_hud_720x1280: cell 30 square
+WORK15_QA_OK: large_hud_720x1280: cell 31 visible
+WORK15_QA_OK: large_hud_720x1280: cell 31 square
+WORK15_QA_OK: large_hud_720x1280: cell 32 visible
+WORK15_QA_OK: large_hud_720x1280: cell 32 square
+WORK15_QA_OK: large_hud_720x1280: cell 33 visible
+WORK15_QA_OK: large_hud_720x1280: cell 33 square
+WORK15_QA_OK: large_hud_720x1280: cell 34 visible
+WORK15_QA_OK: large_hud_720x1280: cell 34 square
+WORK15_QA_OK: large_hud_720x1280: cell 35 visible
+WORK15_QA_OK: large_hud_720x1280: cell 35 square
+WORK15_QA_OK: large_hud_720x1280: cell 36 visible
+WORK15_QA_OK: large_hud_720x1280: cell 36 square
+WORK15_QA_OK: large_hud_720x1280: cell 37 visible
+WORK15_QA_OK: large_hud_720x1280: cell 37 square
+WORK15_QA_OK: large_hud_720x1280: cell 38 visible
+WORK15_QA_OK: large_hud_720x1280: cell 38 square
+WORK15_QA_OK: large_hud_720x1280: cell 39 visible
+WORK15_QA_OK: large_hud_720x1280: cell 39 square
+WORK15_QA_OK: large_hud_720x1280: cell 40 visible
+WORK15_QA_OK: large_hud_720x1280: cell 40 square
+WORK15_QA_OK: large_hud_720x1280: cell 41 visible
+WORK15_QA_OK: large_hud_720x1280: cell 41 square
+WORK15_QA_OK: large_hud_720x1280: cell 42 visible
+WORK15_QA_OK: large_hud_720x1280: cell 42 square
+WORK15_QA_OK: large_hud_720x1280: cell 43 visible
+WORK15_QA_OK: large_hud_720x1280: cell 43 square
+WORK15_QA_OK: large_hud_720x1280: cell 44 visible
+WORK15_QA_OK: large_hud_720x1280: cell 44 square
+WORK15_QA_OK: large_hud_720x1280: cell 45 visible
+WORK15_QA_OK: large_hud_720x1280: cell 45 square
+WORK15_QA_OK: large_hud_720x1280: cell 46 visible
+WORK15_QA_OK: large_hud_720x1280: cell 46 square
+WORK15_QA_OK: large_hud_720x1280: cell 47 visible
+WORK15_QA_OK: large_hud_720x1280: cell 47 square
+WORK15_QA_OK: large_hud_720x1280: board clear of orders_row
+WORK15_QA_OK: large_hud_720x1280: board clear of info_area
+WORK15_QA_OK: large_hud_720x1280: board clear of bottom_nav
+WORK15_QA_OK: large_hud_720x1280: board clear of hud
+WORK15_QA_OK: large_hud_720x1280: compact generator area
+WORK15_QA_OK: large_hud_720x1280: board width 590–620 px
+WORK15_QA_OK: large_hud_720x1280: no duplicate status text behind generator cards
+WORK15_QA_OK: screenshot 09_large_hud_720x1280
+WORK15_QA_OK: large_hud_540x960: readable customer
+WORK15_QA_OK: large_hud_540x960: painted portrait replaces initials
+WORK15_QA_OK: large_hud_540x960: portrait clear of name and reward
+WORK15_QA_OK: large_hud_540x960: reward icons and values present
+WORK15_QA_OK: large_hud_540x960: requirement fits
+WORK15_QA_OK: large_hud_540x960: large requirement icon
+WORK15_QA_OK: large_hud_540x960: have/need visible
+WORK15_QA_OK: large_hud_540x960: readable customer
+WORK15_QA_OK: large_hud_540x960: painted portrait replaces initials
+WORK15_QA_OK: large_hud_540x960: portrait clear of name and reward
+WORK15_QA_OK: large_hud_540x960: reward icons and values present
+WORK15_QA_OK: large_hud_540x960: requirement fits
+WORK15_QA_OK: large_hud_540x960: large requirement icon
+WORK15_QA_OK: large_hud_540x960: have/need visible
+WORK15_QA_OK: large_hud_540x960: readable customer
+WORK15_QA_OK: large_hud_540x960: painted portrait replaces initials
+WORK15_QA_OK: large_hud_540x960: portrait clear of name and reward
+WORK15_QA_OK: large_hud_540x960: reward icons and values present
+WORK15_QA_OK: large_hud_540x960: requirement fits
+WORK15_QA_OK: large_hud_540x960: large requirement icon
+WORK15_QA_OK: large_hud_540x960: have/need visible
+WORK15_QA_OK: large_hud_540x960: requirement fits
+WORK15_QA_OK: large_hud_540x960: large requirement icon
+WORK15_QA_OK: large_hud_540x960: have/need visible
+WORK15_QA_OK: large_hud_540x960: three order cards
+WORK15_QA_OK: large_hud_540x960: all portrait card heights are 200 px
+WORK15_QA_OK: large_hud_540x960: board inside viewport
+WORK15_QA_OK: large_hud_540x960: 48 cells
+WORK15_QA_OK: large_hud_540x960: cell 00 visible
+WORK15_QA_OK: large_hud_540x960: cell 00 square
+WORK15_QA_OK: large_hud_540x960: cell 01 visible
+WORK15_QA_OK: large_hud_540x960: cell 01 square
+WORK15_QA_OK: large_hud_540x960: cell 02 visible
+WORK15_QA_OK: large_hud_540x960: cell 02 square
+WORK15_QA_OK: large_hud_540x960: cell 03 visible
+WORK15_QA_OK: large_hud_540x960: cell 03 square
+WORK15_QA_OK: large_hud_540x960: cell 04 visible
+WORK15_QA_OK: large_hud_540x960: cell 04 square
+WORK15_QA_OK: large_hud_540x960: cell 05 visible
+WORK15_QA_OK: large_hud_540x960: cell 05 square
+WORK15_QA_OK: large_hud_540x960: cell 06 visible
+WORK15_QA_OK: large_hud_540x960: cell 06 square
+WORK15_QA_OK: large_hud_540x960: cell 07 visible
+WORK15_QA_OK: large_hud_540x960: cell 07 square
+WORK15_QA_OK: large_hud_540x960: cell 08 visible
+WORK15_QA_OK: large_hud_540x960: cell 08 square
+WORK15_QA_OK: large_hud_540x960: cell 09 visible
+WORK15_QA_OK: large_hud_540x960: cell 09 square
+WORK15_QA_OK: large_hud_540x960: cell 10 visible
+WORK15_QA_OK: large_hud_540x960: cell 10 square
+WORK15_QA_OK: large_hud_540x960: cell 11 visible
+WORK15_QA_OK: large_hud_540x960: cell 11 square
+WORK15_QA_OK: large_hud_540x960: cell 12 visible
+WORK15_QA_OK: large_hud_540x960: cell 12 square
+WORK15_QA_OK: large_hud_540x960: cell 13 visible
+WORK15_QA_OK: large_hud_540x960: cell 13 square
+WORK15_QA_OK: large_hud_540x960: cell 14 visible
+WORK15_QA_OK: large_hud_540x960: cell 14 square
+WORK15_QA_OK: large_hud_540x960: cell 15 visible
+WORK15_QA_OK: large_hud_540x960: cell 15 square
+WORK15_QA_OK: large_hud_540x960: cell 16 visible
+WORK15_QA_OK: large_hud_540x960: cell 16 square
+WORK15_QA_OK: large_hud_540x960: cell 17 visible
+WORK15_QA_OK: large_hud_540x960: cell 17 square
+WORK15_QA_OK: large_hud_540x960: cell 18 visible
+WORK15_QA_OK: large_hud_540x960: cell 18 square
+WORK15_QA_OK: large_hud_540x960: cell 19 visible
+WORK15_QA_OK: large_hud_540x960: cell 19 square
+WORK15_QA_OK: large_hud_540x960: cell 20 visible
+WORK15_QA_OK: large_hud_540x960: cell 20 square
+WORK15_QA_OK: large_hud_540x960: cell 21 visible
+WORK15_QA_OK: large_hud_540x960: cell 21 square
+WORK15_QA_OK: large_hud_540x960: cell 22 visible
+WORK15_QA_OK: large_hud_540x960: cell 22 square
+WORK15_QA_OK: large_hud_540x960: cell 23 visible
+WORK15_QA_OK: large_hud_540x960: cell 23 square
+WORK15_QA_OK: large_hud_540x960: cell 24 visible
+WORK15_QA_OK: large_hud_540x960: cell 24 square
+WORK15_QA_OK: large_hud_540x960: cell 25 visible
+WORK15_QA_OK: large_hud_540x960: cell 25 square
+WORK15_QA_OK: large_hud_540x960: cell 26 visible
+WORK15_QA_OK: large_hud_540x960: cell 26 square
+WORK15_QA_OK: large_hud_540x960: cell 27 visible
+WORK15_QA_OK: large_hud_540x960: cell 27 square
+WORK15_QA_OK: large_hud_540x960: cell 28 visible
+WORK15_QA_OK: large_hud_540x960: cell 28 square
+WORK15_QA_OK: large_hud_540x960: cell 29 visible
+WORK15_QA_OK: large_hud_540x960: cell 29 square
+WORK15_QA_OK: large_hud_540x960: cell 30 visible
+WORK15_QA_OK: large_hud_540x960: cell 30 square
+WORK15_QA_OK: large_hud_540x960: cell 31 visible
+WORK15_QA_OK: large_hud_540x960: cell 31 square
+WORK15_QA_OK: large_hud_540x960: cell 32 visible
+WORK15_QA_OK: large_hud_540x960: cell 32 square
+WORK15_QA_OK: large_hud_540x960: cell 33 visible
+WORK15_QA_OK: large_hud_540x960: cell 33 square
+WORK15_QA_OK: large_hud_540x960: cell 34 visible
+WORK15_QA_OK: large_hud_540x960: cell 34 square
+WORK15_QA_OK: large_hud_540x960: cell 35 visible
+WORK15_QA_OK: large_hud_540x960: cell 35 square
+WORK15_QA_OK: large_hud_540x960: cell 36 visible
+WORK15_QA_OK: large_hud_540x960: cell 36 square
+WORK15_QA_OK: large_hud_540x960: cell 37 visible
+WORK15_QA_OK: large_hud_540x960: cell 37 square
+WORK15_QA_OK: large_hud_540x960: cell 38 visible
+WORK15_QA_OK: large_hud_540x960: cell 38 square
+WORK15_QA_OK: large_hud_540x960: cell 39 visible
+WORK15_QA_OK: large_hud_540x960: cell 39 square
+WORK15_QA_OK: large_hud_540x960: cell 40 visible
+WORK15_QA_OK: large_hud_540x960: cell 40 square
+WORK15_QA_OK: large_hud_540x960: cell 41 visible
+WORK15_QA_OK: large_hud_540x960: cell 41 square
+WORK15_QA_OK: large_hud_540x960: cell 42 visible
+WORK15_QA_OK: large_hud_540x960: cell 42 square
+WORK15_QA_OK: large_hud_540x960: cell 43 visible
+WORK15_QA_OK: large_hud_540x960: cell 43 square
+WORK15_QA_OK: large_hud_540x960: cell 44 visible
+WORK15_QA_OK: large_hud_540x960: cell 44 square
+WORK15_QA_OK: large_hud_540x960: cell 45 visible
+WORK15_QA_OK: large_hud_540x960: cell 45 square
+WORK15_QA_OK: large_hud_540x960: cell 46 visible
+WORK15_QA_OK: large_hud_540x960: cell 46 square
+WORK15_QA_OK: large_hud_540x960: cell 47 visible
+WORK15_QA_OK: large_hud_540x960: cell 47 square
+WORK15_QA_OK: large_hud_540x960: board clear of orders_row
+WORK15_QA_OK: large_hud_540x960: board clear of info_area
+WORK15_QA_OK: large_hud_540x960: board clear of bottom_nav
+WORK15_QA_OK: large_hud_540x960: board clear of hud
+WORK15_QA_OK: large_hud_540x960: compact generator area
+WORK15_QA_OK: large_hud_540x960: board width 590–620 px
+WORK15_QA_OK: large_hud_540x960: no duplicate status text behind generator cards
+WORK15_QA_OK: large HUD: every icon remains visible
+WORK15_QA_OK: large HUD: icon fully inside stats row
+WORK15_QA_OK: large HUD: every icon remains visible
+WORK15_QA_OK: large HUD: icon fully inside stats row
+WORK15_QA_OK: large HUD: every icon remains visible
+WORK15_QA_OK: large HUD: icon fully inside stats row
+WORK15_QA_OK: large HUD: every icon remains visible
+WORK15_QA_OK: large HUD: icon fully inside stats row
+WORK15_QA_OK: large HUD: every label remains visible
+WORK15_QA_OK: large HUD: label fully inside stats row
+WORK15_QA_OK: large HUD: font is not reduced
+WORK15_QA_OK: large HUD: every label remains visible
+WORK15_QA_OK: large HUD: label fully inside stats row
+WORK15_QA_OK: large HUD: font is not reduced
+WORK15_QA_OK: large HUD: every label remains visible
+WORK15_QA_OK: large HUD: label fully inside stats row
+WORK15_QA_OK: large HUD: font is not reduced
+WORK15_QA_OK: large HUD: every label remains visible
+WORK15_QA_OK: large HUD: label fully inside stats row
+WORK15_QA_OK: large HUD: font is not reduced
+WORK15_QA_OK: large HUD: complete stats row inside safe area
+WORK15_QA_OK: screenshot 09_large_hud_540x960
+WORK15_QA_OK: fragment source 09_large_hud_540x960
+WORK15_QA_OK: fragment hud_large_540x960_x3
+WORK15_QA_TOTAL: 2659 checks, 0 failures

@@ -1131,6 +1131,8 @@ func _test_ui_inventory() -> void:
         var ui: Control = await _build_main_ui()
         if ui == null:
                 return
+        gs.skip_tutorial()
+        await _frames(3)
         var hud: Object = ui.get("hud")
         var inv_btn: Button = hud.get("inventory_button")
         var panel: Control = ui.get("inventory_panel")
@@ -1147,7 +1149,9 @@ func _test_ui_inventory() -> void:
         check(_rect_inside(inv_btn.get_global_rect(), _visible_rect(ui)), "кнопка инвентаря целиком в окне")
         var board_state_before: Array = gs.board.to_dict()
         var status: Control = ui.get("status_label")
-        check(status.is_visible_in_tree(), "строка состояния видна при закрытой панели")
+        var neutral: Control = ui.get("neutral_info_panel")
+        check(neutral.is_visible_in_tree() and not status.is_visible_in_tree(),
+                "компактные генераторы видны без дублирующей строки при закрытой панели")
 
         # --- пустой открытый инвентарь
         inv_btn.pressed.emit()
@@ -1339,7 +1343,8 @@ func _test_ui_inventory() -> void:
         check(int(ui.get("selected_board_cell")) == -1 and int(ui.get("selected_inventory_slot")) == -1,
                         "при закрытии выбор сброшен")
         check(board.get("selection_mode") == false, "режим выбора выключен")
-        check(status.is_visible_in_tree(), "строка состояния вернулась")
+        check(neutral.is_visible_in_tree() and not status.is_visible_in_tree(),
+                "компактные генераторы вернулись без дублирующей строки")
         check(gs.board.to_dict().size() == BOARD_SIZE, "поле в порядке после закрытия панели")
 
         # --- drag-and-drop-слияние продолжает работать при закрытой панели

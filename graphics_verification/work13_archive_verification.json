@@ -1,0 +1,30 @@
+{
+  "source": {
+    "file": "deliverables/cozy_workshop_work13_ui_polish3_1_source.zip",
+    "bytes": 35274737,
+    "sha256": "6f8e7803cbf0c2a591aed7c6f07fcae7af7628035a9858ea94f4c99e5b310950",
+    "entries": 491,
+    "integrity_error": null,
+    "banned_entries": [],
+    "missing_required": [],
+    "worktree_differences": []
+  },
+  "verification_file": "deliverables/cozy_workshop_work13_ui_polish3_1_verification.zip",
+  "tests": {
+    "baseline_checks": 26409,
+    "baseline_failures": 0,
+    "regression_before_fix_checks": 27297,
+    "regression_before_fix_expected_failures": 186,
+    "project_checks": 27923,
+    "project_failures": 0,
+    "zip_checks": 27923,
+    "zip_failures": 0,
+    "visual_checks": 1044,
+    "visual_failures": 0,
+    "restart_verified": true
+  },
+  "screenshots": 24,
+  "required_screenshots": 10,
+  "technical_fragments": 9,
+  "optical_close_center_max_deviation_px": 0.137
+}
