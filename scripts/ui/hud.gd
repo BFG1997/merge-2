@@ -1,21 +1,7 @@
 class_name Hud
 extends VBoxContainer
-## Верхняя панель: ДВЕ строки вместо одной.
-##   строка 1: [Ур.][Опыт] ... [★][Монеты] — показатели игрока
-##   строка 2: .............. [Мастерская][Меню] — навигация справа
-## При доступной ширине центральной колонки (660) одна строка не помещалась:
-## минимальная ширина HUD доходила до 738–836, и кнопка «Меню» выходила за
-## край экрана. Две строки гарантируют, что всё видно целиком при любом
-## уровне валют: большие числа получают компактное представление,
-## иконки и подписи остаются видимыми, кнопки навигации полностью доступны.
-## «Мастерская» скрывается, когда комната уже открыта (set_room_mode):
-## повторная кнопка навигации не нужна и не тратит ширину.
-## Этап 6: кнопка «Инвентарь · N/3» — только на экране поля (в комнате и
-## на декоре скрывается, чтобы инвентарь не перекрывал управление этих
-## экранов).
-## Этап 8: компактный индикатор доступной ежедневной награды — золотая
-## точка в углу кнопки «Меню» (set_daily_reward_badge). Индикатор —
-## дочерний элемент кнопки и не меняет геометрию HUD и остального UI.
+## На поле, в комнате и декоре — две строки показателей и меню.
+## В режиме выбора предметов нижний ряд недоступен, возвращаем контекстные действия.
 
 signal settings_requested
 signal workshop_requested
@@ -36,10 +22,13 @@ var inventory_button: Button
 ## точка в углу кнопки «Меню»; не меняет геометрию HUD.
 var daily_badge: Label
 ## Строка показателей (для автотестов компоновки).
-var stats_row: HBoxContainer
+var stats_row: Control
+var stat_boxes: Array[PanelContainer] = []
+var _inventory_mode := false
+var _field_workshop: Button
 var stat_icons: Array[TextureRect] = []
 ## Строка кнопок навигации.
-var buttons_row: HBoxContainer
+var buttons_row: Control
 
 var _pulses: Dictionary = {}
 ## Цель обучения (этап 7): зелёная рамка кнопки «Мастерская» на шаге repair.
@@ -48,48 +37,24 @@ var tutorial_marked := false
 
 func _ready() -> void:
         mouse_filter = MOUSE_FILTER_IGNORE
-        add_theme_constant_override("separation", 4)
-
-        # строка 1: показатели игрока
-        stats_row = HBoxContainer.new()
-        stats_row.custom_minimum_size = Vector2(0.0, 48.0)
-        stats_row.add_theme_constant_override("separation", 4)
+        stats_row = Control.new()
+        stats_row.name = "Stats"
+        stats_row.custom_minimum_size.y = 106
         stats_row.mouse_filter = MOUSE_FILTER_IGNORE
         add_child(stats_row)
-
         level_label = _make_label()
         xp_label = _make_label()
         stars_label = _make_label()
         coins_label = _make_label()
-        stars_label.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
-        var spacer := Control.new()
-        spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        spacer.mouse_filter = MOUSE_FILTER_IGNORE
-        stats_row.add_child(AppTheme.make_icon("icon_experience", 36.0))
-        stats_row.add_child(level_label)
-        stats_row.add_child(AppTheme.make_icon("icon_experience", 36.0))
-        stats_row.add_child(xp_label)
-        stats_row.add_child(spacer)
-        stats_row.add_child(AppTheme.make_icon("icon_star", 36.0))
-        stats_row.add_child(stars_label)
-        stats_row.add_child(AppTheme.make_icon("icon_coin", 36.0))
-        stats_row.add_child(coins_label)
-        for child in stats_row.get_children():
-                child.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-                if child is TextureRect:
-                        stat_icons.append(child)
+        _add_stat(level_label, "icon_experience", AppTheme.COLOR_SAGE_LIGHT, AppTheme.COLOR_INFO_BORDER)
+        _add_stat(xp_label, "icon_experience", AppTheme.COLOR_SKY, AppTheme.COLOR_SKY_BORDER)
+        _add_stat(stars_label, "icon_star", AppTheme.COLOR_GOLD_LIGHT, AppTheme.COLOR_GOLD)
+        _add_stat(coins_label, "icon_coin", AppTheme.COLOR_PEACH, AppTheme.COLOR_PANEL_BORDER)
 
-        # строка 2: навигация (справа)
-        buttons_row = HBoxContainer.new()
-        buttons_row.add_theme_constant_override("separation", 12)
+        buttons_row = Control.new()
         buttons_row.mouse_filter = MOUSE_FILTER_IGNORE
-        add_child(buttons_row)
-
-        var b_spacer := Control.new()
-        b_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        b_spacer.mouse_filter = MOUSE_FILTER_IGNORE
-        buttons_row.add_child(b_spacer)
-
+        stats_row.add_child(buttons_row)
+        buttons_row.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
         settings_button = _make_button(Loc.t("hud.settings"), 144.0)
         AppTheme.configure_button(settings_button, "icon_settings", Loc.t("hud.settings"))
         AppTheme.apply_button(settings_button, "sky")
@@ -102,12 +67,11 @@ func _ready() -> void:
         AppTheme.configure_button(inventory_button, "icon_inventory", Loc.t("hud.inventory") % [0, 3])
         AppTheme.apply_button(inventory_button, "peach")
         inventory_button.pressed.connect(_on_inventory_pressed)
-        workshop_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        workshop_button.size_flags_stretch_ratio = 1.0
-        inventory_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        inventory_button.size_flags_stretch_ratio = 1.25
-        settings_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-        settings_button.size_flags_stretch_ratio = 0.75
+        for state in ["normal", "hover", "pressed", "disabled"]:
+                var style := settings_button.get_theme_stylebox(state).duplicate() as StyleBoxFlat
+                style.content_margin_left = 10
+                style.content_margin_right = 20
+                settings_button.add_theme_stylebox_override(state, style)
         buttons_row.add_child(workshop_button)
         buttons_row.add_child(inventory_button)
         buttons_row.add_child(settings_button)
@@ -116,31 +80,29 @@ func _ready() -> void:
         GameState.player.changed.connect(_on_player_changed)
         GameState.inventory_changed.connect(_on_inventory_changed)
         _update_inventory_count()
-        resized.connect(_fit_stats)
+        stats_row.resized.connect(_fit_stats)
+        for panel in stat_boxes:
+                panel.minimum_size_changed.connect(_fit_stats)
+        set_inventory_mode(false)
         _on_player_changed()
 
 
-func _draw() -> void:
-        if stats_row == null:
-                return
-        var pairs := [Vector2i(0, 1), Vector2i(2, 3), Vector2i(5, 6), Vector2i(7, 8)]
-        var backgrounds := [AppTheme.COLOR_SAGE_LIGHT, AppTheme.COLOR_SKY,
-                AppTheme.COLOR_GOLD_LIGHT, AppTheme.COLOR_PEACH]
-        var borders := [AppTheme.COLOR_INFO_BORDER, AppTheme.COLOR_SKY_BORDER,
-                AppTheme.COLOR_GOLD, AppTheme.COLOR_PANEL_BORDER]
-        var children := stats_row.get_children()
-        for i in range(pairs.size()):
-                var pair: Vector2i = pairs[i]
-                if pair.y >= children.size():
-                        continue
-                var icon := children[pair.x] as Control
-                var label := children[pair.y] as Control
-                if not label.visible:
-                        continue
-                var left := icon.position.x if icon.visible else label.position.x
-                var rect := Rect2(stats_row.position + Vector2(left - 2.0, 1.0),
-                        Vector2(label.position.x + label.size.x - left + 4.0, stats_row.size.y - 2.0))
-                draw_style_box(AppTheme.soft_box(backgrounds[i], borders[i], 1, 13, 1, 1), rect)
+func _add_stat(label: Label, icon_name: String, color: Color, border: Color) -> void:
+        var panel := PanelContainer.new()
+        panel.mouse_filter = MOUSE_FILTER_IGNORE
+        panel.add_theme_stylebox_override("panel", AppTheme.soft_box(color, border, 1, 13, 1, 1))
+        var row := HBoxContainer.new()
+        row.mouse_filter = MOUSE_FILTER_IGNORE
+        row.alignment = BoxContainer.ALIGNMENT_CENTER
+        row.add_theme_constant_override("separation", 6)
+        var icon := AppTheme.make_icon(icon_name, 36)
+        label.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+        row.add_child(icon)
+        row.add_child(label)
+        panel.add_child(row)
+        stats_row.add_child(panel)
+        stat_icons.append(icon)
+        stat_boxes.append(panel)
 
 
 func get_coins_position() -> Vector2:
@@ -182,15 +144,17 @@ func pulse_coins() -> void:
         _pulse(stars_label)
 
 
-## Режим экрана: в комнате кнопка «Мастерская» не нужна (экран уже открыт),
-## на поле — видна и ведёт в мастерскую. Кнопка «Инвентарь» — только на
-## поле: в комнате и на декоре инвентарь не открывается и не перекрывает
-## управление этих экранов.
-func set_room_mode(in_room: bool) -> void:
-        if workshop_button != null:
-                workshop_button.visible = not in_room
-        if inventory_button != null:
-                inventory_button.visible = not in_room
+func set_inventory_mode(open: bool) -> void:
+        _inventory_mode = open
+        for button in [workshop_button, inventory_button]:
+                button.visible = open
+                button.disabled = not open
+                button.focus_mode = FOCUS_ALL if open else FOCUS_NONE
+        _on_player_changed()
+
+
+func bind_workshop(button: Button) -> void:
+        _field_workshop = button
 
 
 ## Показатель заполнения инвентаря на кнопке («Инвентарь · N/3»).
@@ -223,18 +187,11 @@ func _on_workshop_pressed() -> void:
 ## Повторные вызовы с тем же значением ничего не меняют; геометрия HUD
 ## не меняется (только стили кнопки).
 func set_tutorial_mark(marked: bool) -> void:
-        if workshop_button == null or tutorial_marked == marked:
+        if tutorial_marked == marked:
                 return
         tutorial_marked = marked
-        if marked:
-                workshop_button.add_theme_stylebox_override("normal",
-                                AppTheme.flat_box(AppTheme.COLOR_PRIMARY, AppTheme.COLOR_GREEN, 3, 14))
-                workshop_button.add_theme_stylebox_override("hover",
-                                AppTheme.flat_box(AppTheme.COLOR_PRIMARY_HOVER, AppTheme.COLOR_GREEN, 3, 14))
-                workshop_button.add_theme_stylebox_override("pressed",
-                                AppTheme.flat_box(AppTheme.COLOR_ACCENT_DARK, AppTheme.COLOR_GREEN, 3, 14))
-        else:
-                AppTheme.apply_button(workshop_button, "secondary")
+        if _field_workshop != null:
+                AppTheme.set_button_selected(_field_workshop, marked or bool(_field_workshop.get_meta("room_active", false)))
 
 
 func _on_player_changed() -> void:
@@ -242,6 +199,14 @@ func _on_player_changed() -> void:
         xp_label.text = _stat_text("hud.xp", GameState.player.xp)
         coins_label.text = _stat_text("hud.coins", GameState.player.coins)
         stars_label.text = _stat_text("hud.stars", GameState.player.stars)
+        if _inventory_mode:
+                # The single-line inventory header may need numeric values without prefixes.
+                var needed := 0.0
+                for label in [level_label, xp_label, stars_label, coins_label]:
+                        needed += label.get_minimum_size().x + 42
+                if needed > 600:
+                        xp_label.text = format_compact_number(GameState.player.xp)
+                        coins_label.text = format_compact_number(GameState.player.coins)
         _fit_stats()
         queue_redraw()
 
@@ -279,11 +244,37 @@ static func format_compact_number(value: int) -> String:
 ## Компактные значения освобождают место без скрытия иконок и уменьшения
 ## шрифта. Геометрия панели и все дочерние элементы остаются постоянными.
 func _fit_stats() -> void:
-        if stats_row == null:
+        if stats_row == null or settings_button == null or stats_row.size.x <= 0:
                 return
-        for texture in stat_icons:
-                texture.visible = true
-        queue_redraw()
+        var width := stats_row.size.x
+        if _inventory_mode:
+                # The inventory keeps its original three actions and the same total height.
+                var remaining := width - 18.0
+                for box in stat_boxes:
+                        remaining -= box.get_combined_minimum_size().x
+                var x := 0.0
+                for box in stat_boxes:
+                        var w := box.get_combined_minimum_size().x + floorf(remaining / 4.0)
+                        box.position = Vector2(x, 0)
+                        box.size = Vector2(w, 48)
+                        x += w + 6
+                workshop_button.position = Vector2(0, 52)
+                workshop_button.size = Vector2(210, 54)
+                inventory_button.position = Vector2(220, 52)
+                inventory_button.size = Vector2(width - 396, 54)
+                settings_button.position = Vector2(width - 166, 52)
+                settings_button.size = Vector2(166, 54)
+        else:
+                var available := width - 192.0
+                var left := clampf(184.0, maxf(stat_boxes[0].get_combined_minimum_size().x,
+                        stat_boxes[2].get_combined_minimum_size().x), available - maxf(
+                        stat_boxes[1].get_combined_minimum_size().x, stat_boxes[3].get_combined_minimum_size().x))
+                for i in range(4):
+                        var first := i % 2 == 0
+                        stat_boxes[i].position = Vector2(0 if first else left + 10, 0 if i < 2 else 56)
+                        stat_boxes[i].size = Vector2(left if first else available - left, 50)
+                settings_button.position = Vector2(width - 172, 0)
+                settings_button.size = Vector2(172, 106)
 
 
 func _make_label() -> Label:

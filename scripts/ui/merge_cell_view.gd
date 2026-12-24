@@ -97,6 +97,7 @@ func _draw() -> void:
                         draw_circle(center, 3.5, AppTheme.COLOR_GOLD)
         else:
                 draw_style_box(_cell_style(), r)
+                _draw_relief(r)
         if _flash > 0.004:
                 draw_rect(Rect2(r.position + Vector2(2.0, 2.0), r.size - Vector2(4.0, 4.0)), Color(1.0, 0.98, 0.9, _flash * 0.65))
         # рамка выбора предмета — поверх всего остального
@@ -115,6 +116,30 @@ func _draw() -> void:
                                 Rect2(Vector2(6.0, 6.0), r.size - Vector2(12.0, 12.0)))
 
 
+func _draw_relief(r: Rect2) -> void:
+        var w := r.size.x
+        var h := r.size.y
+        if highlight == Highlight.MERGE_STRONG:
+                draw_style_box(AppTheme.flat_box(Color.TRANSPARENT, Color("#FFF5CF"), 2, 8), r.grow(-5))
+                for x in [6.0, w - 6.0]:
+                        var p := Vector2(x, h * 0.5)
+                        draw_colored_polygon(PackedVector2Array([p + Vector2.UP * 7, p + Vector2.RIGHT * 5,
+                                p + Vector2.DOWN * 7, p + Vector2.LEFT * 5]), Color("#276961"))
+                return
+        draw_line(Vector2(9, 2), Vector2(w - 9, 2), Color(1, 1, 0.97, 0.78), 2, true)
+        for i in range(3):
+                var y := h - 2.5 - i * 1.5
+                draw_line(Vector2(9, y), Vector2(w - 9, y), Color(0.52, 0.32, 0.18, 0.10 - i * 0.032), 1.5, true)
+        if highlight == Highlight.MERGE_SOFT:
+                # Разомкнутые уголки отличают возможную пару от выбора и наведения.
+                for corner in [Vector2(1, 1), Vector2(-1, 1), Vector2(1, -1), Vector2(-1, -1)]:
+                        var p: Vector2 = r.get_center() + (r.size * 0.5 - Vector2(4, 4)) * corner
+                        var dx := Vector2(corner.x, 0)
+                        var dy := Vector2(0, corner.y)
+                        draw_polyline(PackedVector2Array([p - dx * 19, p - dx * 5, p - dy * 5,
+                                p - dy * 19]), Color("#B26925"), 4, true)
+
+
 func _cell_style() -> StyleBoxFlat:
         match highlight:
                 Highlight.FREE_SOFT:
@@ -122,9 +147,9 @@ func _cell_style() -> StyleBoxFlat:
                 Highlight.FREE_STRONG:
                         return AppTheme.flat_box(Color("#C9E6BC"), Color("#7FA653"), 3, 10)
                 Highlight.MERGE_SOFT:
-                        return AppTheme.flat_box(Color("#EDE2CF"), Color("#9CC178"), 2, 10)
+                        return AppTheme.flat_box(Color("#FFF0CB"), Color("#E6BF81"), 1, 10)
                 Highlight.MERGE_STRONG:
-                        return AppTheme.flat_box(Color("#B7E2A4"), Color("#5C8A3C"), 4, 10)
+                        return AppTheme.flat_box(Color("#CEF0DE"), Color("#276961"), 5, 10)
                 Highlight.BLOCK:
                         return AppTheme.flat_box(Color("#EDE2CF"), Color("#BCAFA2"), 2, 10)
                 Highlight.ORIGIN:

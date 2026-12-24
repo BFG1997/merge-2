@@ -189,16 +189,16 @@ func _test_work9_main_layout() -> void:
         _check_snapshot(initial, _snapshot(ui), "work9 neutral return")
 
         var hud = ui.get("hud")
-        var children: Array = hud.stats_row.get_children()
-        for pair in [Vector2i(0, 1), Vector2i(2, 3), Vector2i(5, 6), Vector2i(7, 8)]:
-                var icon := children[pair.x] as Control
-                var label := children[pair.y] as Control
+        var values := [hud.level_label, hud.xp_label, hud.stars_label, hud.coins_label]
+        for i in range(4):
+                var icon := hud.stat_icons[i] as Control
+                var label := values[i] as Control
                 check(absf(icon.get_global_rect().get_center().y - label.get_global_rect().get_center().y) <= 0.5,
                         "HUD: иконка и текст выровнены по вертикальному центру")
                 check(_rect_inside(label.get_global_rect(), hud.stats_row.get_global_rect()),
                         "HUD: счётчик полностью видим")
-        check(_rect_inside(hud.inventory_button.get_global_rect(), hud.buttons_row.get_global_rect()),
-                "HUD: счётчик инвентаря полностью видим")
+        check(ui.inventory_count.is_visible_in_tree() and _rect_inside(ui.inventory_count.get_global_rect(), ui.bottom_buttons[2].get_global_rect()),
+                "навигация: счётчик инвентаря полностью видим")
 
         var nav_before := _snapshot(ui)
         var nav_button := ui.get("bottom_buttons")[0] as Button

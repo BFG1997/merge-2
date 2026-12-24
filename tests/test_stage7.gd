@@ -864,7 +864,7 @@ func _test_ui_tutorial() -> void:
 
         # --- 30: инвентарь работает при активном обучении
         var inv_btn: Button = hud.get("inventory_button")
-        inv_btn.pressed.emit()
+        ui.get("bottom_buttons")[2].pressed.emit()
         await _frames(2)
         check(bool(ui.get("inventory_open")), "UI: панель инвентаря открыта при активном обучении")
         check(hint_panel.is_visible_in_tree() == false,

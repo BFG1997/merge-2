@@ -11,6 +11,11 @@ var def: ItemDefinition
 var texture: Texture2D
 var trim_transparent := false
 var fill_ratio := 1.0
+var _appearance: Tween
+var merge_factor := 1.0:
+        set(value):
+                merge_factor = value
+                queue_redraw()
 
 
 func setup(p_item: ItemInstance, p_def: ItemDefinition) -> void:
@@ -27,28 +32,36 @@ func pop_in() -> void:
         pivot_offset = size * 0.5
         scale = Vector2(0.2, 0.2)
         modulate = Color(1.0, 1.0, 1.0, 0.0)
-        var tw := create_tween()
+        _appearance = create_tween()
+        var tw := _appearance
         tw.tween_property(self, "scale", Vector2(1.06, 1.06), 0.18) \
                 .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
         tw.parallel().tween_property(self, "modulate:a", 1.0, 0.12)
         tw.tween_property(self, "scale", Vector2.ONE, 0.08)
 
 
-## Анимация результата слияния.
+## Меняется только прямоугольник рисунка. Геометрия Control остаётся прежней.
+func stop_pop() -> void:
+        if _appearance != null:
+                _appearance.kill()
+                _appearance = null
+        scale = Vector2.ONE
+        modulate.a = 1.0
+        merge_factor = 1.0
+
+
 func pop_merge() -> void:
-        pivot_offset = size * 0.5
-        scale = Vector2(1.4, 1.4)
-        var tw := create_tween()
-        tw.tween_property(self, "scale", Vector2(0.9, 0.9), 0.1) \
-                .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-        tw.tween_property(self, "scale", Vector2(1.12, 1.12), 0.12) \
-                .set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-        tw.tween_property(self, "scale", Vector2.ONE, 0.1)
+        # place_item уже вызвал pop_in в том же стеке, до первого кадра.
+        stop_pop()
+        _appearance = create_tween()
+        _appearance.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+        _appearance.tween_property(self, "merge_factor", 1.06, 0.09)
+        _appearance.tween_property(self, "merge_factor", 1.0, 0.13)
 
 
 func _draw() -> void:
         var available := size - Vector2(4.0, 4.0)
-        var content_size := available * clampf(fill_ratio, 0.1, 1.0)
+        var content_size := available * merge_factor * clampf(fill_ratio, 0.1, 1.0)
         var box := Rect2((size - content_size) * 0.5, content_size)
         if texture != null:
                 var display_texture := AppTheme.trimmed_texture(texture) if trim_transparent else texture

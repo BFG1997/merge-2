@@ -124,8 +124,10 @@ func _test_work15_orders_and_portraits() -> void:
         _fresh_profile(gs)
         await _frames(4)
         gs.skip_tutorial()
+        gs.orders.repeat_seed = REPEAT_UI_SEED
         ui._dev_complete_story_orders(30)
         await _frames(8)
+        _check_repeat_ui_window(gs)
         for card in ui.order_cards:
                 var order: OrderDefinition = gs.orders.get_order(card.order_id)
                 check(order != null and not order.is_story and order.character_avatar_path == "",

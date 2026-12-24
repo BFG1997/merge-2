@@ -1232,10 +1232,13 @@ func _do_save() -> void:
                 return
         _save_lock = true
         var data := build_save_data()
+        # Commit the same count in memory only after the write succeeds.
+        var next_total := stats.total_saves + 1
+        data.statistics.total_saves = next_total
         var ok := save_service.save_game(data)
         _save_lock = false
         if ok:
-                stats.total_saves += 1
+                stats.total_saves = next_total
                 # этап 10: линейность записи для сравнения с облаком
                 # (SaveService присвоил новый last_write_id в meta)
                 var saved_meta: Variant = data.get("meta")

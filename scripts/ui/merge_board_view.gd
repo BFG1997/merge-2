@@ -44,6 +44,7 @@ var chain_hint_item_id := ""
 var details_open := false
 
 var _drag_origin_id := ""
+var _merge_view: ItemView
 var _return_tween: Tween
 var _returning_view: ItemView = null
 ## generator_id -> {textures: Dictionary, label: String, index: int, color: Color}
@@ -77,6 +78,8 @@ func _notification(what: int) -> void:
                 # страховка: уходим из дерева — гасим перетаскивание
                 if drag != null and drag.is_active():
                         drag.cancel()
+                _cancel_return()
+                _stop_merge()
 
 
 func _draw() -> void:
@@ -163,10 +166,18 @@ func _on_item_added(index: int, item: ItemInstance) -> void:
 
 
 func _on_item_removed(_index: int, item: ItemInstance) -> void:
+        if _is_returning(item):
+                _cancel_return()
         var v: ItemView = item_views.get(item.instance_id)
         if v == null:
                 return
         item_views.erase(item.instance_id)
+        v.stop_pop()
+        if _drag_origin_id != "" and not drag.is_active():
+                # Оба исходных изображения заменяются за один кадр.
+                v.hide()
+                v.queue_free()
+                return
         var tw := v.create_tween()
         tw.tween_property(v, "scale", Vector2(0.4, 0.4), 0.12) \
                 .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
@@ -175,6 +186,8 @@ func _on_item_removed(_index: int, item: ItemInstance) -> void:
 
 
 func _on_item_moved(_from: int, to: int, item: ItemInstance) -> void:
+        if _is_returning(item):
+                _cancel_return()
         var v: ItemView = item_views.get(item.instance_id)
         if v == null:
                 _create_item_view(to, item)
@@ -185,12 +198,23 @@ func _on_item_moved(_from: int, to: int, item: ItemInstance) -> void:
                 .set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 
-func _on_items_merged(source: int, target: int, new_item: ItemInstance) -> void:
-        _flash_cell(source)
-        _flash_cell(target)
-        var v: ItemView = item_views.get(new_item.instance_id)
-        if v != null:
-                v.pop_merge()
+func _on_items_merged(_source: int, _target: int, new_item: ItemInstance) -> void:
+        _stop_merge()
+        _merge_view = item_views.get(new_item.instance_id)
+        if _merge_view != null:
+                _merge_view.pop_merge()
+
+
+func _stop_merge() -> void:
+        if is_instance_valid(_merge_view):
+                _merge_view.stop_pop()
+        _merge_view = null
+
+
+func interrupt_feedback() -> void:
+        cancel_drag()
+        _cancel_return()
+        _stop_merge()
 
 
 func _on_cell_changed(index: int) -> void:
@@ -231,9 +255,11 @@ func _create_item_view(index: int, item: ItemInstance) -> ItemView:
 
 
 func _sync_from_model() -> void:
+        interrupt_feedback()
+        set_selected_cell(-1)
         for key in item_views:
-                var old: ItemView = item_views[key]
-                old.queue_free()
+                if is_instance_valid(item_views[key]):
+                        item_views[key].queue_free()
         item_views.clear()
         for i in range(BoardModel.CELL_COUNT):
                 var cell := GameState.board.get_cell(i)
@@ -271,8 +297,12 @@ func _input(event: InputEvent) -> void:
         if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
                 if not event.pressed:
                         var local := _to_local(event)
-                        drag.update_hover(cell_index_at(local))
+                        var index := cell_index_at(local)
+                        var tapped := index >= 0 and index == drag.get_source_index()
+                        drag.update_hover(index)
                         drag.end()
+                        if tapped:
+                                cell_tapped.emit(index)
                         get_viewport().set_input_as_handled()
         elif event is InputEventMouseMotion:
                 _update_drag_position(_to_local(event))
@@ -302,12 +332,14 @@ func _handle_press(idx: int) -> void:
                 # перетаскивание не начинается (защита от случайного жеста)
                 cell_tapped.emit(idx)
                 return
-        # Нажатие одновременно открывает краткую справку; перетаскивание
-        # по-прежнему начинается и завершается штатным жестом.
-        var was_details_open := details_open
-        cell_tapped.emit(idx)
-        if not was_details_open:
+        # Справку открывает только отпускание на исходной клетке.
+        # Иначе после переноса она перехватила бы следующий жест.
+        if details_open:
+                cell_tapped.emit(idx)
+        elif cell.kind == BoardCell.Kind.ITEM:
                 drag.begin(idx)
+        else:
+                cell_tapped.emit(idx)
 
 
 func _update_drag_position(local: Vector2) -> void:
@@ -317,6 +349,9 @@ func _update_drag_position(local: Vector2) -> void:
                 BoardModel.CELL_SIZE * 0.5,
                 BoardModel.CELL_SIZE * 0.5 + DRAG_LIFT_OFFSET
         )
+        # Верхний ряд находится у границы clip_contents. Смещаем только
+        # рисунок, цель по-прежнему определяется координатой указателя.
+        floating.position = floating.position.clamp(Vector2.ZERO, Vector2(BOARD_W, BOARD_H) - floating.size)
         drag.update_hover(cell_index_at(local))
 
 
@@ -345,8 +380,7 @@ func cancel_drag() -> void:
 ## отменяется (безопасно: модель не менялась).
 func set_selection_mode(enabled: bool) -> void:
         selection_mode = enabled
-        if drag.is_active():
-                drag.cancel()
+        interrupt_feedback()
         if not enabled:
                 set_selected_cell(-1)
                 set_free_hint(false)
@@ -389,6 +423,8 @@ func set_free_hint(enabled: bool) -> void:
 
 
 func set_chain_hint(item_id: String) -> void:
+        if item_id != "":
+                interrupt_feedback()
         chain_hint_item_id = item_id
         _apply_idle_highlights()
 
@@ -451,14 +487,10 @@ func _update_generator_visuals() -> void:
 # ---------------------------------------------------------------- визуал перетаскивания
 
 func _on_drag_started(cell_index: int, item: ItemInstance) -> void:
+        _cancel_return()
+        _stop_merge()
         _drag_start_msec = Time.get_ticks_msec()
         _drag_origin_id = item.instance_id
-        # гасим возможную анимацию возврата
-        if _return_tween != null and _return_tween.is_valid():
-                _return_tween.kill()
-        if _returning_view != null:
-                _returning_view.queue_free()
-                _returning_view = null
         # оригинал прячем (модель не меняется!)
         var origin: ItemView = item_views.get(item.instance_id)
         if origin != null:
@@ -473,7 +505,7 @@ func _on_drag_started(cell_index: int, item: ItemInstance) -> void:
         floating.scale = Vector2(DRAG_SCALE, DRAG_SCALE)
         floating.z_index = 10
         floating.mouse_filter = MOUSE_FILTER_IGNORE
-        floating.position = cell_position(cell_index) - Vector2(0.0, DRAG_LIFT_OFFSET * 0.5)
+        floating.position = (cell_position(cell_index) - Vector2(0.0, DRAG_LIFT_OFFSET * 0.5)).max(Vector2.ZERO)
         add_child(floating)
         _update_highlights()
 
@@ -500,6 +532,7 @@ func _on_drag_ended(result: Dictionary) -> void:
         _drag_origin_id = ""
         if fl != null:
                 if action == "moved" or action == "merged":
+                        fl.hide()
                         # представления обновятся сигналами item_moved / items_merged
                         fl.queue_free()
                 else:
@@ -512,17 +545,40 @@ func _on_drag_ended(result: Dictionary) -> void:
                         tw.tween_property(fl, "position", target_pos, 0.15) \
                                 .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
                         tw.parallel().tween_property(fl, "scale", Vector2.ONE, 0.15)
-                        tw.tween_callback(_finish_return.bind(fl, from_index, origin))
+                        tw.tween_callback(_finish_return)
         if action == "moved" and origin != null and is_instance_valid(origin):
                 # item_moved уже передвинул вид в целевую клетку
                 origin.visible = true
 
 
-func _finish_return(fl: ItemView, from_index: int, origin: ItemView) -> void:
-        if _returning_view == fl:
-                _returning_view = null
-        fl.queue_free()
-        if from_index >= 0 and from_index < cell_views.size():
-                _flash_cell(from_index)
-        if origin != null and is_instance_valid(origin):
-                origin.visible = true
+func _is_returning(item: ItemInstance) -> bool:
+        return is_instance_valid(_returning_view) and _returning_view.item == item
+
+
+func _cancel_return() -> void:
+        if _return_tween != null:
+                _return_tween.kill()
+                _finish_return(false)
+
+
+## Между отпусканием и callback исходный ItemView может исчезнуть.
+## Не передаём его через bind: Godot проверяет тип до входа в метод.
+func _finish_return(flash: bool = true) -> void:
+        _return_tween = null
+        var copy := _returning_view
+        _returning_view = null
+        if not is_instance_valid(copy):
+                return
+        var id := copy.item.instance_id
+        copy.hide()
+        copy.queue_free()
+        var index := GameState.board.find_item_index_by_instance(id)
+        if index < 0:
+                return
+        var origin = item_views.get(id)
+        if not is_instance_valid(origin) or origin.is_queued_for_deletion():
+                _create_item_view(index, GameState.board.get_item(index))
+        else:
+                origin.show()
+        if flash:
+                _flash_cell(index)

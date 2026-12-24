@@ -86,6 +86,7 @@ var cloud_panel: CloudSavePanel
 var inventory_bottom_spacer: Control
 var board_wrap: Control
 var bottom_nav: HBoxContainer
+var inventory_count: Label
 var bottom_buttons: Array[Button] = []
 ## Текущий режим: false — merge-поле, true — комната.
 var in_room := false
@@ -97,6 +98,11 @@ var selected_board_cell := -1
 var selected_inventory_slot := -1
 
 var _toast_tween: Tween
+var _full_hint: Label
+var _reward_panel: PanelContainer
+var _reward_timer: Timer
+var _reward_totals: Dictionary = {}
+var _reward_values: Dictionary = {}
 var _status_accum := 1.0
 
 
@@ -332,6 +338,17 @@ func _build_layout() -> void:
                 var icon := AppTheme.make_icon(String(definition[0]), 40.0)
                 icon.name = "Icon"
                 content.add_child(icon)
+                if i == 2:
+                        inventory_count = Label.new()
+                        inventory_count.name = "InventoryCount"
+                        inventory_count.mouse_filter = MOUSE_FILTER_IGNORE
+                        inventory_count.add_theme_font_size_override("font_size", 24)
+                        inventory_count.add_theme_color_override("font_color", AppTheme.COLOR_TEXT)
+                        inventory_count.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+                        inventory_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+                        icon.add_child(inventory_count)
+                        inventory_count.position = Vector2(42, 0)
+                        inventory_count.size = Vector2(54, 40)
                 var label := Label.new()
                 label.name = "Text"
                 label.text = String(definition[1])
@@ -343,6 +360,7 @@ func _build_layout() -> void:
                 content.add_child(label)
                 bottom_nav.add_child(button)
                 bottom_buttons.append(button)
+        hud.bind_workshop(bottom_buttons[1])
         bottom_buttons[0].pressed.connect(func() -> void: show_room(false))
         bottom_buttons[1].pressed.connect(func() -> void: show_room(true))
         bottom_buttons[2].pressed.connect(func() -> void:
@@ -417,12 +435,15 @@ func _build_neutral_info_panel(parent: Control) -> void:
         row.add_theme_constant_override("separation", 8)
         row.mouse_filter = MOUSE_FILTER_IGNORE
         neutral_info_panel.add_child(row)
-        var hint := Label.new()
-        hint.name = "NeutralHint"
-        hint.text = Loc.t("info.neutral_hint")
-        hint.visible = false
-        hint.mouse_filter = MOUSE_FILTER_IGNORE
-        neutral_info_panel.add_child(hint)
+        _full_hint = Label.new()
+        _full_hint.name = "NeutralHint"
+        _full_hint.text = "Поле заполнено. Освободите клетку"
+        AppTheme.apply_label(_full_hint, "body", 21)
+        _full_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+        _full_hint.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+        _full_hint.mouse_filter = MOUSE_FILTER_IGNORE
+        neutral_info_panel.add_child(_full_hint)
+        _build_reward_panel()
         for generator_id in [GameState.GENERATOR_ID, GameState.GENERATOR_PANTRY]:
                 var svc := GameState.get_generator_service(generator_id)
                 if svc == null:
@@ -578,17 +599,29 @@ func show_item_info(item_id: String, quote: String = "") -> void:
         _refresh_tutorial()
 
 
+func _refresh_generator_title(generator_id: String) -> void:
+        var full := GameState.board.free_cell_count() == 0
+        item_info_title.text = _full_hint.text if full else GameState.generator_status_text(generator_id)
+        item_info_source.visible = full
+        if full:
+                var svc := GameState.get_generator_service(generator_id)
+                item_info_source.text = "%s · %d/%d" % [svc.definition.display_name,
+                                GameState.generator_display_charges(generator_id), svc.definition.max_charges]
+
+
 func show_generator_info(generator_id: String) -> void:
+        if board_view != null:
+                board_view.interrupt_feedback()
         if GameState.get_generator_service(generator_id) == null or item_info_panel == null:
                 return
         selected_info_item_id = ""
         selected_info_generator_id = generator_id
-        item_info_title.text = GameState.generator_status_text(generator_id)
         item_info_description.text = Loc.t("info.generator_hint")
         item_info_level_hint.visible = false
         item_info_level_hint.text = ""
         item_info_source.text = ""
         item_info_source.visible = false
+        _refresh_generator_title(generator_id)
         item_info_chain.visible = false
         item_info_panel.visible = true
         neutral_info_panel.visible = false
@@ -652,6 +685,8 @@ func close_item_info() -> void:
 
 func _connect_state() -> void:
         GameState.toast.connect(_show_toast)
+        GameState.board.cell_changed.connect(_on_cell_status_changed)
+        GameState.game_reset.connect(_dismiss_messages)
         GameState.orders.order_completed.connect(_on_order_completed)
         GameState.orders.state_changed.connect(func(_order_id: String) -> void: _refresh_orders())
         GameState.progression.chain_unlocked.connect(func(_chain: String) -> void: _refresh_orders())
@@ -833,14 +868,12 @@ func show_room(show: bool) -> void:
         if show:
                 toggle_inventory(false)
                 close_item_info()
+        if in_room != show:
+                _dismiss_messages()
         in_room = show
         # комната и декор — взаимоисключающие режимы внутри одной колонки
-        if show and decor_screen != null:
+        if decor_screen != null:
                 decor_screen.visible = false
-        # в комнате кнопка «Мастерская» не нужна (экран уже открыт) —
-        # скрываем, чтобы не тратить ширину HUD
-        if hud != null:
-                hud.set_room_mode(show)
         orders_row.visible = not show
         board_wrap.visible = not show
         info_area.visible = not show
@@ -852,7 +885,7 @@ func show_room(show: bool) -> void:
         room_screen.visible = show
         if show:
                 # перетаскивание на скрытом поле бессмысленно — снимаем
-                board_view.cancel_drag()
+                board_view.interrupt_feedback()
                 room_screen.refresh()
         else:
                 _refresh_orders()
@@ -872,6 +905,9 @@ func _refresh_bottom_nav() -> void:
                 if label != null:
                         label.add_theme_color_override("font_color",
                                         AppTheme.COLOR_TEXT if active else AppTheme.COLOR_TEXT_SOFT)
+                if i == 1:
+                        button.set_meta("room_active", in_room)
+                        active = active or hud.tutorial_marked
                 AppTheme.set_button_selected(button, active)
 
 
@@ -887,6 +923,8 @@ func show_decor(show: bool) -> void:
         toggle_inventory(false)
         if room_screen != null:
                 room_screen.visible = not show
+        if decor_screen.visible != show:
+                _dismiss_messages()
         decor_screen.visible = show
         if show:
                 decor_screen.refresh()
@@ -921,7 +959,9 @@ func toggle_inventory(open: bool) -> void:
                 return
         if open and in_room:
                 return
+        _dismiss_messages()
         inventory_open = open
+        hud.set_inventory_mode(open)
         if open:
                 close_item_info()
                 if board_view.drag.is_active():
@@ -958,6 +998,10 @@ func toggle_inventory(open: bool) -> void:
 func _update_inventory_indicators() -> void:
         if hud != null:
                 hud.set_inventory_count(GameState.get_inventory_used_count(), GameState.get_inventory_capacity())
+        if inventory_count != null:
+                inventory_count.text = "%d/%d" % [GameState.get_inventory_used_count(), GameState.get_inventory_capacity()]
+                bottom_buttons[2].tooltip_text = Loc.t("hud.inventory") % [
+                        GameState.get_inventory_used_count(), GameState.get_inventory_capacity()]
         if inventory_panel != null and inventory_open:
                 inventory_panel.refresh()
 
@@ -997,18 +1041,30 @@ func _update_inventory_visuals() -> void:
 func _update_inventory_hint() -> void:
         if inventory_panel == null:
                 return
+        var packed := GameState.get_inventory_used_count() >= GameState.get_inventory_capacity()
+        var blocked := GameState.board.free_cell_count() == 0
+        var key := "inventory.hint_select"
         if selected_inventory_slot >= 0:
-                inventory_panel.set_hint(Loc.t("inventory.hint_to_field"))
+                key = "inventory.hint_to_field"
+                if blocked:
+                        key = "inventory.hint_both_selected" if packed else "inventory.hint_blocked"
+        elif packed and blocked:
+                key = "inventory.hint_both"
         elif selected_board_cell >= 0:
-                inventory_panel.set_hint(Loc.t("inventory.hint_to_slot"))
-        else:
-                inventory_panel.set_hint(Loc.t("inventory.hint_select"))
+                key = "inventory.hint_cancel_board" if packed else "inventory.hint_to_slot"
+        elif packed:
+                key = "inventory.hint_full"
+        elif GameState.get_inventory_used_count() > 0 and GameState.board.count_items() == 0:
+                key = "inventory.hint_empty_board"
+        inventory_panel.set_hint(Loc.t(key))
 
 
 ## Инвентарь изменился (успешный перенос): обновить индикаторы и снять
 ## выбор, ставший недействительным.
 func _on_inventory_changed() -> void:
         _update_inventory_indicators()
+        if inventory_open:
+                _update_inventory_hint()
         if selected_inventory_slot >= 0 \
                         and GameState.get_inventory_item(selected_inventory_slot) == null:
                 _select_inventory_slot(-1)
@@ -1124,6 +1180,13 @@ func _process(delta: float) -> void:
                         _refresh_tutorial()
 
 
+func _on_cell_status_changed(_index: int) -> void:
+        if inventory_open:
+                _update_inventory_hint()
+        if _full_hint.visible != (GameState.board.free_cell_count() == 0):
+                _update_status()
+
+
 func _update_status() -> void:
         var neutral_visible := not in_room and not inventory_open \
                         and item_info_panel != null and not item_info_panel.visible
@@ -1132,6 +1195,8 @@ func _update_status() -> void:
                 status_label.visible = false
         if neutral_info_panel != null:
                 neutral_info_panel.visible = neutral_visible
+        var full := GameState.board.free_cell_count() == 0
+        _full_hint.visible = full
         for generator_id in neutral_generator_labels:
                 var label := neutral_generator_labels[generator_id] as Label
                 var svc := GameState.get_generator_service(generator_id)
@@ -1140,6 +1205,17 @@ func _update_status() -> void:
                 if svc != null:
                         short_name = svc.definition.display_name.split(" ", false)[0]
                         full_status = full_status.replace(svc.definition.display_name + ": ", "")
+                if full and svc != null:
+                        full_status = "%d/%d" % [GameState.generator_display_charges(generator_id), svc.definition.max_charges]
+                # При общей подсказке значки остаются у внешних краёв полосы.
+                var row := label.get_parent() as HBoxContainer
+                if generator_id == GameState.GENERATOR_PANTRY:
+                        var icon := row.get_node("Icon")
+                        var target := 1 if full else 0
+                        if icon.get_index() != target:
+                                row.move_child(icon, target)
+                label.size_flags_vertical = Control.SIZE_SHRINK_END if full else Control.SIZE_FILL
+                label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER if full else HORIZONTAL_ALIGNMENT_LEFT
                 label.text = short_name + " · " + full_status
                 var ready := GameState.generator_state(generator_id) == 0
                 label.add_theme_color_override("font_color",
@@ -1148,7 +1224,7 @@ func _update_status() -> void:
                 if panel != null:
                         AppTheme.apply_panel(panel, "generator_ready" if ready else "generator_rest")
         if selected_info_generator_id != "" and item_info_title != null:
-                item_info_title.text = GameState.generator_status_text(selected_info_generator_id)
+                _refresh_generator_title(selected_info_generator_id)
 
 
 # ---------------------------------------------------------------- заказы
@@ -1181,12 +1257,30 @@ func _refresh_orders() -> void:
 # ---------------------------------------------------------------- уведомления
 
 func _show_toast(text: String) -> void:
+        # Полная доска уже отмечена в полосе или в справке генератора.
+        if text == Loc.t("gen.status.full") and GameState.board.free_cell_count() == 0:
+                return
         if toast_label == null:
+                return
+        var repair := text.begins_with(Loc.t("toast.repair_done") % "")
+        if repair and GameState.room.is_finished():
+                # Скрываем и предыдущий ремонт при двух быстрых нажатиях.
+                if _toast_tween != null:
+                        _toast_tween.kill()
+                toast_label.modulate.a = 0.0
                 return
         toast_label.text = text
         var info_height := item_info_panel.size.y + 8.0 if item_info_panel != null and item_info_panel.visible else 0.0
         toast_label.offset_top = -180.0 - info_height
         toast_label.offset_bottom = -126.0 - info_height
+        if repair and in_room:
+                # Сразу под заголовком комнаты, вне нижней карточки действий.
+                var top := room_screen.back_button.get_global_rect().end.y + 12.0 - safe_area.get_global_rect().end.y
+                toast_label.offset_top = top
+                toast_label.offset_bottom = top + 54.0
+                toast_label.add_theme_stylebox_override("normal", AppTheme.flat_box(AppTheme.COLOR_SAGE_LIGHT, AppTheme.COLOR_GREEN, 1, 12))
+        else:
+                toast_label.remove_theme_stylebox_override("normal")
         if _toast_tween != null and _toast_tween.is_valid():
                 _toast_tween.kill()
         toast_label.modulate = Color(1.0, 1.0, 1.0, 1.0)
@@ -1196,37 +1290,70 @@ func _show_toast(text: String) -> void:
 
 
 
-## Анимация начисленной награды: «+N монет» летит к счётчику.
-func _on_order_completed(_order_id: String, reward: Dictionary) -> void:
+func _build_reward_panel() -> void:
+        _reward_panel = PanelContainer.new()
+        _reward_panel.name = "OrderReward"
+        _reward_panel.mouse_filter = MOUSE_FILTER_IGNORE
+        _reward_panel.add_theme_stylebox_override("panel",
+                        AppTheme.flat_box(Color("#fff2d6"), AppTheme.COLOR_GOLD, 2, 14))
+        neutral_info_panel.add_child(_reward_panel)
+        _reward_panel.hide()
+        var row := HBoxContainer.new()
+        row.alignment = BoxContainer.ALIGNMENT_CENTER
+        row.mouse_filter = MOUSE_FILTER_IGNORE
+        row.add_theme_constant_override("separation", 28)
+        _reward_panel.add_child(row)
+        var icons := {"coins": "icon_coin", "xp": "icon_experience", "stars": "icon_star"}
+        for key in icons:
+                var group := HBoxContainer.new()
+                group.mouse_filter = MOUSE_FILTER_IGNORE
+                row.add_child(group)
+                group.add_child(AppTheme.make_icon(icons[key], 36))
+                var label := Label.new()
+                label.mouse_filter = MOUSE_FILTER_IGNORE
+                label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+                AppTheme.apply_label(label, "numeric")
+                group.add_child(label)
+                _reward_values[key] = label
+        _reward_timer = Timer.new()
+        _reward_timer.one_shot = true
+        _reward_timer.timeout.connect(_clear_reward)
+        _reward_panel.add_child(_reward_timer)
+
+
+func _clear_reward() -> void:
+        _reward_timer.stop()
+        _reward_totals.clear()
+        _reward_panel.hide()
         _update_status()
+
+
+func _dismiss_messages() -> void:
+        if _toast_tween != null:
+                _toast_tween.kill()
+        toast_label.modulate.a = 0.0
+        _clear_reward()
+
+
+func _on_order_completed(_order_id: String, reward: Dictionary) -> void:
         _refresh_orders()
-        var coins := int(reward.get("coins", 0))
-        var xp := int(reward.get("xp", 0))
-        if coins <= 0 and xp <= 0:
-                return
-        var fly := Label.new()
-        fly.text = "+%d" % maxi(coins, 1)
-        fly.add_theme_font_size_override("font_size", 36)
-        fly.add_theme_color_override("font_color", AppTheme.COLOR_GOLD)
-        fly.mouse_filter = MOUSE_FILTER_IGNORE
-        add_child(fly)
-        var start: Vector2 = orders_row.global_position + Vector2(orders_row.size.x * 0.5 - 20.0, 26.0)
-        var end: Vector2 = Vector2(60.0, 30.0)
-        if hud != null:
-                end = hud.get_coins_position() - Vector2(20.0, 36.0)
-        fly.position = start
-        var tw := fly.create_tween()
-        tw.set_parallel(true)
-        tw.tween_property(fly, "position", end, 0.22) \
-                .set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
-        tw.tween_property(fly, "modulate:a", 0.0, 0.12).set_delay(0.08)
-        tw.chain().tween_callback(fly.queue_free)
-        tw.chain().tween_callback(_pulse_hud)
-
-
-func _pulse_hud() -> void:
-        if hud != null and is_instance_valid(hud):
-                hud.pulse_coins()
+        _update_status()
+        # GameState уже отправил текст заказа. Сохраняем отдельные сообщения обучения.
+        var text := Loc.t("toast.order_done") % [reward.coins, reward.xp]
+        if reward.stars > 0:
+                text += Loc.t("toast.order_stars") % reward.stars
+        if toast_label.text == text:
+                if _toast_tween != null:
+                        _toast_tween.kill()
+                toast_label.modulate.a = 0.0
+        for key in _reward_values:
+                var label := _reward_values[key] as Label
+                var amount := int(_reward_totals.get(key, 0)) + int(reward[key])
+                _reward_totals[key] = amount
+                label.text = "+%d" % amount
+                label.get_parent().visible = amount > 0
+        _reward_panel.show()
+        _reward_timer.start(1.6)
 
 
 # ---------------------------------------------------------------- ежедневная награда (этап 8)
@@ -1236,6 +1363,8 @@ func _pulse_hud() -> void:
 ## «Забрать» через GameState.claim_daily_reward()). Повторные открытие/
 ## закрытие безопасны; после закрытия STOP-слой исчезает (visible=false).
 func show_daily(open: bool) -> void:
+        if open and board_view != null:
+                board_view.interrupt_feedback()
         if daily_screen == null:
                 return
         if open == daily_screen.visible:
@@ -1244,6 +1373,7 @@ func show_daily(open: bool) -> void:
                 # инвентарь — инструмент экрана поля: модальный экран награды
                 # не должен висеть над открытым выбором предметов
                 toggle_inventory(false)
+        _dismiss_messages()
         daily_screen.visible = open
         if open:
                 daily_screen.refresh()
@@ -1277,6 +1407,8 @@ func _on_daily_reward_changed() -> void:
 ## подтверждающие диалоги убираются вместе с панелью, STOP-слой исчезает
 ## (visible=false) и ввод восстанавливается.
 func show_cloud(open: bool) -> void:
+        if open and board_view != null:
+                board_view.interrupt_feedback()
         if cloud_panel == null:
                 return
         if open == cloud_panel.visible:
@@ -1311,6 +1443,8 @@ func _update_daily_badge() -> void:
 # ---------------------------------------------------------------- меню и сброс
 
 func _open_settings() -> void:
+        if board_view != null:
+                board_view.interrupt_feedback()
         var dlg := AcceptDialog.new()
         dlg.title = Loc.t("settings.title")
         dlg.borderless = true

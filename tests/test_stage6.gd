@@ -64,6 +64,7 @@ func _run_stage6() -> void:
         _test_inventory_does_not_affect_unlocks()
         _header("этап 6: UI инвентаря (720x1280 = нативные 405x720)")
         await _test_ui_inventory()
+        await _test_return_lifetime()
         _header("этап 6: demo-сценарий инвентаря")
         await _test_demo_inventory_independence()
 
@@ -1117,6 +1118,110 @@ func _check_inventory_layout(ui: Control, tag: String) -> void:
         check(_rect_inside(col.get_global_rect(), vis), "%s: колонка целиком в окне" % tag)
 
 
+## Срок жизни копии и оригинала при прерывании возврата после drag.end().
+func _test_return_lifetime(reset_count: int = 1) -> void:
+        _current = "return_lifetime"
+        var gs: Node = _tree.root.get_node("GameState")
+        _fresh_profile(gs)
+        var ui := await _build_main_ui()
+        if ui == null:
+                return
+        var board = ui.board_view
+        var cases := ["ordinary", "blocked", "rapid", "inventory", "room", "refresh",
+                        "free_origin", "transfer"]
+        for i in range(reset_count):
+                cases.append("reset_%d" % i)
+        cases.append("free_scene")
+        for tag in cases:
+                _fresh_profile(gs)
+                gs.skip_tutorial()
+                var a := ItemInstance.new("sewing_02")
+                var b := ItemInstance.new("wood_02")
+                var i: int = gs.board.first_empty_index()
+                gs.board.place_item(a, i)
+                var j: int = gs.board.first_empty_index()
+                gs.board.place_item(b, j)
+                var drag: DragController = board.drag
+                check(drag.begin(i), tag + ": захват доступен")
+                drag.update_hover(j if tag == "blocked" else i)
+                var result := drag.end()
+                check(result.action == "returned" and not drag.is_active(), tag + ": жест завершён возвратом")
+                var flight: Tween = board._return_tween
+                var copy: WeakRef = weakref(board._returning_view)
+                check(flight != null and flight.is_running() and not board.item_views[a.instance_id].visible,
+                                tag + ": оригинал скрыт только на время полёта")
+                if flight == null:
+                        continue
+                # Удерживаем именно этот Tween, чтобы гарантировать порядок удаления
+                # оригинала и вызова callback независимо от скорости машины.
+                if tag != "ordinary":
+                        flight.pause()
+                match tag:
+                        "ordinary", "blocked":
+                                pass
+                        "rapid":
+                                check(drag.begin(j) and board.item_views[a.instance_id].visible,
+                                                tag + ": первый оригинал восстановлен при повторном захвате")
+                                drag.cancel()
+                        "inventory":
+                                ui.toggle_inventory(true)
+                                check(board.selection_mode, tag + ": включён выбор предметов")
+                                ui.toggle_inventory(false)
+                        "room":
+                                ui.show_room(true)
+                                check(ui.in_room, tag + ": мастерская открыта")
+                                ui.show_room(false)
+                        "refresh":
+                                gs.board.board_reset.emit()
+                        "free_origin":
+                                board.item_views[a.instance_id].free()
+                        "transfer":
+                                check(gs.move_board_item_to_inventory(i).ok, tag + ": перенос в инвентарь")
+                        "free_scene":
+                                ui.free()
+                                check(not is_instance_valid(board) and copy.get_ref() == null and not drag.is_active(),
+                                                tag + ": сцена и копия освобождены")
+                                check(gs.board.get_item(i) == a and gs.board.get_item(j) == b,
+                                                tag + ": данные предметов сохранены")
+                                break
+                        _:
+                                _fresh_profile(gs)
+                # Пропускаем очередь queue_free, затем завершаем только живой Tween.
+                await _tree.process_frame
+                if tag != "ordinary" and flight.is_valid():
+                        flight.custom_step(0.151)
+                var deadline := Time.get_ticks_msec() + 2000
+                while (board._returning_view != null or copy.get_ref() != null) and Time.get_ticks_msec() < deadline:
+                        await _tree.process_frame
+                check(copy.get_ref() == null and board._returning_view == null and board.floating == null,
+                                tag + ": нет зависшей копии")
+                check(not drag.is_active() and not board.selection_mode and board.is_visible_in_tree(),
+                                tag + ": ввод разблокирован")
+                if tag.begins_with("reset_"):
+                        check(gs.board.count_items() == 0 and board.item_views.is_empty(),
+                                        tag + ": сброшенное поле пусто")
+                        gs.skip_tutorial()
+                        gs.board.place_item(b, j)
+                elif tag == "transfer":
+                        check(gs.move_inventory_item_to_board(0, i).ok, tag + ": предмет возвращён на поле")
+                check(gs.board.get_item(j) == b and (tag.begins_with("reset_") or gs.board.get_item(i) == a),
+                                tag + ": экземпляры и клетки совпадают")
+                var visible := 0
+                for child in board.get_children():
+                        if child is ItemView and child.is_visible_in_tree():
+                                visible += 1
+                check(visible == gs.board.count_items() and board.item_views.size() == visible,
+                                tag + ": нет дубликатов представлений")
+                for id in board.item_views:
+                        var view = board.item_views[id]
+                        check(is_instance_valid(view) and view.is_visible_in_tree() and view.item.instance_id == id
+                                        and view.position == board.cell_position(gs.board.find_item_index_by_instance(id)),
+                                        tag + ": предмет виден на своём месте")
+                check(drag.begin(j), tag + ": следующий захват работает")
+                drag.cancel()
+        _fresh_profile(gs)
+
+
 ## UI инвентаря: закрытая/открытая панель, заполнение, выбор предметов
 ## поля и инвентаря, возвраты, toast-сообщения, комната/декор,
 ## drag-and-drop при закрытой панели. Логическая компоновка 720x1280 —
@@ -1134,14 +1239,15 @@ func _test_ui_inventory() -> void:
         gs.skip_tutorial()
         await _frames(3)
         var hud: Object = ui.get("hud")
-        var inv_btn: Button = hud.get("inventory_button")
+        var inv_btn: Button = ui.get("bottom_buttons")[2]
+        var counter: Label = ui.get("inventory_count")
         var panel: Control = ui.get("inventory_panel")
         var board: Control = ui.get("board_view")
 
         # --- главный экран с закрытым инвентарём
         check(bool(ui.get("inventory_open")) == false, "панель закрыта после запуска")
         check(inv_btn != null and inv_btn.is_visible_in_tree(), "кнопка «Инвентарь» видна")
-        check(String(inv_btn.text) == "Инвентарь · 0/3", "кнопка показывает «Инвентарь · 0/3» (%s)" % String(inv_btn.text))
+        check(inv_btn.find_child("Text", true, false).text == "Инвентарь" and counter.text == "0/3", "кнопка показывает «Инвентарь» и 0/3")
         check(inv_btn.size.y >= MIN_TOUCH_HEIGHT, "кнопка инвентаря высотой %.0f >= 48" % inv_btn.size.y)
         check(panel.is_visible_in_tree() == false, "панель скрыта")
         check(board.get("selection_mode") == false, "режим выбора выключен")
@@ -1188,7 +1294,7 @@ func _test_ui_inventory() -> void:
         var r3: Dictionary = gs.move_board_item_to_inventory(item_cells[2], 2)
         check(bool(r1.ok) and bool(r2.ok) and bool(r3.ok), "три предмета в инвентаре (3/3)")
         await _frames(2)
-        check(String(inv_btn.text) == "Инвентарь · 3/3", "кнопка показывает «Инвентарь · 3/3» (%s)" % String(inv_btn.text))
+        check(counter.text == "3/3" and hud.get("inventory_button").text == "Инвентарь · 3/3", "кнопка показывает «Инвентарь · 3/3» (%s)" % counter.text)
         check(gs.get_inventory_used_count() == 3, "used_count 3")
         _check_inventory_layout(ui, "заполненный-3-3")
         # геометрия поля не изменилась от количества предметов в инвентаре
@@ -1218,7 +1324,7 @@ func _test_ui_inventory() -> void:
         check(board.get("selected_cell") == pick, "рамка выбора на клетке поля")
         check((board.get("cell_views") as Array)[pick].get("selected") == true, "клетка с рамкой выбора")
         check((board.get("drag") as DragController).is_active() == false, "перетаскивание не началось (выбор вместо жеста)")
-        check(String(hint0.text) == Loc.t("inventory.hint_to_slot"), "подсказка «нажмите на свободный слот»")
+        check(String(hint0.text) == Loc.t("inventory.hint_cancel_board"), "3/3: повторное нажатие снимает выбор")
         # повторное нажатие снимает выбор
         board.call("_handle_press", pick)
         await _frames(2)
@@ -1288,8 +1394,12 @@ func _test_ui_inventory() -> void:
         check(gs.get_inventory_used_count() == 2, "в инвентаре 2/3")
         check(int(ui.get("selected_inventory_slot")) == -1 and int(ui.get("selected_board_cell")) == -1,
                         "после перемещения выбор сброшен")
-        check(String(inv_btn.text) == "Инвентарь · 2/3", "кнопка показывает «Инвентарь · 2/3»")
+        check(counter.text == "2/3" and hud.get("inventory_button").text == "Инвентарь · 2/3", "кнопка показывает «Инвентарь · 2/3»")
         check((views_full[1] as ItemView).is_visible_in_tree() == false, "слот 1 освободился (ItemView скрыт)")
+
+        board.call("_handle_press", free_cell)
+        check(String(hint0.text) == Loc.t("inventory.hint_to_slot"), "подсказка «нажмите на свободный слот»")
+        board.call("_handle_press", free_cell)
 
         # --- кнопка «На поле»: первая свободная клетка
         var to_field: Button = panel.get("to_field_button")
@@ -1370,7 +1480,7 @@ func _test_ui_inventory() -> void:
         await _frames(3)
         check(bool(ui.get("inventory_open")) == false, "вход в комнату закрыл панель инвентаря")
         check(panel.is_visible_in_tree() == false, "панель не видна в комнате")
-        check(inv_btn.is_visible_in_tree() == false, "кнопка инвентаря скрыта в комнате")
+        check(not hud.get("inventory_button").is_visible_in_tree() and inv_btn.is_visible_in_tree(), "в комнате доступен только нижний инвентарь")
         check(hud.get("workshop_button").is_visible_in_tree() == false, "«Мастерская» скрыта в комнате (компоновка этапа 3)")
         var room_screen: Control = ui.get("room_screen")
         check(room_screen.is_visible_in_tree(), "экран комнаты виден")

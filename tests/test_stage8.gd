@@ -961,7 +961,7 @@ func _test_h_ui_daily() -> void:
         await _frames(2)
         check(gs.get_tutorial_step() == "merge", "UI (48): обучение работает после экрана награды")
         var inv_btn: Button = hud.get("inventory_button")
-        inv_btn.pressed.emit()
+        ui.get("bottom_buttons")[2].pressed.emit()
         await _frames(2)
         check(bool(ui.get("inventory_open")), "UI (48): инвентарь открывается")
         inv_btn.pressed.emit()

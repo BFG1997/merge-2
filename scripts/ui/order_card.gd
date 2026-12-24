@@ -9,6 +9,9 @@ signal item_info_requested(item_id: String, quote: String)
 const CARD_HEIGHT := 200.0
 const REQ_ICON_SIZE := Vector2(56.0, 56.0)
 const PORTRAIT_PATHS := {
+        "goro": "res://assets/characters/goro.png",
+        "roswell": "res://assets/characters/roswell.png",
+        "candice": "res://assets/characters/candice.png",
         "marta": "res://assets/characters/marta.png",
         "tikhon": "res://assets/characters/tikhon.png",
 }
@@ -30,6 +33,7 @@ var reward_label: Label
 var reward_xp_label: Label
 var reward_star_label: Label
 var reward_star_icon: TextureRect
+var _star_gaps: Array[Control] = []
 var give_button: Button
 var _req_slots: Array = []
 
@@ -52,22 +56,23 @@ func _build() -> void:
         var top := HBoxContainer.new()
         top.name = "Customer"
         top.custom_minimum_size = Vector2(0.0, 82.0)
-        top.add_theme_constant_override("separation", 8)
+        top.add_theme_constant_override("separation", 2)
         top.mouse_filter = MOUSE_FILTER_IGNORE
         vb.add_child(top)
 
         avatar = PanelContainer.new()
         avatar.name = "Portrait"
-        avatar.custom_minimum_size = Vector2(76.0, 76.0)
+        avatar.custom_minimum_size = Vector2(82.0, 82.0)
         avatar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
         avatar.mouse_filter = MOUSE_FILTER_IGNORE
         avatar.clip_contents = true
-        avatar.add_theme_stylebox_override("panel", AppTheme.panel_style("avatar_peach"))
+        avatar.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
         top.add_child(avatar)
         avatar_image = TextureRect.new()
         avatar_image.name = "PortraitImage"
         avatar_image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
         avatar_image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+        avatar_image.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
         avatar_image.mouse_filter = MOUSE_FILTER_IGNORE
         avatar.add_child(avatar_image)
         avatar_text = Label.new()
@@ -92,16 +97,22 @@ func _build() -> void:
         customer.add_child(name_label)
 
         var reward_panel := PanelContainer.new()
+        reward_panel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
         reward_panel.name = "RewardsPanel"
         reward_panel.custom_minimum_size = Vector2(0.0, 30.0)
         reward_panel.mouse_filter = MOUSE_FILTER_IGNORE
         AppTheme.apply_panel(reward_panel, "rewards")
+        # Reallocate the original gaps (6 or 10 px) without changing the card minimum.
+        var background := reward_panel.get_theme_stylebox("panel").duplicate() as StyleBoxFlat
+        background.content_margin_left = 1
+        background.content_margin_right = 5
+        reward_panel.add_theme_stylebox_override("panel", background)
         customer.add_child(reward_panel)
         reward_row = HBoxContainer.new()
         reward_row.name = "Rewards"
         reward_row.custom_minimum_size = Vector2(0.0, 30.0)
         reward_row.alignment = BoxContainer.ALIGNMENT_CENTER
-        reward_row.add_theme_constant_override("separation", 2)
+        reward_row.add_theme_constant_override("separation", 0)
         reward_row.mouse_filter = MOUSE_FILTER_IGNORE
         reward_panel.add_child(reward_row)
         reward_row.add_child(AppTheme.make_icon("icon_coin", 24.0))
@@ -114,7 +125,10 @@ func _build() -> void:
         AppTheme.apply_label(reward_xp_label, "numeric", 18)
         reward_row.add_child(reward_xp_label)
         reward_star_icon = AppTheme.make_icon("icon_star", 24.0)
+        # Preserve the two original 2 px gaps around the optional star.
+        _add_star_gap()
         reward_row.add_child(reward_star_icon)
+        _add_star_gap()
         reward_star_label = _make_label(18)
         AppTheme.apply_label(reward_star_label, "numeric", 18)
         reward_row.add_child(reward_star_label)
@@ -139,6 +153,7 @@ func _build() -> void:
         req_row.add_theme_constant_override("separation", 3)
         req_row.mouse_filter = MOUSE_FILTER_IGNORE
         req_panel.add_child(req_row)
+        req_row.draw.connect(_draw_divider)
 
         give_button = Button.new()
         give_button.name = "GiveButton"
@@ -148,7 +163,53 @@ func _build() -> void:
         give_button.add_theme_constant_override("icon_max_width", 26)
         give_button.custom_minimum_size = Vector2(0.0, 48.0)
         give_button.pressed.connect(_on_give_pressed)
-        vb.add_child(give_button)
+        # The inset depends on final width and must not feed back into HBox sizing.
+        var hit_area := Control.new()
+        hit_area.mouse_filter = MOUSE_FILTER_IGNORE
+        hit_area.custom_minimum_size = give_button.get_combined_minimum_size()
+        vb.add_child(hit_area)
+        hit_area.add_child(give_button)
+        give_button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+        # The 26 px icon contains three transparent pixels on either side.
+        give_button.add_theme_constant_override("h_separation", 5)
+        hit_area.resized.connect(_layout_give)
+        _layout_give()
+
+
+func _add_star_gap() -> void:
+        var gap := Control.new()
+        gap.custom_minimum_size.x = 2.0
+        gap.mouse_filter = MOUSE_FILTER_IGNORE
+        reward_row.add_child(gap)
+        _star_gaps.append(gap)
+
+
+func _layout_give() -> void:
+        var area := give_button.get_parent() as Control
+        var font := give_button.get_theme_font("font")
+        var label_width := font.get_string_size(give_button.text, HORIZONTAL_ALIGNMENT_LEFT,
+                -1, give_button.get_theme_font_size("font_size")).x
+        var group_width := give_button.icon.get_width() + give_button.get_theme_constant("h_separation") + label_width
+        var inset := maxf(0.0, roundf((area.size.x - group_width - 3.0) * 0.5))
+        for state in ["normal", "hover", "pressed", "disabled"]:
+                var style := give_button.get_theme_stylebox(state) as StyleBoxFlat
+                if style.content_margin_left != inset:
+                        # AppTheme caches flat boxes shared with other buttons.
+                        var local := style.duplicate() as StyleBoxFlat
+                        local.content_margin_left = inset
+                        give_button.add_theme_stylebox_override(state, local)
+        give_button.add_theme_color_override("font_disabled_color", AppTheme.COLOR_TEXT)
+        give_button.size = area.size
+
+
+func _draw_divider() -> void:
+        if _req_slots.size() == 2:
+                var x := req_row.size.x * 0.5
+                req_row.draw_line(Vector2(x, 10), Vector2(x, req_row.size.y - 10), AppTheme.COLOR_PANEL_BORDER, 1.0)
+
+
+func _position_tick(label: Label, tick: Line2D) -> void:
+        tick.position = Vector2(floorf(label.size.x * 0.5), -10)
 
 
 func _connect() -> void:
@@ -186,32 +247,38 @@ static func portrait_path(order: OrderDefinition) -> String:
         var registered := String(PORTRAIT_PATHS.get(order.character_id, ""))
         if registered != "" and ResourceLoader.exists(registered):
                 return registered
-        if order.character_avatar_path != "" and ResourceLoader.exists(order.character_avatar_path):
-                return order.character_avatar_path
         return ""
 
 
-func refresh() -> void:
-        var order := GameState.orders.get_order(order_id) if order_id != "" else null
-        var in_window := order != null and GameState.orders.is_available(order_id)
-        if order == null or not in_window:
-                visible = false
-                return
-        visible = true
+func _show_customer(order: OrderDefinition) -> void:
         name_label.text = order.character_name
         var path := portrait_path(order)
         avatar_image.texture = SpriteLoader.load_sprite(path)
         avatar_image.visible = avatar_image.texture != null
         avatar_text.visible = avatar_image.texture == null
         avatar_text.text = order.character_name.substr(0, 1) if avatar_image.texture == null else ""
-        avatar.add_theme_stylebox_override("panel",
-                AppTheme.panel_style("avatar_sky" if order.character_id == "marta" else "avatar_peach"))
         quote_label.text = "«%s»" % order.quote
         reward_label.text = str(order.reward_coins)
         reward_xp_label.text = str(order.reward_xp)
         reward_star_label.text = str(order.reward_stars)
         reward_star_label.visible = order.reward_stars > 0
         reward_star_icon.visible = order.reward_stars > 0
+        for gap in _star_gaps:
+                gap.visible = reward_star_icon.visible
+
+
+func refresh() -> void:
+        var order := GameState.orders.get_order(order_id) if order_id != "" else null
+        var in_window := order != null and GameState.orders.is_available(order_id)
+        if order == null or not in_window:
+                give_button.disabled = true
+                for slot in _req_slots:
+                        slot.tick.visible = false
+                avatar_image.texture = null
+                visible = false
+                return
+        visible = true
+        _show_customer(order)
 
         var reqs: Array = order.get_requirements()
         _rebuild_req_slots(mini(reqs.size(), 3))
@@ -226,6 +293,7 @@ func refresh() -> void:
                 var have := int(requirement.get("have", 0))
                 var need := int(requirement.get("need", 0))
                 var count_label: Label = slot.count
+                slot.tick.visible = have >= need and need > 0
                 count_label.text = "%d/%d" % [have, need]
                 count_label.add_theme_color_override("font_color",
                         AppTheme.COLOR_SUCCESS_DARK if have >= need and need > 0 else AppTheme.COLOR_TEXT)
@@ -254,6 +322,7 @@ func _apply_tutorial_styles() -> void:
         add_theme_stylebox_override("panel",
                 AppTheme.flat_box(Color("#FFF7EA"), AppTheme.COLOR_GREEN, 4, 18))
         _mark_button(give_button, not give_button.disabled)
+        _layout_give()
 
 
 func _mark_button(btn: Button, on: bool) -> void:
@@ -292,7 +361,17 @@ func _rebuild_req_slots(count: int) -> void:
                 count_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
                 box.add_child(count_label)
                 req_row.add_child(box)
-                _req_slots.append({"box": box, "view": view, "count": count_label})
+                var tick := Line2D.new()
+                tick.name = "Collected"
+                tick.points = PackedVector2Array([Vector2(-6, 0), Vector2(-2, 4), Vector2(6, -4)])
+                tick.width = 3.0
+                tick.antialiased = true
+                tick.default_color = AppTheme.COLOR_SUCCESS_DARK
+                tick.visible = false
+                count_label.add_child(tick)
+                count_label.resized.connect(_position_tick.bind(count_label, tick))
+                _req_slots.append({"box": box, "view": view, "count": count_label, "tick": tick})
+        req_row.queue_redraw()
 
 
 func _on_requirement_input(event: InputEvent, view: ItemView) -> void:

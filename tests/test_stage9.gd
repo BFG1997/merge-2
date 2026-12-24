@@ -1011,7 +1011,7 @@ func _test_g_ui() -> void:
         var gone: MockAdOverlay = ui.get_tree().root.find_child("MockAdOverlay", true, false) as MockAdOverlay
         check(gone == null, "UI (51): тестовый экран удалён после закрытия")
         var inv_btn: Button = hud.get("inventory_button")
-        inv_btn.pressed.emit()
+        ui.get("bottom_buttons")[2].pressed.emit()
         await _frames(2)
         check(bool(ui.get("inventory_open")), "UI (51): игровой ввод восстановлен (инвентарь открывается)")
         inv_btn.pressed.emit()

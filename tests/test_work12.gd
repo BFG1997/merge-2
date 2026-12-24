@@ -70,6 +70,49 @@ func _test_work12_theme() -> void:
                 "поле имеет подложку и лёгкое чередование клеток")
 
 
+func _work12_check_selection(board, index: int) -> void:
+        var cell = board.cell_views[index]
+        var overlay: Panel = board.selection_overlay
+        board.set_selected_cell(index)
+        var start := Time.get_ticks_msec()
+        var frames := 0
+        # Таймаут страхует зависание. Длительность проверяется отдельно по времени Tween.
+        while (cell._selection_tween.is_running() or board._selection_tween.is_running()) \
+                        and Time.get_ticks_msec() - start < 2000:
+                await _tree.process_frame
+                frames += 1
+        print("work12 selection frames=", frames, " elapsed=", cell._selection_tween.get_total_elapsed_time(),
+                " strength=", cell._selection_strength, " alpha=", overlay.modulate.a)
+        check(not cell._selection_tween.is_running() and not board._selection_tween.is_running(),
+                "work12: оба Tween завершились до таймаута")
+        check(cell.selected, "work12: клетка выбрана")
+        check(cell._selection_strength >= 0.99, "work12: сила выделения достигла 0.99")
+        check(overlay.is_visible_in_tree(), "work12: рамка поверх предмета видна")
+        check(overlay.modulate.a >= 0.99, "work12: непрозрачность рамки достигла 0.99")
+        check(overlay.mouse_filter == Control.MOUSE_FILTER_IGNORE, "work12: рамка не перехватывает ввод")
+
+        # Повторный выбор без пропуска промежуточных значений даже при длинном кадре.
+        board.set_selected_cell(-1)
+        board.set_selected_cell(index)
+        var fill: Tween = cell._selection_tween
+        var border: Tween = board._selection_tween
+        check(is_zero_approx(cell._selection_strength) and is_zero_approx(overlay.modulate.a),
+                "work12: плавное выделение начинается с нуля")
+        var previous_ms := 0
+        for ms in [45, 90, 135, 179, 181]:
+                var step := float(ms - previous_ms) / 1000.0
+                fill.custom_step(step)
+                border.custom_step(step)
+                var expected := minf(ms / 180.0, 1.0)
+                check(fill.is_running() == (ms < 180) and absf(cell._selection_strength - expected) < 0.001,
+                        "work12: плавное выделение клетки за 180 мс, точка %d мс" % ms)
+                check(border.is_running() == (ms < 180) and absf(overlay.modulate.a - expected) < 0.001,
+                        "work12: плавное появление рамки за 180 мс, точка %d мс" % ms)
+                check(overlay.mouse_filter == Control.MOUSE_FILTER_IGNORE,
+                        "work12: ввод свободен на %d мс" % ms)
+                previous_ms = ms
+
+
 func _test_work12_main_screen() -> void:
         _current = "work12_main"
         var gs: Node = _tree.root.get_node("GameState")
@@ -114,14 +157,7 @@ func _test_work12_main_screen() -> void:
                 "готовый генератор имеет спокойный золотой акцент")
         var item_index: int = gs.board.first_empty_index()
         gs.board.place_item(ItemInstance.new("sewing_02"), item_index)
-        board.set_selected_cell(item_index)
-        await _frames(16)
-        check(board.cell_views[item_index].selected \
-                        and board.cell_views[item_index]._selection_strength >= 0.99 \
-                        and board.selection_overlay.is_visible_in_tree() \
-                        and board.selection_overlay.modulate.a >= 0.99 \
-                        and board.selection_overlay.mouse_filter == Control.MOUSE_FILTER_IGNORE,
-                "шалфейное выделение поверх предмета мягко появляется за 180 мс без перехвата ввода")
+        await _work12_check_selection(board, item_index)
         _check_snapshot(initial, _snapshot(ui), "work12 selected cell")
         board.set_selected_cell(-1)
         _work9_place(gs, "sewing_02")

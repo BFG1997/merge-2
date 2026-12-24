@@ -112,7 +112,7 @@ extends SceneTree
 ## интервал между ними и неизменность hit area во всех состояниях кнопок.
 ## Work 15: крупное поле 596×796, 24 нормализованных предмета, портреты,
 ## крупные требования и всплывающие цепочки без изменения геометрии поля.
-const TestRunnerClass = preload("res://tests/test_work15.gd")
+const TestRunnerClass = preload("res://tests/test_work15_5.gd")
 
 
 func _initialize() -> void:

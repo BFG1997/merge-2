@@ -452,7 +452,7 @@ func to_dict() -> Dictionary:
                 "completed": completed.duplicate(true),
                 "next_story_order": next_story_number(),
                 "repeat": {
-                        "seed": repeat_seed,
+                        "seed": str(repeat_seed),
                         "next_number": repeat_next_number,
                         "active": repeat_orders.duplicate(true),
                         "completed": repeat_completed.duplicate(true),
@@ -479,8 +479,26 @@ func apply_dict(d: Variant) -> void:
         ensure_repeat_window()
 
 
+func _read_repeat_seed(value: Variant) -> int:
+        # JSON numbers are parsed as doubles. New profiles store positive int64 as decimal text.
+        if value is String:
+                var digits := String(value)
+                if digits.length() > 19 or not digits.is_valid_int():
+                        return 0
+                if digits.length() == 19 and digits > "9223372036854775807":
+                        return 0
+                var parsed := digits.to_int()
+                return parsed if parsed > 0 and str(parsed) == digits else 0
+        # Schema 8 legacy numbers can only retain the bits still present on read.
+        if value is int:
+                return maxi(value, 0)
+        if value is float and value > 0.0 and value < 9223372036854775808.0 and value == floorf(value):
+                return int(value)
+        return 0
+
+
 func _apply_repeat_dict(data: Dictionary) -> void:
-        var saved_seed := _safe_int(data.get("seed", 0), 0)
+        var saved_seed := _read_repeat_seed(data.get("seed", 0))
         if saved_seed > 0:
                 repeat_seed = saved_seed
         if repeat_seed <= 0:

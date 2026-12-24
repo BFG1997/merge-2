@@ -142,7 +142,7 @@ func _build_ui() -> void:
         finished_label.text = Loc.t("room.finished")
         finished_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
         finished_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-        finished_label.add_theme_color_override("font_color", AppTheme.COLOR_GREEN)
+        finished_label.add_theme_color_override("font_color", Color("#42623D"))
         finished_label.custom_minimum_size = Vector2(0.0, 120.0)
         finished_label.visible = false
         col.add_child(finished_label)

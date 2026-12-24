@@ -2,6 +2,9 @@ extends "res://tests/test_work10.gd"
 
 const WORK11_DIR_BASE := 110000
 const WORK11_GENERATIONS := 1000
+# Только для UI после истории. В первом окне есть оба персонажа,
+# одно требование у Тихона и по два у Тихона и Марты (профиль profile-0).
+const REPEAT_UI_SEED := 285112954378191079
 
 
 func _run_work10() -> void:
@@ -371,6 +374,18 @@ func _test_work11_ads() -> void:
         _drop_state(gs)
 
 
+func _check_repeat_ui_window(gs: Node) -> void:
+        var characters := {}
+        var sizes := {}
+        for id in gs.orders.active_window():
+                var order: OrderDefinition = gs.orders.get_order(id)
+                characters[order.character_id] = true
+                sizes[order.get_requirements().size()] = true
+                print("repeat UI ", id, " ", order.character_id, " ", gs.orders.get_repeat_record(id).signature)
+        check(characters.has("marta") and characters.has("tikhon"), "UI повторов: Марта и Тихон")
+        check(sizes.has(1) and sizes.has(2), "UI повторов: одно и два требования")
+
+
 func _test_work11_ui() -> void:
         _current = "work11_ui"
         var gs: Node = _tree.root.get_node("GameState")
@@ -379,8 +394,10 @@ func _test_work11_ui() -> void:
         if ui == null:
                 return
         gs.skip_tutorial()
+        gs.orders.repeat_seed = REPEAT_UI_SEED
         _gs_complete_orders(gs, 30)
         await _frames(5)
+        _check_repeat_ui_window(gs)
         check(gs.orders.active_window().size() == 3, "UI: после story_30 доступны три повторяющихся заказа")
         check((ui.get("all_done_label") as Control).is_visible_in_tree() == false,
                 "UI: сообщение о завершении не заменяет заказы")

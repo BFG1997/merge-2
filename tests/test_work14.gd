@@ -48,7 +48,13 @@ func _work14_text_rect(button: Button) -> Rect2:
         var available := button.size.x - left - right
         var x := button.global_position.x + left
         if button.icon != null and button.icon_alignment != HORIZONTAL_ALIGNMENT_CENTER:
-                var reserved := _work14_icon_rect(button).size.x + button.get_theme_constant("h_separation")
+                # Godot reserves the texture rectangle, including transparent side padding.
+                # The visible edge is still measured from the non-transparent pixels.
+                var icon_width := float(button.icon.get_width())
+                var limit := button.get_theme_constant("icon_max_width")
+                if limit > 0:
+                        icon_width = minf(icon_width, limit)
+                var reserved := icon_width + button.get_theme_constant("h_separation")
                 if button.icon_alignment == HORIZONTAL_ALIGNMENT_LEFT:
                         x += reserved
                 available -= reserved
@@ -162,8 +168,13 @@ func _test_work14_buttons() -> void:
                 await _frames(8)
                 var tag := "work14 %dx%d" % [window_size.x, window_size.y]
                 var hud = ui.get("hud")
+                await _work14_check_button(hud.settings_button, tag + " field menu")
+                ui.get("bottom_buttons")[2].pressed.emit()
+                await _frames(5)
                 for button in [hud.workshop_button, hud.inventory_button, hud.settings_button]:
                         await _work14_check_button(button, tag + " HUD " + String((button as Button).text))
+                hud.inventory_button.pressed.emit()
+                await _frames(5)
                 for i in range(ui.get("bottom_buttons").size()):
                         var nav: Button = ui.get("bottom_buttons")[i]
                         await _work14_check_nav(nav, "%s nav %d normal" % [tag, i])

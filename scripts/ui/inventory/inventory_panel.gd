@@ -175,9 +175,15 @@ func set_drop_hint(enabled: bool) -> void:
 func set_hint(text: String) -> void:
         if hint_label != null:
                 hint_label.text = text
+                _update_return_button()
 
 
-## Кнопка «На поле» активна только при выбранном предмете инвентаря.
+func _update_return_button() -> void:
+        if to_field_button != null:
+                to_field_button.disabled = selected_slot < 0 or GameState.board.free_cell_count() == 0
+
+
+## Повторную проверку допустимости выполняет GameState.
 func _on_to_field_pressed() -> void:
         if selected_slot >= 0:
                 to_field_requested.emit(selected_slot)
@@ -185,8 +191,7 @@ func _on_to_field_pressed() -> void:
 
 ## Стили слотов: пустой/занятый/выбранный/готов принять.
 func _apply_styles() -> void:
-        if to_field_button != null:
-                to_field_button.disabled = selected_slot < 0
+        _update_return_button()
         if slot_buttons.is_empty():
                 return
         for i in range(slot_buttons.size()):

@@ -141,6 +141,10 @@ func _check_buttons_inside(ui: Control, tag: String) -> void:
         var vis := _visible_rect(ui)
         for btn_name in ["settings_button", "workshop_button"]:
                 var btn: Control = hud.get(btn_name)
+                var bounds := hud_rect
+                if btn_name == "workshop_button" and ui.get("bottom_nav").is_visible_in_tree():
+                        btn = ui.get("bottom_buttons")[1]
+                        bounds = ui.get("bottom_nav").get_global_rect()
                 check(btn != null, "%s: %s существует" % [tag, btn_name])
                 if btn == null:
                         continue
@@ -149,7 +153,7 @@ func _check_buttons_inside(ui: Control, tag: String) -> void:
                 var r: Rect2 = btn.get_global_rect()
                 check(_rect_inside(r, safe), "%s: %s целиком в безопасной зоне (%s в %s)" % [tag, btn_name, r, safe])
                 check(_rect_inside(r, vis), "%s: %s целиком в видимой области окна" % [tag, btn_name])
-                check(_rect_inside(r, hud_rect), "%s: %s целиком внутри колонки HUD (никогда не обрезана)" % [tag, btn_name])
+                check(_rect_inside(r, bounds), "%s: %s целиком внутри панели навигации (никогда не обрезана)" % [tag, btn_name])
                 check(r.size.y >= MIN_TOUCH_HEIGHT, "%s: %s высота %.0f >= %.0f" % [tag, btn_name, r.size.y, MIN_TOUCH_HEIGHT])
                 check(r.size.x >= 40.0, "%s: %s не схлопнулась по ширине (%.0f)" % [tag, btn_name, r.size.x])
 
@@ -226,7 +230,7 @@ func _scenario_main_field(gs: Node, ui: Control) -> float:
         check(bool(ui.get("in_room")) == false, "режим поля после запуска")
         _check_buttons_inside(ui, "поле")
         var hud: Object = ui.get("hud")
-        var workshop: Control = hud.get("workshop_button")
+        var workshop: Control = ui.get("bottom_buttons")[1]
         check(workshop.is_visible_in_tree(), "«Мастерская» видна на поле")
         # счётчики читаются
         var level: Label = hud.get("level_label")

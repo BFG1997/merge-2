@@ -241,4 +241,5 @@ static func _variant_equal(a: Variant, b: Variant) -> bool:
                         return true
                 var scale := maxf(absf(fa), absf(fb))
                 return absf(fa - fb) <= scale * 1e-12
-        return a == b
+        # Incompatible scalars (e.g. decimal seed vs legacy number) cannot be compared by ==.
+        return typeof(a) == typeof(b) and a == b
